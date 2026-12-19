@@ -1,0 +1,28 @@
+{
+  "name": "bloom-api",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/backend/src/server.js --production",
+    "build": "tsc",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "seed": "node --import tsx src/seed.ts",
+    "mongo:local": "node --import tsx scripts/mongo.ts",
+    "seed:production": "node dist/backend/src/seed.js --production"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.1.0",
+    "@fastify/rate-limit": "^10.3.0",
+    "dotenv": "^17.2.3",
+    "fastify": "^5.6.2",
+    "mongodb": "^7.0.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "mongodb-memory-server-core": "^10.3.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.2"
+  }
+}

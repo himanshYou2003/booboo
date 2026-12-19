@@ -1,0 +1,27 @@
+export const colors = {
+  ink: "#123f35",
+  forest: "#104536",
+  deep: "#0c352b",
+  sage: "#daeadb",
+  muted: "#537369",
+  paper: "#fffcf1",
+  gold: "#f5ca76",
+  blush: "#ffe3ce",
+  border: "#dce4d4",
+  lilac: "#eae1fa",
+  lagoon: "#c9e9e5",
+};
+export const meadowTints = [
+  "#f8d27c",
+  "#ffd37a",
+  "#e3b1fc",
+  "#ffadae",
+  "#9cc7ff",
+  "#a9adf0",
+  "#ffb78f",
+  "#A6DB85",
+  "#d9a3e6",
+  "#81daa6",
+  "#a0a4dc",
+  "#8ae9e2",
+];

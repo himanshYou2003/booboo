@@ -1,0 +1,67 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useEffect, useState, useRef } from "react";
+import { randomUUID } from "expo-crypto";
+import { request } from "../../../services/remote";
+
+import { Puzzle } from "../../../content/catalog";
+import { Finish, Result, score } from "../../../progress/score";
+import type { Account } from "../../auth/services/session";
+export function useJournal(user: Account | null, synced: boolean) {
+  const storage = "bloom.journal." + (user?.name ?? "guest");
+  const [items, update] = useState<Result[]>([]);
+  const [loaded, ready] = useState(false);
+  const [error, fail] = useState(false),
+    [tick, retry] = useState(0);
+  const [revision, bump] = useState(0);
+  const sending = useRef(false);
+  useEffect(() => {
+    AsyncStorage.getItem(storage)
+      .then((raw) => {
+        const old: Result[] = JSON.parse(raw ?? "[]");
+        update((prev) => [...prev, ...old]);
+        ready(true);
+      })
+      .catch(() => fail(true));
+  }, []);
+  useEffect(() => {
+    if (loaded)
+      void AsyncStorage.setItem(storage, JSON.stringify(items)).catch(() =>
+        fail(true),
+      );
+  }, [loaded, items]);
+  useEffect(() => {
+    if (!user || !loaded || !synced || !items.length || sending.current) return;
+    if (error) {
+      const id = setTimeout(() => {
+        fail(false);
+        retry(tick + 1);
+      }, 15000);
+      return () => clearTimeout(id);
+    }
+    const { id, key, path, guided } = items[items.length - 1];
+    sending.current = true;
+    request("me/wins", "POST", user.token, { id, key, path, guided })
+      .then(() => {
+        sending.current = false;
+        update((prev) => prev.filter((item) => item.id !== id));
+        bump((n) => n + 1);
+      })
+      .catch(() => {
+        sending.current = false;
+        fail(true);
+      });
+  }, [items, user, loaded, synced, error, tick]);
+  function record(p: Puzzle, run: Pick<Finish, "path" | "guided">) {
+    const item = {
+      id: randomUUID(),
+      key: p.key,
+      path: run.path,
+      guided: run.guided,
+      title: p.title,
+      score: score(p, run.path.length),
+      at: new Date().toISOString(),
+    };
+    update((old) => [item, ...old]);
+  }
+  return { items, record, revision, error };
+}

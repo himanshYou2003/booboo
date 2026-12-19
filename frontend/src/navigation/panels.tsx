@@ -1,0 +1,103 @@
+import React from "react";
+import { ScreenProps } from "../hooks/useGame";
+import { BackupPanel } from "../features/backup/components/BackupPanel";
+
+import { Discoveries } from "../features/achievements/screens/Discoveries";
+import { DailyChallenge } from "../features/dailyChallenge/screens/DailyChallenge";
+import { Explore } from "../features/explore/screens/Explore";
+import { Modes } from "../features/home/screens/HomeScreen";
+import { Auth } from "../features/auth/screens/AuthScreen";
+import {
+  Details,
+  Card,
+  Files,
+  Album,
+} from "../features/collection/screens/Collection";
+
+import { Screen, Heading, Tile } from "../components/layout";
+
+import { ProfileScreen } from "../features/profile/screens/ProfileScreen";
+import { HelpScreen } from "../features/settings/screens/HelpScreen";
+import { SettingsScreen } from "../features/settings/screens/SettingsScreen";
+import { WinScreen } from "../features/gameplay/screens/WinScreen";
+import { Results } from "../features/leaderboard/screens/ResultsScreen";
+type PanelName = Exclude<
+  Screen,
+  "home" | "game" | "classic" | "garden" | "treasures"
+>;
+type Panel = React.ComponentType<ScreenProps>;
+const scores =
+  (history: boolean): Panel =>
+  ({ user, go, journal }) => (
+    <Results
+      {...{ user, go, history }}
+      revision={journal.revision}
+      items={journal.items}
+    />
+  );
+const auth =
+  (mode: "signin" | "signup"): Panel =>
+  ({ go, save, setUser }) => <Auth {...{ go, save, mode }} done={setUser} />;
+const collection =
+  (mode: "trails" | "masterpiece"): Panel =>
+  ({ save, start }) => (
+    <>
+      <Heading
+        label="Puzzle collection"
+        title={mode === "trails" ? "Butterfly trails" : "Masterpiece"}
+      />
+      <Explore {...{ mode, save, start }} />
+    </>
+  );
+
+// Adding a route requires a renderer or an explicit full-screen layout.
+export const panels: Record<PanelName, Panel> = {
+  explore: ({ save, go, start }) => <Modes {...{ save, go, start }} />,
+  daily: ({ save, start }) => (
+    <>
+      <Heading label="Puzzle collection" title="Daily Seed" />
+      <DailyChallenge {...{ save, start }} />
+    </>
+  ),
+  trails: collection("trails"),
+  masterpiece: collection("masterpiece"),
+  profile: ProfileScreen,
+  signin: auth("signin"),
+  signup: auth("signup"),
+  ranking: scores(false),
+  history: scores(true),
+  backup: ({ go, backup, user }) => (
+    <>
+      <Tile
+        title="Save files"
+        icon="share"
+        note="Export or import JSON"
+        action={() => go("files")}
+      />
+      <BackupPanel backup={backup} account={!!user} />
+    </>
+  ),
+  files: ({ save, set, go }) => (
+    <Files
+      save={save}
+      restore={(v) => {
+        set(v);
+        go("home");
+      }}
+    />
+  ),
+  collection: ({ save, details }) => <Album save={save} show={details} />,
+  discoveries: ({ save }) => <Discoveries n={save.order.length} />,
+  details: ({ selection, save, start, show, go }) =>
+    selection ? (
+      <Details
+        {...{ selection, save, start, show }}
+        card={() => go("postcard")}
+      />
+    ) : null,
+  postcard: ({ selection }) =>
+    selection ? <Card selection={selection} /> : null,
+  settings: SettingsScreen,
+  help: HelpScreen,
+  win: WinScreen,
+};
