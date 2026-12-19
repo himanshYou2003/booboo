@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import { Btn, s } from "../../../components/controls";
+import { ui, Heading } from "../../../components/layout";
 import type { useBackup } from "../hooks/useBackup";
 export function BackupPanel({
   backup: b,
@@ -13,7 +14,7 @@ export function BackupPanel({
     [token, enter] = useState("");
   return (
     <>
-      <Text style={s.heading}>Game backup</Text>
+      <Heading label="Sync & restore" title="Game backup" />
       <Text accessibilityLiveRegion="polite" style={s.text}>
         {b.busy ? "Checking backup…" : b.status}
       </Text>
@@ -92,13 +93,7 @@ export function BackupPanel({
             action={() => void b.enable()}
           />
           <TextInput
-            style={{
-              padding: 12,
-              borderWidth: 1,
-              borderRadius: 12,
-              borderColor: "#70987a",
-              width: "100%",
-            }}
+            style={ui.input}
             secureTextEntry
             placeholder="Existing backup key"
             placeholderTextColor="#527562"

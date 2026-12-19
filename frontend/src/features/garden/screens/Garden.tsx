@@ -1,27 +1,30 @@
 import { usePulse } from "../../../hooks/usePulse";
-import { meadowTints } from "../../../components/theme";
+import { meadowTints, t } from "../../../components/theme";
 import { Sky } from "../components/Sky";
 import React, { useState, useRef, useEffect } from "react";
 import { Animated, View, Text, Pressable, Platform } from "react-native";
-import { Save, mix, Bloom } from "../../../progress/game";
-import { campaign, meadow, puzzle, Puzzle } from "../../../content/catalog";
+import { Save, mix, fresh } from "../../../progress/game";
+import { GardenPager } from "../components/GardenPager";
+import {
+  gardenPlots,
+  initialPage,
+  secretUnlocked,
+  playbackSlots,
+} from "../plots";
+import { levelKey } from "../../levelMap/utils/trail";
+import { Grass } from "../../gameplay/components/Meadow";
+import { puzzle, Puzzle } from "../../../content/catalog";
 import { label, x, y } from "../../../engine/puzzle";
-import { Butterfly, Flower, name, Icon } from "../../../components/art";
+import { Butterfly, Flower } from "../../../components/art";
 import { Btn, s } from "../../../components/controls";
 import { play } from "../../../platform/audio";
-export function Garden({
+export function Treasures({
   save,
   set,
   start,
   width,
   reduced,
-  showDetails,
-  treasure,
-  go,
 }: {
-  treasure: boolean;
-  go: (s: "garden" | "treasures" | "collection" | "discoveries") => void;
-  showDetails: (v: { p: Puzzle; b: Bloom }) => void;
   save: Save;
   set: (v: Save) => void;
   start: (p: Puzzle) => void;
@@ -29,15 +32,14 @@ export function Garden({
   reduced: boolean;
 }) {
   const n = save.order.length;
-  const [page, turn] = useState(
-    Math.max(0, Math.floor(save.order.indexOf(save.current.i) / 10)),
-  );
-  const plants = save.order
-    .slice(page * 10, page * 10 + 10)
-    .map((i) => campaign[i]);
-  const [selected, select] = useState(-1),
-    [variant, show] = useState(0),
-    [parent, pick] = useState(-1);
+  const [page, turn] = useState(() => initialPage(save));
+  const plots = gardenPlots(save, page);
+  const planted = playbackSlots(save, plots);
+  const [target, focus] = useState<number>();
+  const [rising, riseWith] = useState<number[]>();
+  const [parent, pick] = useState(-1);
+  const isMarked = (i: number) =>
+    plots[i].level === (parent < 0 ? target : parent);
   const [finale, finish] = useState(false);
   const [flight, fly] = useState<{ seed: number; caption: string } | null>(
     null,
@@ -48,7 +50,7 @@ export function Garden({
   const wings = usePulse(!reduced && !!flight, 165);
   const lift = useRef(new Animated.Value(0)).current;
   const w = width / 5;
-  const entry = (i: number) => save.records[plants[i].key];
+  const entry = (i: number) => save.records[plots[i].key];
   const flower = (i: number) => entry(i).flowers[0];
   function stop() {
     clearTimeout(timer.current);
@@ -63,7 +65,7 @@ export function Garden({
     },
     [],
   );
-  function perform(queue: number[], alternate?: Bloom, closing = false) {
+  function perform(queue: number[], closing = false) {
     stop();
     const speed = queue.length > 1 ? 265 : 480;
     function launch(j: number) {
@@ -75,7 +77,7 @@ export function Garden({
         return;
       }
       const i = queue[j],
-        b = alternate ?? flower(i),
+        b = flower(i),
         home = { x: ((i % 5) + 0.5) * w - 20, y: 160 + Math.floor(i / 5) * 87 };
       pos.setValue(home);
       function step(k: number) {
@@ -86,7 +88,7 @@ export function Garden({
           seed: b.seed,
           caption:
             "Level " +
-            (plants[i].i + 1) +
+            plots[i].level +
             " · " +
             b.path
               .slice(0, k + 1)
@@ -110,28 +112,31 @@ export function Garden({
     launch(0);
   }
   function tap(i: number) {
-    if (!plants[i]) return;
-    if (treasure) {
-      if (parent < 0 || parent === i) return pick(parent === i ? -1 : i);
-      const seed = mix(
-        flower(Math.min(parent, i)).seed,
-        flower(Math.max(parent, i)).seed,
-      );
-      set({
-        ...save,
-        crosses: [seed, ...save.crosses.filter((v) => v !== seed)],
-      });
-      pick(-1);
-      return;
-    }
-    select(i);
-    show(0);
+    const plot = plots[i];
+    if (!plot.planted) return;
+    focus(undefined);
     perform([i]);
+    if (n < 2) return;
+    if (parent < 0 || parent === plot.level)
+      return pick(parent === plot.level ? -1 : plot.level);
+    const first = Math.min(parent, plot.level),
+      last = Math.max(parent, plot.level);
+    const seed = mix(
+      save.records[levelKey(first)].flowers[0].seed,
+      save.records[levelKey(last)].flowers[0].seed,
+    );
+    set({
+      ...save,
+      crosses: [seed, ...save.crosses.filter((v) => v !== seed)],
+    });
+    pick(-1);
   }
-  const secret = puzzle("secret", page);
+  const secret = secretUnlocked(page, n) ? puzzle("secret", page) : null;
   function rise() {
+    if (!secret || rising) return;
     stop();
     if (reduced) return start(secret);
+    riseWith((save.runs[secret.key] ?? fresh(save, secret)).parents);
     lift.setValue(0);
     Animated.timing(lift, {
       toValue: 1,
@@ -142,128 +147,185 @@ export function Garden({
     });
   }
   useEffect(() => () => lift.stopAnimation(), [lift]);
+  const textColor = { color: save.night ? t.paper : t.ink };
+  const secondary = {
+    backgroundColor: save.night ? t.paper : "#fffbedb0",
+    borderWidth: 0,
+    boxShadow: "none",
+    paddingHorizontal: 10,
+    minHeight: 44,
+  };
   const tint = meadowTints[page % meadowTints.length];
 
   return (
     <>
-      <View
-        style={[s.panel, { width, borderTopWidth: 5, borderTopColor: tint }]}
-      >
-        <Text style={s.heading}>{treasure ? "Treasures" : meadow(page)}</Text>
-        <Text style={s.text}>
+      <View style={{ width, alignItems: "center", gap: 6 }}>
+        <GardenPager
+          page={page}
+          night={save.night}
+          planted={planted.length}
+          onPage={(next, level) => {
+            riseWith(undefined);
+            focus(level);
+            stop();
+            lift.stopAnimation();
+            lift.setValue(0);
+            turn(next);
+          }}
+        />
+        <Text style={[s.text, textColor, { fontSize: 14 }]}>
           {flight?.caption ??
-            (treasure
-              ? "Choose two flowers to cross."
-              : n
-                ? "Tap a flower to hear its journey."
-                : "Solve a Classic level to plant your first flower.")}
+            (n < 2
+              ? "Tap a flower to hear its melody."
+              : parent < 0
+                ? "Treasures · Choose two flowers to cross."
+                : "Level " + parent + " selected · Choose a second flower.")}
         </Text>
-        {n > 10 && (
-          <View style={s.row}>
-            {Array.from({ length: Math.ceil(n / 10) }, (_, i) => (
-              <Btn
-                key={i}
-                title={String(i + 1)}
-                active={page === i}
-                action={() => {
-                  stop();
-                  turn(i);
-                  select(-1);
-                  pick(-1);
-                }}
-              />
-            ))}
-          </View>
-        )}
       </View>
       <View
         style={{
           width,
           height: 365,
-          borderRadius: 45,
-          backgroundColor: tint + "23",
         }}
       >
         <Sky
           count={n}
+          tint={tint}
           width={width}
           night={save.night}
           reduced={reduced}
-          finale={finale ? plants.map((_, i) => flower(i).seed) : []}
+          finale={
+            finale
+              ? planted.map((i) => ({ slot: i, seed: flower(i).seed }))
+              : []
+          }
         />
-        {Array.from({ length: 10 }, (_, i) => (
-          <Pressable
-            key={i}
-            disabled={!plants[i]}
-            onPress={() => tap(i)}
-            accessibilityLabel={plants[i]?.title ?? "Sprout"}
-            style={{
-              position: "absolute",
-              alignItems: "center",
-              left: (i % 5) * w,
-              top: 162 + Math.floor(i / 5) * 87,
-              width: w,
-              height: 88,
-              justifyContent: "flex-end",
-              backgroundColor: parent === i ? "#fff8" : "transparent",
-              borderRadius: 35,
-            }}
-          >
-            <View style={{ position: "absolute", bottom: 9 }}>
-              <Icon
-                icon="garden"
-                size={40}
-                color={plants[i] ? "#285d34" : "#e0f7ae"}
-              />
-            </View>
-            {plants[i] && (
-              <>
-                <Animated.View
-                  style={{
-                    transform: [
-                      {
-                        translateY: lift.interpolate({
-                          inputRange: [0, 1],
-                          outputRange: [0, -140 - (i % 4) * 21],
-                        }),
-                      },
-                      {
-                        rotate: wind.interpolate({
-                          inputRange: [0, 1],
-                          outputRange: [
-                            (i % 2 ? -4 : 3) + "deg",
-                            (i % 2 ? 5 : -3) + "deg",
-                          ],
-                        }),
-                      },
-                      {
-                        translateX: wind.interpolate({
-                          inputRange: [0, 1],
-                          outputRange: [-2, 3],
-                        }),
-                      },
-                    ],
-                  }}
-                >
-                  <Flower layer seed={flower(i).seed} size={Math.min(w, 58)} />
-                </Animated.View>
+        {rising
+          ? rising.map((seed, i) => (
+              <Animated.View
+                pointerEvents="none"
+                key={i}
+                style={{
+                  position: "absolute",
+                  width: w,
+                  alignItems: "center",
+                  left: (i % 5) * w,
+                  top: 162 + Math.floor(i / 5) * 87,
+                  transform: [
+                    {
+                      translateY: lift.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [0, -110 - (i % 4) * 15],
+                      }),
+                    },
+                  ],
+                }}
+              >
+                <Flower layer seed={seed} size={Math.min(w, 58)} />
+              </Animated.View>
+            ))
+          : plots.map((plot, i) => (
+              <Pressable
+                key={i}
+                accessibilityRole="button"
+                accessibilityState={{
+                  disabled: !plot.planted,
+                  selected: isMarked(i),
+                }}
+                disabled={!plot.planted}
+                onPress={() => tap(i)}
+                accessibilityLabel={
+                  plot.planted
+                    ? "Level " + plot.level
+                    : (plot.started ? "Resume level " : "Play level ") +
+                      plot.level
+                }
+                style={{
+                  position: "absolute",
+                  alignItems: "center",
+                  left: (i % 5) * w,
+                  top: 162 + Math.floor(i / 5) * 87,
+                  width: w,
+                  height: 88,
+                  justifyContent: "flex-end",
+                }}
+              >
+                {plot.planted ? (
+                  <Animated.View
+                    style={{
+                      transform: [
+                        {
+                          rotate: wind.interpolate({
+                            inputRange: [0, 1],
+                            outputRange: [
+                              (i % 2 ? -4 : 3) + "deg",
+                              (i % 2 ? 5 : -3) + "deg",
+                            ],
+                          }),
+                        },
+                        {
+                          translateX: wind.interpolate({
+                            inputRange: [0, 1],
+                            outputRange: [-2, 3],
+                          }),
+                        },
+                      ],
+                    }}
+                  >
+                    <Flower
+                      layer
+                      seed={flower(i).seed}
+                      size={Math.min(w, 58)}
+                    />
+                  </Animated.View>
+                ) : (
+                  <View
+                    style={{
+                      height: 56,
+                      alignItems: "center",
+                      justifyContent: "flex-end",
+                    }}
+                  >
+                    <Grass
+                      legal
+                      focused={plot.started}
+                      size={plot.started ? 94 : 86}
+                    />
+                  </View>
+                )}
                 <Text
+                  adjustsFontSizeToFit
+                  numberOfLines={1}
                   style={[
                     s.text,
                     {
-                      backgroundColor: "#fffdee",
-                      borderRadius: 15,
-                      paddingHorizontal: 9,
-                      fontSize: 14,
+                      maxWidth: w - 3,
+                      paddingHorizontal: plot.level > 9999 ? 2 : 7,
+                      fontSize: plot.level > 9999 ? 11 : 14,
+                      backgroundColor: isMarked(i)
+                        ? t.gold
+                        : plot.planted
+                          ? t.paper
+                          : plot.started
+                            ? "#ffe598"
+                            : "transparent",
+                      color:
+                        !isMarked(i) &&
+                        !plot.planted &&
+                        !plot.started &&
+                        save.night
+                          ? t.paper
+                          : t.ink,
+                      borderRadius: 12,
                     },
                   ]}
                 >
-                  {plants[i].i + 1}
+                  {plot.level > 999999
+                    ? "…" + String(plot.level).slice(-4)
+                    : plot.level}
                 </Text>
-              </>
-            )}
-          </Pressable>
-        ))}
+              </Pressable>
+            ))}
         {flight && (
           <Animated.View
             pointerEvents="none"
@@ -284,123 +346,69 @@ export function Garden({
           </Animated.View>
         )}
       </View>
-      <View style={[s.panel, { width }]}>
-        {selected >= 0 && !treasure && (
-          <>
-            <Text style={s.heading}>
-              {name(entry(selected).flowers[variant].seed)}
-            </Text>
-            <Text style={s.text}>
-              Best {entry(selected).best} ·{" "}
-              {entry(selected).flowers[variant].path.map(label).join(" → ")}
-            </Text>
-            <View style={s.row}>
-              {entry(selected).flowers.map((b, i) => (
-                <Btn
-                  key={i}
-                  active={i === variant}
-                  action={() => {
-                    show(i);
-                    perform([selected], b);
-                  }}
-                >
-                  <Flower seed={b.seed} layer size={38} />
-                </Btn>
-              ))}
-              <Btn
-                title="Details"
-                action={() =>
-                  showDetails({
-                    p: plants[selected],
-                    b: entry(selected).flowers[variant],
-                  })
-                }
-              />
-              <Btn
-                title="Replay level"
-                action={() => start(plants[selected])}
-              />
-            </View>
-          </>
-        )}
-        {treasure && (
-          <View style={s.row}>
-            {[
-              ...save.crosses,
-              ...Object.entries(save.records)
-                .filter(([key]) => /^(weekly|secret)/.test(key))
-                .map(([, v]) => v.flowers[0].seed),
-            ].map((seed, i) => (
-              <Flower key={i} seed={seed} layer />
-            ))}
-          </View>
-        )}
+      <View style={[s.panel, { width, gap: 10 }]}>
         <View style={s.row}>
-          {!treasure && (
-            <>
-              <Btn title="Collection" action={() => go("collection")} />
-              <Btn title="Discoveries" action={() => go("discoveries")} />
-            </>
-          )}
+          {[
+            ...save.crosses,
+            ...Object.entries(save.records)
+              .filter(([key]) => /^(weekly|secret)/.test(key))
+              .map(([, v]) => v.flowers[0].seed),
+          ].map((seed, i) => (
+            <Flower key={i} seed={seed} layer />
+          ))}
+        </View>
+        <View style={[s.row, { gap: 6 }]}>
           {flight || finale ? (
-            <Btn title="Stop" action={stop} />
+            <Btn style={secondary} title="Stop" action={stop} />
           ) : (
-            n >= 5 && (
+            n >= 5 &&
+            planted.length > 0 && (
               <Btn
+                style={secondary}
                 title="Play garden"
-                action={() => perform(plants.map((_, i) => i))}
+                action={() => perform(planted)}
               />
             )
           )}
-          {n >= 60 && !flight && !finale && (
+          {n >= 60 && planted.length > 0 && !flight && !finale && (
             <Btn
+              style={secondary}
               title="Play finale"
-              action={() =>
-                perform(
-                  plants.map((_, i) => i),
-                  undefined,
-                  true,
-                )
-              }
+              action={() => perform(planted, true)}
             />
           )}
-          {plants.length >= (page ? 10 : 5) && (
+          {secret && (
             <Btn
               title={
                 save.records[secret.key] ? "Secret bloom" : "Secret Garden"
               }
               active
-              style={{ backgroundColor: "#7747a1" }}
               action={rise}
-            />
-          )}
-          {n >= 2 && (
-            <Btn
-              title={treasure ? "Meadow" : "Treasures"}
-              action={() => {
-                go(treasure ? "garden" : "treasures");
-                pick(-1);
-              }}
             />
           )}
           {n >= 3 && (
             <Btn
+              style={secondary}
               title={save.night ? "Sunrise" : "Moonlight"}
               action={() => set({ ...save, night: !save.night })}
             />
           )}
-          {n >= 3 && (
+          {n >= 3 && planted.length > 0 && (
             <Btn
+              style={secondary}
               title={
                 ["🐝", "🐞", "🐌", "🐸"][(new Date().getDate() + page) % 4]
               }
               access="Garden visitor"
               action={() =>
-                perform([(new Date().getDate() + page) % plants.length])
+                perform([
+                  planted[(new Date().getDate() + page) % planted.length],
+                ])
               }
             />
           )}
           <Btn
+            style={secondary}
             icon={save.sound ? "sound" : "mute"}
             access="Toggle sound"
             action={() => {

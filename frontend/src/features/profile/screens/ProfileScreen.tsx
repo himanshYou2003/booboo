@@ -1,12 +1,63 @@
 import React, { useState } from "react";
-import { View, Text } from "react-native";
+import {
+  View,
+  Text,
+  Pressable,
+  StyleSheet,
+  useWindowDimensions,
+} from "react-native";
 import { logout } from "../../auth/services/session";
 import { Btn, s } from "../../../components/controls";
-import { Flower } from "../../../components/art";
-import { Heading, Tile, ui } from "../../../components/layout";
+import Svg, { Path, Circle } from "react-native-svg";
+import { Flower, Icon } from "../../../components/art";
+import { ui } from "../../../components/layout";
 import { t } from "../../../components/theme";
 
 import type { ScreenProps } from "../../../hooks/useGame";
+const links = [
+  ["history", "Score history"],
+  ["collection", "My collection"],
+  ["backup", "Game backup"],
+  ["settings", "Settings"],
+] as const;
+
+function MenuIcon({ route }: { route: (typeof links)[number][0] }) {
+  if (route === "collection") return <Flower seed={4} size={29} />;
+  return (
+    <Svg
+      width={26}
+      height={26}
+      viewBox="0 0 24 24"
+      stroke={t.ink}
+      strokeWidth={1.7}
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      fill="none"
+    >
+      {route === "history" ? (
+        <>
+          <Path fill="#ffd660" d="M6 3H18V9A6 6 0 0 1 6 9Z" />
+          <Path d="M6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 15V20M7 21H17" />
+        </>
+      ) : route === "backup" ? (
+        <>
+          <Path
+            d="M6 19A5 5 0 0 1 5 9A7 7 0 0 1 18.5 10A4.5 4.5 0 0 1 18 19Z"
+            fill="#aadeff"
+          />
+          <Path d="M12 16V9M9 12L12 9L15 12" />
+        </>
+      ) : (
+        <>
+          <Path d="M3 7H21M3 17H21" />
+          <Circle cx={8} cy={7} r={3} fill="#b5eb88" />
+          <Circle cx={16} cy={17} r={3} fill="#b5eb88" />
+        </>
+      )}
+    </Svg>
+  );
+}
+
 export function ProfileScreen({
   save,
   user,
@@ -19,45 +70,78 @@ export function ProfileScreen({
   "save" | "user" | "backup" | "go" | "journal" | "setUser"
 >) {
   const [leaving, signingOut] = useState(false);
+  const compact = useWindowDimensions().height < 720;
+  const records = Object.values(save.records);
+  const latest = records.at(-1)?.flowers[0]?.seed;
   return (
     <>
-      <Flower seed={save.order.length + 5} layer size={68} />
-      <Heading
-        label={user ? "My profile" : "Guest player"}
-        title={user?.name ?? "Your garden"}
-      />
+      <View style={styles.identity}>
+        <View style={styles.bouquet} pointerEvents="none">
+          <Flower seed={3} size={compact ? 34 : 44} />
+          <View style={{ marginHorizontal: -6, zIndex: 1, marginBottom: 9 }}>
+            <Flower seed={latest ?? 4} layer size={compact ? 62 : 82} />
+          </View>
+          <Flower seed={2} size={compact ? 34 : 44} />
+        </View>
+        <Text accessibilityRole="header" style={[s.heading, styles.name]}>
+          {user?.name ?? "Guest player"}
+        </Text>
+      </View>
       {user ? (
-        <>
+        <View style={{ gap: 4 }}>
           <Text style={ui.small}>{user.email}</Text>
           <Text style={ui.small}>
             {backup.busy ? "Saving…" : backup.status}
           </Text>
-        </>
+        </View>
       ) : (
-        <View style={s.row}>
-          <Btn title="Sign in" active icon="user" action={() => go("signin")} />
-          <Btn title="Sign up" action={() => go("signup")} />
+        <View style={[s.row, { gap: 12 }]}>
+          <Btn
+            title="Sign in"
+            active
+            style={styles.auth}
+            action={() => go("signin")}
+          />
+          <Btn
+            title="Sign up"
+            style={{ ...styles.auth, backgroundColor: t.paper }}
+            action={() => go("signup")}
+          />
         </View>
       )}
-      <Tile
-        title="Score history"
-        icon="history"
-        color={t.lilac}
-        note="Personal best & completed puzzles"
-        action={() => go("history")}
-      />
-      <Tile
-        title="My collection"
-        note={save.order.length + " Classic flowers"}
-        action={() => go("collection")}
-      />
-      <Tile
-        icon="share"
-        title="Game backup"
-        note="Sync, export & restore"
-        action={() => go("backup")}
-      />
-      <Tile icon="sound" title="Settings" action={() => go("settings")} />
+      <View style={[styles.menu, { marginTop: compact ? 4 : 16 }]}>
+        {links.map(([route, title], i) => (
+          <Pressable
+            key={route}
+            accessibilityRole="button"
+            accessibilityLabel={
+              route === "collection"
+                ? `${title}, ${records.length} ${records.length === 1 ? "puzzle" : "puzzles"}`
+                : title
+            }
+            onPress={() => go(route)}
+            style={({ pressed }) => [
+              styles.link,
+              {
+                minHeight: compact ? 54 : 64,
+                borderTopWidth: i ? 1 : 0,
+                opacity: pressed ? 0.56 : 1,
+              },
+            ]}
+          >
+            <View style={styles.glyph}>
+              <MenuIcon route={route} />
+            </View>
+            <Text style={[s.text, styles.linkTitle]}>{title}</Text>
+            {route === "collection" && (
+              <Text style={ui.small}>
+                {records.length.toLocaleString("en-US")}
+              </Text>
+            )}
+            <Icon icon="next" size={17} color={t.muted} />
+          </Pressable>
+        ))}
+      </View>
       {user && (
         <>
           {(!backup.synced || journal.items.length > 0) && (
@@ -83,3 +167,21 @@ export function ProfileScreen({
     </>
   );
 }
+
+const styles = StyleSheet.create({
+  identity: { alignItems: "center", gap: 8, width: "100%" },
+  bouquet: { flexDirection: "row", alignItems: "flex-end" },
+  name: { fontFamily: "BloomDisplay", fontSize: 30 },
+  auth: { minWidth: 112, minHeight: 46 },
+  menu: { width: "100%", maxWidth: 360 },
+  link: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 13,
+    paddingHorizontal: 5,
+    paddingVertical: 10,
+    borderTopColor: "#32644029",
+  },
+  glyph: { width: 32, alignItems: "center" },
+  linkTitle: { flex: 1, textAlign: "left", fontSize: 17 },
+});

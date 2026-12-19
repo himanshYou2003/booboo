@@ -10,7 +10,7 @@ import {
   sessionSchema,
   userSchema,
 } from "../models";
-import { initial } from "../engine/domain";
+import { initial, resumeUnlocked } from "../engine/domain";
 import { Problem, validateSave } from "../validators/progress";
 
 import { digest, random, hash } from "../utils/credentials";
@@ -29,13 +29,14 @@ export function accounts(app: FastifyInstance, db: Db) {
     return {
       token,
       name: user.account.name,
+      firstName: user.account.firstName,
       email: user.account.email,
       revision: user.revision,
-      save: user.save,
+      save: resumeUnlocked(user.save),
     };
   }
   app.post("/v1/auth/signup", limits, async (req, reply) => {
-    const { email, password, save } = signUpSchema.parse(req.body);
+    const { email, password, firstName, save } = signUpSchema.parse(req.body);
     const salt = random(),
       passwordHash = (await hash(password, salt)).toString("hex");
     const id = randomBytes(5).toString("hex");
@@ -47,7 +48,13 @@ export function accounts(app: FastifyInstance, db: Db) {
       id.slice(-6).toUpperCase();
     const user = userSchema.parse({
       _id: "user:" + random(),
-      account: { email, salt, hash: passwordHash, name },
+      account: {
+        email,
+        salt,
+        hash: passwordHash,
+        name,
+        ...(firstName === undefined ? {} : { firstName }),
+      },
       save: save === undefined ? initial : validateSave(save),
       revision: 0,
       createdAt: new Date(),

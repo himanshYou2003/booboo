@@ -4,9 +4,14 @@ import { randomUUID } from "expo-crypto";
 import { request } from "../../../services/remote";
 
 import { Puzzle } from "../../../content/catalog";
+import type { Save } from "../../../progress/game";
 import { Finish, Result, score } from "../../../progress/score";
 import type { Account } from "../../auth/services/session";
-export function useJournal(user: Account | null, synced: boolean) {
+export function useJournal(
+  user: Account | null,
+  synced: boolean,
+  records: Save["records"],
+) {
   const storage = "bloom.journal." + (user?.name ?? "guest");
   const [items, update] = useState<Result[]>([]);
   const [loaded, ready] = useState(false);
@@ -38,7 +43,12 @@ export function useJournal(user: Account | null, synced: boolean) {
       }, 15000);
       return () => clearTimeout(id);
     }
-    const { id, key, path, guided } = items[items.length - 1];
+    // After restoring an older backup, defer missing wins without blocking
+    // newer scores. They become eligible again when their record returns.
+    let index = items.length - 1;
+    while (index >= 0 && !records[items[index].key]) index--;
+    if (index < 0) return;
+    const { id, key, path, guided } = items[index];
     sending.current = true;
     request("me/wins", "POST", user.token, { id, key, path, guided })
       .then(() => {
@@ -50,7 +60,7 @@ export function useJournal(user: Account | null, synced: boolean) {
         sending.current = false;
         fail(true);
       });
-  }, [items, user, loaded, synced, error, tick]);
+  }, [items, user, loaded, synced, records, error, tick]);
   function record(p: Puzzle, run: Pick<Finish, "path" | "guided">) {
     const item = {
       id: randomUUID(),

@@ -3,7 +3,7 @@ import { FastifyRequest } from "fastify";
 import { Db } from "mongodb";
 
 import { players, Player, saveSchema } from "../models";
-import { Save } from "../engine/domain";
+import { resumeUnlocked, Save } from "../engine/domain";
 import { Problem } from "../validators/progress";
 
 import { identity } from "../middleware/identity";
@@ -13,7 +13,7 @@ export function backupStore(db: Db) {
   async function read(req: FastifyRequest) {
     const player = await collection.findOne({ _id: await identity(db, req) });
     if (!player) throw new Problem(401, "Invalid player key");
-    return player;
+    return { ...player, save: resumeUnlocked(player.save) };
   }
   function snapshot(p: Player) {
     return { revision: p.revision, save: p.save, updatedAt: p.updatedAt };

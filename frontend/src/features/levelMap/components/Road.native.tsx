@@ -12,20 +12,11 @@ export function Road({ width, height, stroke, d }: RoadProps) {
       <Group style="stroke">
         <Path
           path={d}
-          color="#685316"
-          opacity={0.34}
-          strokeWidth={stroke + 9}
-          transform={[{ translateX: 2 }, { translateY: 5 }]}
-        />
-        <Path
-          path={d}
-          color="#ae702d"
+          color="#fff8dc"
           strokeWidth={stroke + 5}
-          transform={[{ translateY: 3 }]}
+          strokeCap="round"
         />
-        <Path path={d} color="#fff2ba" strokeWidth={stroke + 4} />
-        <Path path={d} color="#edb970" strokeWidth={stroke} />
-        <Path path={d} color="#ffd995" strokeWidth={stroke - 5} />
+        <Path path={d} color="#ffe39c" strokeWidth={stroke} strokeCap="round" />
         <Path path={d} color="#fff8ce" strokeWidth={4} strokeCap="round">
           <DashPathEffect intervals={[4, 12]} />
         </Path>

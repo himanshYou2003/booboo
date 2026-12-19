@@ -14,6 +14,12 @@ import {
 } from "../engine/domain";
 export function apply(s: Save, command: Action): { save: Save; hint?: object } {
   const p = s.current;
+  if (
+    command.type !== "open" &&
+    command.type !== "settings" &&
+    command.type !== "cross"
+  )
+    unlocked(s, p);
   const run = s.runs[p.key] ?? fresh(s, p);
   const { board, states } = reconstruct(p, run);
   switch (command.type) {

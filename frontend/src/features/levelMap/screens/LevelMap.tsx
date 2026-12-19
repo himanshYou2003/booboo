@@ -19,6 +19,7 @@ import { Flower, Icon } from "../../../components/art";
 import { Btn, s } from "../../../components/controls";
 import { ui, Heading } from "../../../components/layout";
 import { t } from "../../../components/theme";
+import { MapCompanion } from "../components/MapCompanion";
 import { Terrain } from "../components/Terrain";
 import {
   levelKey,
@@ -36,15 +37,18 @@ type Props = {
   save: Save;
   start: (p: Puzzle) => void;
   reduced: boolean;
-  back: () => void;
+  directory: boolean;
+  toggle: (open: boolean) => void;
 };
 
 function Directory({
   save,
   jump,
+  reduced,
   close,
 }: {
   save: Save;
+  reduced: boolean;
   jump: (n: number) => void;
   close: () => void;
 }) {
@@ -72,76 +76,94 @@ function Directory({
           flex: 1,
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#052921a8",
+          backgroundColor: t.paper,
           padding: 16,
         }}
       >
         <View
-          style={[
-            s.panel,
-            { height: "94%", maxHeight: 755, width: "100%", maxWidth: 445 },
-          ]}
+          style={{
+            maxHeight: 755,
+            width: "100%",
+            maxWidth: 445,
+            flexShrink: 1,
+          }}
         >
-          <View style={[ui.line, { justifyContent: "space-between" }]}>
-            <Heading
-              title="Level map"
-              label={campaign.length + " Classic · Endless"}
-            />
+          <View
+            style={[
+              ui.line,
+              { paddingHorizontal: 8, marginBottom: 14, gap: 6 },
+            ]}
+          >
+            <View style={{ flex: 1 }}>
+              <Heading
+                title="Level map"
+                label={campaign.length + " Classic · Endless"}
+              />
+            </View>
+            {save.pip && <MapCompanion caption save={save} reduced={reduced} />}
             <Btn access="Close map index" icon="close" action={close} />
           </View>
-          <View style={ui.line}>
-            <TextInput
-              accessibilityLabel="Level number"
-              value={input}
-              onChangeText={enter}
-              placeholder="Level number"
-              keyboardType="number-pad"
-              returnKeyType="go"
-              maxLength={10}
-              onSubmitEditing={submit}
-              style={[ui.input, { flex: 1 }]}
-              placeholderTextColor={t.muted}
-            />
-            <Btn title="Go" disabled={!valid} active action={submit} />
-          </View>
-          <View style={s.row}>
-            <Btn title="My level" action={() => jump(playerLevel(save))} />
-            <Btn
-              title="Endless"
-              icon="star"
-              action={() => jump(campaign.length + 1)}
-            />
-          </View>
           <ScrollView
-            style={{ width: "100%" }}
             keyboardShouldPersistTaps="handled"
-            contentContainerStyle={{ gap: 7 }}
+            contentContainerStyle={s.panel}
           >
-            {Array.from({ length: chapters }, (_, chapter) => {
-              const first = sectionStart(chapter);
-              return (
-                <Pressable
-                  key={chapter}
-                  accessibilityRole="button"
-                  onPress={() => jump(first)}
-                  style={ui.tile}
-                >
-                  <Flower seed={chapter % 8} size={38} />
-                  <View style={{ flex: 1 }}>
-                    <Text style={ui.lead}>{region(chapter)}</Text>
-                    <Text style={[ui.small, { textAlign: "left" }]}>
-                      Levels {first}–
-                      {Math.min(campaign.length, first + perSection - 1)}
+            <View style={ui.line}>
+              <TextInput
+                accessibilityLabel="Level number"
+                value={input}
+                onChangeText={enter}
+                placeholder="Level number"
+                keyboardType="number-pad"
+                returnKeyType="go"
+                maxLength={10}
+                onSubmitEditing={submit}
+                style={[ui.input, { flex: 1 }]}
+                placeholderTextColor={t.muted}
+              />
+              <Btn title="Go" disabled={!valid} active action={submit} />
+            </View>
+            <View style={s.row}>
+              <Btn title="My level" action={() => jump(playerLevel(save))} />
+              <Btn
+                title="Endless"
+                icon="star"
+                action={() => jump(campaign.length + 1)}
+              />
+            </View>
+            <View style={{ width: "100%", gap: 7 }}>
+              {Array.from({ length: chapters }, (_, chapter) => {
+                const first = sectionStart(chapter);
+                return (
+                  <Pressable
+                    key={chapter}
+                    accessibilityRole="button"
+                    onPress={() => jump(first)}
+                    style={[
+                      ui.line,
+                      {
+                        paddingVertical: 10,
+                        borderBottomWidth: 1,
+                        borderBottomColor: t.border,
+                      },
+                    ]}
+                  >
+                    <Flower seed={chapter % 8} size={38} />
+                    <View style={{ flex: 1 }}>
+                      <Text style={ui.lead}>{region(chapter)}</Text>
+                      <Text style={[ui.small, { textAlign: "left" }]}>
+                        Levels {first}–
+                        {Math.min(campaign.length, first + perSection - 1)}
+                      </Text>
+                    </View>
+                    <Text style={s.text}>
+                      {progress(save, chapter)}/
+                      {Math.min(perSection, campaign.length - first + 1)}
                     </Text>
-                  </View>
-                  <Text style={s.text}>
-                    {progress(save, chapter)}/
-                    {Math.min(perSection, campaign.length - first + 1)}
-                  </Text>
-                  <Icon icon="next" size={16} />
-                </Pressable>
-              );
-            })}
+                    <Icon icon="next" size={16} />
+                  </Pressable>
+                );
+              })}
+            </View>
           </ScrollView>
         </View>
       </KeyboardAvoidingView>
@@ -166,6 +188,9 @@ function Trail({
   width,
   viewport,
   sectionChanged,
+  current,
+  showCompanion,
+  setNearby,
 }: {
   save: Save;
   focus: number;
@@ -173,6 +198,9 @@ function Trail({
   reduced: boolean;
   width: number;
   viewport: number;
+  current: number;
+  showCompanion: boolean;
+  setNearby: (visible: boolean) => void;
   sectionChanged: (n: number) => void;
 }) {
   const step = Math.round(Math.min(100, Math.max(68, width * 0.183)));
@@ -192,12 +220,31 @@ function Trail({
     () => Array.from({ length: span }, (_, i) => base + i),
     [base],
   );
+  // Inverted list offsets measure from the bottom of the visible trail.
+  const playerY =
+    (sectionOf(current) - base) * height +
+    (((current - 1) % perSection) + 0.88) * step;
+  const updateProximity = useCallback(
+    (y: number) => {
+      const bottom = playerY - y;
+      // Leave room for the floating return button when browsing another level.
+      const center = Math.min(
+        sectionOf(lastLevel),
+        base + Math.floor((y + viewport * 0.42) / height),
+      );
+      const browsing = focus !== current || center !== sectionOf(current);
+      setNearby(bottom >= (browsing ? 96 : 28) && bottom <= viewport - 28);
+      return center;
+    },
+    [playerY, viewport, setNearby, focus, current, base, height],
+  );
+  React.useLayoutEffect(() => {
+    updateProximity(offset.current);
+  }, [updateProximity]);
   const scroll = (y: number) => {
     if (pending.current || y < 0) return;
-    const center = Math.min(
-      sectionOf(lastLevel),
-      base + Math.floor((y + viewport * 0.42) / height),
-    );
+    offset.current = y;
+    const center = updateProximity(y);
     sectionChanged(center);
     const newBase = windowFor(center);
     if ((center < base + 3 || center >= base + span - 3) && newBase !== base) {
@@ -240,69 +287,96 @@ function Trail({
       renderItem={({ item }) => (
         <Terrain
           section={item}
-          {...{ width, step, height, save, focus, reduced, onPlay }}
+          companionLevel={
+            showCompanion && sectionOf(current) === item ? current : undefined
+          }
+          {...{ width, step, height, save, focus, current, reduced, onPlay }}
         />
       )}
     />
   );
 }
 
-export function LevelMap({ save, start, back, reduced }: Props) {
+const hudButton = {
+  width: 44,
+  height: 44,
+  paddingHorizontal: 0,
+  backgroundColor: t.sage,
+};
+
+export function LevelMap({ save, start, reduced, directory, toggle }: Props) {
   const { width: screenWidth } = useWindowDimensions(),
     width = Math.min(520, screenWidth);
   const current = playerLevel(save);
   const [focus, mark] = useState(current);
   const [section, track] = useState(sectionOf(current));
   const [viewport, measure] = useState(0);
+  const [nearby, setNearby] = useState(false);
   const [version, reset] = useState(0);
-  const [directory, toggle] = useState(false);
+  const [locked, setLocked] = useState<number | null>(null);
   function jump(n: number) {
+    setLocked(null);
     toggle(false);
     mark(n);
     track(sectionOf(n));
     reset((v) => v + 1);
   }
-  const onPlay = useCallback((n: number) => start(openLevel(n)), [start]);
+  const onPlay = useCallback(
+    (n: number) => {
+      if (n > current && !save.records[levelKey(n)]) {
+        setLocked(n);
+        return;
+      }
+      setLocked(null);
+      start(openLevel(n));
+    },
+    [current, save.records, start],
+  );
   const first = sectionStart(section);
   return (
     <SafeAreaView
-      style={{ flex: 1, backgroundColor: "#0c352b55", alignItems: "center" }}
+      edges={["left", "right"]}
+      style={{ flex: 1, backgroundColor: t.paper, alignItems: "center" }}
     >
       <View
         style={{
           width,
           flex: 1,
-          backgroundColor: "#aaca48",
+          backgroundColor: "#bee88c",
           overflow: "hidden",
-          boxShadow: t.shadow,
         }}
       >
         <View
           style={[
             ui.line,
             {
-              backgroundColor: t.deep,
+              backgroundColor: t.paper,
               paddingHorizontal: 13,
-              paddingVertical: 13,
-              borderBottomWidth: 3,
-              borderBottomColor: t.gold,
+              paddingVertical: 7,
+              borderBottomWidth: 1,
+              borderBottomColor: t.border,
               gap: 6,
             },
           ]}
         >
-          <Btn icon="back" access="Back" action={back} style={s.circle} />
-          <View style={{ flex: 1, gap: 3 }}>
+          <View
+            style={{ flex: 1, gap: 3, minHeight: 52, justifyContent: "center" }}
+          >
             <Text
               numberOfLines={1}
               adjustsFontSizeToFit
               style={[
                 s.heading,
-                { fontSize: Math.min(width * 0.061, 25), color: t.paper },
+                { fontSize: Math.min(width * 0.061, 25), color: t.deep },
               ]}
             >
               {region(section)}
             </Text>
-            <Text style={[ui.over, { color: t.gold, letterSpacing: 1.3 }]}>
+            <Text
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              style={[ui.over, { color: t.muted, letterSpacing: 1 }]}
+            >
               {first > campaign.length ? "Endless" : "Classic"} · {first}–
               {Math.min(first + perSection - 1, lastLevel)}
             </Text>
@@ -324,22 +398,25 @@ export function LevelMap({ save, start, back, reduced }: Props) {
                   <View
                     key={i}
                     style={{
-                      width: 12,
+                      width: Math.min(12, Math.max(1, (width - 194) / 10)),
                       height: 4,
                       borderRadius: 2,
                       backgroundColor: save.records[levelKey(first + i)]
-                        ? t.gold
-                        : "#528070",
+                        ? t.forest
+                        : "#cee1c7",
                     }}
                   />
                 ),
               )}
             </View>
           </View>
+          {save.pip && !directory && !nearby && (
+            <MapCompanion caption save={save} reduced={reduced} />
+          )}
           <Btn
             icon="grid"
             access="Jump to level"
-            style={s.circle}
+            style={hudButton}
             action={() => toggle(true)}
           />
         </View>
@@ -351,11 +428,52 @@ export function LevelMap({ save, start, back, reduced }: Props) {
             <Trail
               key={[version, width, viewport].join("-")}
               {...{ width, viewport, save, reduced, focus, onPlay }}
+              current={current}
+              showCompanion={save.pip && !directory && nearby}
+              setNearby={setNearby}
               sectionChanged={track}
             />
           )}
 
-          {section !== sectionOf(current) || focus !== current ? (
+          {locked !== null ? (
+            <View
+              style={[
+                ui.line,
+                {
+                  position: "absolute",
+                  top: 8,
+                  left: 8,
+                  right: 8,
+                  padding: 8,
+                  gap: 6,
+                  borderRadius: 24,
+                  backgroundColor: t.paper,
+                  borderColor: t.forest,
+                  borderWidth: 1.5,
+                },
+              ]}
+            >
+              <Text
+                accessibilityRole="alert"
+                accessibilityLiveRegion="polite"
+                style={[s.text, { flex: 1 }]}
+              >
+                Level {locked} is locked. Finish level {current} first.
+              </Text>
+              <Btn
+                title={"Go to " + current}
+                active
+                style={{ maxWidth: "43%" }}
+                action={() => jump(current)}
+              />
+              <Btn
+                icon="close"
+                access="Dismiss lock message"
+                style={hudButton}
+                action={() => setLocked(null)}
+              />
+            </View>
+          ) : !nearby || section !== sectionOf(current) || focus !== current ? (
             <Btn
               title={"My level · " + current}
               icon="play"
@@ -364,7 +482,6 @@ export function LevelMap({ save, start, back, reduced }: Props) {
                 position: "absolute",
                 right: 12,
                 bottom: 14,
-                boxShadow: t.shadow,
               }}
               action={() => jump(current)}
             />
@@ -372,7 +489,12 @@ export function LevelMap({ save, start, back, reduced }: Props) {
         </View>
       </View>
       {directory && (
-        <Directory save={save} jump={jump} close={() => toggle(false)} />
+        <Directory
+          reduced={reduced}
+          save={save}
+          jump={jump}
+          close={() => toggle(false)}
+        />
       )}
     </SafeAreaView>
   );

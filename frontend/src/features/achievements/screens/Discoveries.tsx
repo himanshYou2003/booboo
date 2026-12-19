@@ -3,8 +3,9 @@ import { View, Text } from "react-native";
 import { campaign, meadow } from "../../../content/catalog";
 import { Heading, ui } from "../../../components/layout";
 import { s } from "../../../components/controls";
+import { Flower } from "../../../components/art";
 import { t } from "../../../components/theme";
-const goals = [
+export const goals = [
   [1, "Butterfly melodies"],
   [2, "Cross two plants"],
   [3, "Moonlight & visitors"],
@@ -26,12 +27,25 @@ export function Discoveries({ n }: { n: number }) {
       {goals.map(([count, title]) => (
         <View
           key={count}
-          style={[
-            ui.tile,
-            { backgroundColor: count <= n ? t.sage : "#efefe7" },
-          ]}
+          style={ui.tile}
+          accessible
+          accessibilityLabel={
+            title +
+            (count <= n ? ", unlocked" : ", unlocks at " + count + " plants")
+          }
         >
-          <Text style={s.text}>{count <= n ? "✓" : count}</Text>
+          <View
+            style={[
+              ui.badge,
+              { backgroundColor: count <= n ? "transparent" : t.sage },
+            ]}
+          >
+            {count <= n ? (
+              <Flower seed={count} size={40} />
+            ) : (
+              <Text style={s.text}>{count}</Text>
+            )}
+          </View>
           <Text style={[ui.lead, { flex: 1 }]}>{title}</Text>
         </View>
       ))}

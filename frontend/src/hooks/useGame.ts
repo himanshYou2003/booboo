@@ -20,7 +20,7 @@ export function useGame({ user, setUser }: PlayerProps) {
     set,
     user ? scope(user.name) : undefined,
   );
-  const journal = useJournal(user, backup.synced);
+  const journal = useJournal(user, backup.synced, save.records);
 
   const [selection, show] = useState<Selection>();
   const [reduced, reduce] = useState(false);

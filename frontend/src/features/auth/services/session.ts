@@ -10,7 +10,12 @@ import {
 import { localKey } from "../../../store/progress";
 import { Save } from "../../../progress/game";
 
-export type Account = { name: string; email: string; token: string };
+export type Account = {
+  name: string;
+  firstName?: string;
+  email: string;
+  token: string;
+};
 const key = "bloom.profile." + endpoint;
 export const scope = (name: string) => "bloom.auth." + name.replace(/ /g, "");
 export async function session() {
@@ -25,24 +30,26 @@ export async function login(
   email: string,
   password: string,
   guest: Save,
+  chosenName?: string,
 ) {
   const {
     name,
     email: address,
+    firstName,
     token,
     save,
     revision,
   } = await request<Account & Snapshot>("auth/" + mode, "POST", undefined, {
     email,
     password,
-    ...(mode === "signup" ? { save: guest } : {}),
+    ...(mode === "signup" ? { save: guest, firstName: chosenName } : {}),
   });
   await storeLink({ revision, token }, scope(name));
   await AsyncStorage.multiSet([
     [localKey(name), JSON.stringify(save)],
-    [key, JSON.stringify({ name, email: address })],
+    [key, JSON.stringify({ name, firstName, email: address })],
   ]);
-  return { name, email: address, token };
+  return { name, firstName, email: address, token };
 }
 export async function logout(user: Account) {
   await request("auth/signout", "POST", user.token, {}).catch(() => {});

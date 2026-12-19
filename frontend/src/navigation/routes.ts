@@ -1,12 +1,12 @@
 export const screens = [
   "home",
   "game",
-  "garden",
   "profile",
   "signin",
   "signup",
   "ranking",
   "history",
+  "stats",
   "explore",
   "classic",
   "daily",

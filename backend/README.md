@@ -61,8 +61,8 @@ Account records in players have a unique normalized email, generated garden name
 
 | Endpoint | Behavior |
 | --- | --- |
-| POST /v1/auth/signup | Submit email, password and optionally a validated guest save. Returns a session token and account snapshot |
-| POST /v1/auth/signin | Submit email and password to start a new session |
+| POST /v1/auth/signup | Submit email, password, optional private `firstName` (1–20 Unicode code points after normalization) and optional validated guest save. Returns a session token and account snapshot including the supplied name |
+| POST /v1/auth/signin | Submit email and password to start a new session. The response includes `firstName` when present. Public rankings use the separate generated garden name |
 | POST /v1/auth/signout | Revoke the bearer session |
 | POST /v1/me/wins | Submit a unique UUID id, puzzle key, numeric path and guided boolean. Requires an account |
 | GET /v1/me/history?page=0 | Private verified finishes, newest first, 20 per page |

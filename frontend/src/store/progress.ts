@@ -2,6 +2,7 @@ import { createStore, useStore } from "zustand";
 import type { Dispatch, SetStateAction } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useState, useEffect } from "react";
+import { resumeUnlocked } from "../progress/levels";
 import { initial, Save } from "../progress/game";
 export const localKey = (name?: string) =>
   name ? "bloom.save." + name : "bloom.native.1";
@@ -15,7 +16,9 @@ export function useProgress(name?: string) {
         save: initial,
         set: (next) =>
           update(({ save }) => ({
-            save: typeof next === "function" ? next(save) : next,
+            save: resumeUnlocked(
+              typeof next === "function" ? next(save) : next,
+            ),
           })),
       }),
     ),

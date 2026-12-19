@@ -1,3 +1,4 @@
+import { companions } from "../../../frontend/src/content/companions";
 import { z } from "zod";
 import { campaign } from "../engine/domain";
 import { cell, puzzleKey, puzzleSchema } from "./level";
@@ -18,6 +19,7 @@ export const settingsSchema = z.strictObject({
   sound: z.boolean(),
   night: z.boolean(),
   pip: z.boolean(),
+  companion: z.enum(companions.map(({ id }) => id)).optional(),
   vibrate: z.boolean(),
 });
 export const revision = z.int().nonnegative();

@@ -159,6 +159,7 @@ test("backups round-trip across modes and reject corrupt play", () => {
   assert.equal(score(campaign[0], 3), 140);
 });
 test("legacy Classic numbering and recorded route migration", () => {
+  assert.throws(() => parseSave(JSON.stringify({ garden: {}, order: [120] })));
   const save = parseSave(
     JSON.stringify({
       bloomLake1: {

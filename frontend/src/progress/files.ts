@@ -1,3 +1,4 @@
+import { companions } from "../content/companions";
 import {
   campaign,
   puzzle,
@@ -65,6 +66,8 @@ export function parseSave(text: string): Save {
   const s: Save = data;
   valid(
     s.version === 1 &&
+      (s.companion === undefined ||
+        companions.some((c) => c.id === s.companion)) &&
       [s.pip, s.night, s.sound, s.vibrate].every((b) => typeof b === "boolean"),
   );
   valid(
@@ -130,6 +133,11 @@ function legacy(data: any, old: boolean) {
     const current = campaign[(old && n >= 4 ? 2 * n - 3 : n) - 1];
     const entry = data.garden[k];
     const route = entry?.route ?? entry?.path ?? data.routes?.[k];
+    // A planting-order number alone is not evidence of a legacy win.
+    valid(
+      (entry !== null && typeof entry === "object" && !Array.isArray(entry)) ||
+        (Array.isArray(route) && route.length > 0),
+    );
     const path: number[] = [];
     if (Array.isArray(route) && route.length)
       for (const c of route)

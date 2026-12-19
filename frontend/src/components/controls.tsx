@@ -18,18 +18,18 @@ export const s = StyleSheet.create({
     flexWrap: "wrap",
   },
   panel: {
-    backgroundColor: cream,
-    borderRadius: t.radius,
-    padding: 16,
+    paddingHorizontal: 8,
     gap: 14,
     alignItems: "center",
-    boxShadow: t.shadow,
   },
   button: {
     backgroundColor: t.sage,
     paddingHorizontal: 15,
     minHeight: 45,
-    borderRadius: 24,
+    borderRadius: 26,
+    borderWidth: 1.5,
+    borderColor: "#25573655",
+    boxShadow: "0 3px 0 #305f40, inset 0 2px 0 #ffffff75",
     flexDirection: "row",
     gap: 7,
     alignItems: "center",
@@ -40,7 +40,6 @@ export const s = StyleSheet.create({
     width: 44,
     height: 44,
     paddingHorizontal: 0,
-    boxShadow: "0 3px 8px #10393428",
   },
 });
 export function Btn({
@@ -73,12 +72,20 @@ export function Btn({
         s.button,
         active && { backgroundColor: ink },
         style,
-        { opacity: disabled ? 0.48 : pressed ? 0.7 : 1 },
+        { opacity: disabled ? 0.48 : 1 },
+        pressed && {
+          transform: [
+            { translateY: 3 },
+            { perspective: 480 },
+            { rotateX: "8deg" },
+          ],
+          boxShadow: "0 1px 0 #305f40",
+        },
       ]}
     >
       {children}
       {icon && <Icon icon={icon} color={color} />}
-      {title && <Text style={[s.text, { color }]}>{title}</Text>}
+      {title && <Text style={[s.text, { color, flexShrink: 1 }]}>{title}</Text>}
     </Pressable>
   );
 }

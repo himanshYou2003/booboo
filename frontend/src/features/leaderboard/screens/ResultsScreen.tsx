@@ -1,7 +1,17 @@
 import React, { useState } from "react";
-import { View, Text } from "react-native";
+import {
+  View,
+  Text,
+  ActivityIndicator,
+  Pressable,
+  StyleSheet,
+  useWindowDimensions,
+} from "react-native";
 import { Heading, ui, Go, Tile } from "../../../components/layout";
 import { Btn, s } from "../../../components/controls";
+import { GardenCup } from "../components/GardenCup";
+import { Standings } from "../components/Standings";
+import { Icon } from "../../../components/art";
 import { t } from "../../../components/theme";
 import { Standing, Result } from "../../../progress/score";
 import { request } from "../../../services/remote";
@@ -22,195 +32,324 @@ export function Results({
   items: Result[];
   revision: number;
 }) {
-  const [page, turn] = useState(0);
+  const { width, height } = useWindowDimensions();
   const ranks = useQuery({
     queryKey: ["rankings", user?.name, revision],
     enabled: !history || !!user,
+    retry: history ? 3 : 1,
     queryFn: () => request<Rankings>("leaderboard", "GET", user?.token),
   });
   const scores = useQuery({
-    queryKey: ["history", user?.name, revision, page],
+    queryKey: ["history", user?.name, revision],
     enabled: history && !!user,
     queryFn: () =>
       request<{ items: Result[]; total: number }>(
-        "me/history?page=" + page,
+        "me/history",
         "GET",
         user!.token,
       ),
   });
   const board = history && !user ? { top: [], me: null } : ranks.data;
-  const data = user
-    ? scores.data
-    : { items: items.slice(page * 20, page * 20 + 20), total: items.length };
-  const error = ranks.isError || (history && scores.isError);
+  const data = user ? scores.data : { items, total: items.length };
+  const error = history
+    ? !!user && (ranks.isError || scores.isError)
+    : ranks.isError;
   function refresh() {
     if (!history || user) void ranks.refetch();
     if (history && user) void scores.refetch();
   }
   const me = board?.me;
-  return (
-    <>
-      <Heading
-        title={history ? "Score history" : "Leaderboard"}
-        label={history ? "Personal journal" : "All players  /  Top 50"}
-      />
-      {user && items.length > 0 && (
-        <Text style={ui.small}>{items.length} finish pending sync</Text>
-      )}
-      {error ? (
-        <>
-          <Text style={s.text}>
-            Scores unavailable. Check your connection or sign in again.
-          </Text>
-          <Btn title="Retry" action={refresh} />
-        </>
-      ) : !board ? (
-        <Text style={s.text}>Loading scores…</Text>
-      ) : (
-        <>
-          {(me || history) && (
-            <View
-              style={[
-                ui.line,
-                {
-                  backgroundColor: t.deep,
-                  paddingVertical: 21,
-                  borderRadius: 22,
-                  justifyContent: "space-evenly",
-                  gap: 0,
-                },
-              ]}
-            >
-              {[
-                ["Rank", me ? "#" + me.rank : "—"],
-                ["Classic", me?.total ?? "—"],
-                [
-                  "High score",
-                  me?.best ?? items.reduce((a, b) => Math.max(a, b.score), 0),
-                ],
-              ].map(([k, v]) => (
-                <View key={k}>
-                  <Text style={[s.heading, { color: t.gold, fontSize: 24 }]}>
-                    {v}
+
+  const stats = (
+    <PersonalStats
+      me={me}
+      best={items.reduce((a, b) => Math.max(a, b.score), 0)}
+    />
+  );
+  const sync =
+    user && items.length > 0 ? (
+      <Text style={ui.small}>
+        {items.length} {items.length === 1 ? "finish" : "finishes"} pending sync
+      </Text>
+    ) : null;
+  const rules = (
+    <Text style={ui.small}>
+      100 points plus 25 per move in a shortest solution. Each extra move costs
+      10 points. Hints are free.
+    </Text>
+  );
+  const signin = !user && (
+    <Tile
+      title="Sign in"
+      icon="user"
+      note="Join the rankings with your next win"
+      action={() => go("signin")}
+    />
+  );
+  if (history)
+    return (
+      <>
+        <Heading title="Score history" label="Top 10 finishes" />
+        {sync}
+        {error ? (
+          <>
+            <Text style={s.text}>
+              Scores unavailable. Check your connection or sign in again.
+            </Text>
+            <Btn title="Retry" action={refresh} />
+          </>
+        ) : !board || !data ? (
+          <Text style={s.text}>Loading scores…</Text>
+        ) : (
+          <>
+            {stats}
+            {signin}
+            {data?.items.slice(0, 10).map((r) => (
+              <View key={r.id} style={ui.tile}>
+                <View style={{ flex: 1 }}>
+                  <Text style={ui.lead}>
+                    {r.title}
+                    {r.key.startsWith("trail") ? " · Trail" : ""}
                   </Text>
-                  <Text style={[ui.small, { color: t.paper }]}>{k}</Text>
+                  <Text style={[ui.small, { textAlign: "left" }]}>
+                    {new Date(r.at).toLocaleString()}
+                    {r.guided ? " · Guided" : ""}
+                  </Text>
+                  <Text style={[ui.small, { textAlign: "left" }]}>
+                    {r.path.map(label).join(" → ")}
+                  </Text>
                 </View>
-              ))}
-            </View>
-          )}
-          {!user && (
-            <Tile
-              title="Sign in"
-              icon="user"
-              note="Join the rankings with your next win"
-              action={() => go("signin")}
-            />
-          )}
-          {history ? (
+                <Text style={s.heading}>{r.score}</Text>
+              </View>
+            ))}
+            {data?.total === 0 && (
+              <Text style={s.text}>
+                Complete a puzzle to record your first score.
+              </Text>
+            )}
+            {rules}
+            <Btn icon="restart" title="Refresh" action={refresh} />
+          </>
+        )}
+      </>
+    );
+  const populated = !!board?.top.length;
+  const compact = height < 740;
+  const paused = ranks.fetchStatus === "paused";
+  const pending = !board && !paused && ranks.isPending;
+  const failed = error || paused;
+  return (
+    <View
+      style={{
+        flexGrow: 1,
+        alignItems: "center",
+        gap: compact ? 10 : populated ? 14 : 23,
+        paddingTop: compact ? 4 : populated ? 12 : 25,
+        paddingBottom: 16,
+      }}
+    >
+      <View style={{ alignItems: "center", gap: 4 }}>
+        <Text
+          accessibilityRole="header"
+          style={[
+            s.heading,
+            {
+              fontFamily: "BloomDisplay",
+              fontSize: Math.min(width * 0.095, 40),
+            },
+          ]}
+        >
+          Leaderboard
+        </Text>
+        <View style={s.row}>
+          <View style={styles.line} />
+          <Text style={ui.over}>Top 50 · Classic</Text>
+          <View style={styles.line} />
+        </View>
+      </View>
+      <GardenCup
+        width={Math.min(width - 36, populated ? 175 : compact ? 258 : 340)}
+      />
+      {sync}
+      {!populated && (
+        <View
+          style={{
+            alignItems: "center",
+            gap: compact ? 9 : 15,
+            width: "100%",
+            paddingHorizontal: 12,
+          }}
+        >
+          {pending ? (
             <>
-              {data?.items.map((r) => (
-                <View key={r.id} style={ui.tile}>
-                  <View style={{ flex: 1 }}>
-                    <Text style={ui.lead}>
-                      {r.title}
-                      {r.key.startsWith("trail") ? " · Trail" : ""}
-                    </Text>
-                    <Text style={[ui.small, { textAlign: "left" }]}>
-                      {new Date(r.at).toLocaleString()}
-                      {r.guided ? " · Guided" : ""}
-                    </Text>
-                    <Text style={[ui.small, { textAlign: "left" }]}>
-                      {r.path.map(label).join(" → ")}
-                    </Text>
-                  </View>
-                  <Text style={s.heading}>{r.score}</Text>
-                </View>
-              ))}
-              {data?.total === 0 && (
-                <Text style={s.text}>
-                  Complete a puzzle to record your first score.
-                </Text>
-              )}
-              {(data?.total ?? 0) > 20 && (
-                <View style={s.row}>
-                  <Btn
-                    title="Previous"
-                    disabled={!page}
-                    action={() => turn(page - 1)}
-                  />
-                  <Text style={s.text}>{page + 1}</Text>
-                  <Btn
-                    title="Next"
-                    disabled={(page + 1) * 20 >= (data?.total ?? 0)}
-                    action={() => turn(page + 1)}
-                  />
-                </View>
-              )}
+              <ActivityIndicator color={t.ink} />
+              <Text accessibilityLiveRegion="polite" style={s.text}>
+                Loading scores…
+              </Text>
             </>
           ) : (
             <>
-              <Text style={ui.small}>
-                Only your best score on each Classic level counts. Ties are
-                sorted by garden name.
+              <Text
+                accessibilityLiveRegion="polite"
+                style={[s.heading, { fontSize: compact ? 23 : 27 }]}
+              >
+                {failed ? "Scores unavailable" : "Be the first to bloom"}
               </Text>
-              <Btn
-                title="My score history"
-                icon="history"
-                action={() => go("history")}
-              />
-              {!board.top.length && (
-                <Text style={s.text}>Be the first gardener to join.</Text>
-              )}
-              {board.top.map((r) => (
-                <View
-                  key={r.name}
-                  style={[
-                    ui.line,
-                    {
-                      padding: 10,
-                      borderRadius: 19,
-                      backgroundColor:
-                        me?.name === r.name
-                          ? t.sage
-                          : r.rank < 4
-                            ? "#f9edce"
-                            : "#f3f3e9",
-                    },
-                  ]}
-                >
-                  <View
-                    style={[
-                      ui.badge,
-                      {
-                        backgroundColor:
-                          [t.paper, t.gold, "#d9e3e6", "#edc6a6"][r.rank] ??
-                          t.paper,
-                      },
-                    ]}
-                  >
-                    <Text style={s.text}>{r.rank}</Text>
-                  </View>
-                  <View style={{ flex: 1 }}>
-                    <Text style={ui.lead}>
-                      {r.name}
-                      {me?.name === r.name ? " · You" : ""}
-                    </Text>
-                    <Text style={[ui.small, { textAlign: "left" }]}>
-                      {r.levels} planted
-                    </Text>
-                  </View>
-                  <Text style={[s.heading, { fontSize: 22 }]}>{r.total}</Text>
-                </View>
-              ))}
+              <Text style={[s.text, { maxWidth: 290, lineHeight: 22 }]}>
+                {failed
+                  ? paused
+                    ? "Reconnect to load the latest rankings."
+                    : "Check your connection and try again."
+                  : user
+                    ? "Finish a Classic level to earn your first points."
+                    : "Sign in and finish a Classic level to join the rankings."}
+              </Text>
+              <Pressable
+                accessibilityRole="button"
+                disabled={ranks.isFetching}
+                onPress={
+                  failed ? refresh : () => go(user ? "classic" : "signin")
+                }
+                style={({ pressed }) => [
+                  styles.primary,
+                  pressed && { transform: [{ translateY: 3 }] },
+                ]}
+              >
+                <Icon icon={failed ? "restart" : user ? "play" : "user"} />
+                <Text style={[s.heading, { fontSize: 21, flexShrink: 1 }]}>
+                  {failed
+                    ? ranks.isFetching
+                      ? "Retrying…"
+                      : "Retry"
+                    : user
+                      ? "Level map"
+                      : "Sign in"}
+                </Text>
+              </Pressable>
             </>
           )}
-          <Text style={ui.small}>
-            100 points plus 25 per move in a shortest solution. Each extra move
-            costs 10 points. Hints are free.
-          </Text>
-          <Btn icon="restart" title="Refresh" action={refresh} />
+        </View>
+      )}
+      {populated && board && (
+        <>
+          {me && stats}
+          {failed && (
+            <>
+              <Text accessibilityLiveRegion="polite" style={s.text}>
+                Showing the last available scores.
+              </Text>
+              <Btn
+                title={ranks.isFetching ? "Retrying…" : "Retry"}
+                action={refresh}
+                disabled={ranks.isFetching}
+              />
+            </>
+          )}
+          <View style={{ width: "100%", paddingHorizontal: 8 }}>
+            <View
+              style={[
+                ui.line,
+                { justifyContent: "space-between", paddingVertical: 7 },
+              ]}
+            >
+              <Text style={ui.over}>Rank · Player</Text>
+              <Text style={ui.over}>Points</Text>
+            </View>
+            <Standings top={board.top} me={board.me} />
+          </View>
+          {signin}
         </>
       )}
-    </>
+      <View style={[s.row, { gap: 18 }]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="My score history"
+          onPress={() => go("history")}
+          style={[s.row, { minHeight: 46 }]}
+        >
+          <Icon icon="history" size={19} />
+          <Text style={s.text}>My score history</Text>
+          <Icon icon="next" size={15} />
+        </Pressable>
+        {failed && !populated && !user && (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => go("signin")}
+            style={[s.row, { minHeight: 46 }]}
+          >
+            <Icon icon="user" size={18} />
+            <Text style={s.text}>Sign in</Text>
+          </Pressable>
+        )}
+      </View>
+      {!failed && !pending && (
+        <>
+          <Text style={ui.small}>
+            Only your best score on each Classic level counts. Ties are sorted
+            by garden name.
+          </Text>
+          {populated && rules}
+          <Btn
+            icon="restart"
+            title={ranks.isFetching ? "Refreshing…" : "Refresh"}
+            disabled={ranks.isFetching}
+            action={refresh}
+          />
+        </>
+      )}
+    </View>
   );
 }
+
+function PersonalStats({
+  me,
+  best,
+}: {
+  me: Standing | null | undefined;
+  best: number;
+}) {
+  return (
+    <View
+      style={[
+        ui.line,
+        {
+          flexWrap: "wrap",
+          paddingVertical: 8,
+
+          justifyContent: "space-evenly",
+          gap: 0,
+        },
+      ]}
+    >
+      {[
+        ["Rank", me ? "#" + me.rank : "—"],
+        ["Classic", me?.total ?? "—"],
+        ["High score", me?.best ?? best],
+      ].map(([k, v]) => (
+        <View key={k}>
+          <Text style={[s.heading, { color: t.ink, fontSize: 24 }]}>{v}</Text>
+          <Text style={ui.small}>{k}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  line: { width: 38, height: 1, backgroundColor: "#52836d80" },
+  primary: {
+    marginVertical: 6,
+    width: "76%",
+    maxWidth: 264,
+    minHeight: 54,
+    borderRadius: 30,
+    borderWidth: 2,
+    borderColor: "#fff0ab",
+    backgroundColor: "#ffce4d",
+    boxShadow: "0 4px 0 #c67922, 0 7px 0 #355f3f",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 10,
+  },
+});

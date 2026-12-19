@@ -1,3 +1,4 @@
+import { normalizePlayerName } from "../../../content/playerName";
 import React, { useState } from "react";
 import { View, Text, TextInput, Pressable } from "react-native";
 import { Heading, ui, Go } from "../../../components/layout";
@@ -18,6 +19,7 @@ export function Auth({
   save: Save;
   done: (u: Account) => void;
 }) {
+  const [firstName, setFirstName] = useState("");
   const [email, address] = useState(""),
     [password, secret] = useState(""),
     [error, fail] = useState(""),
@@ -26,12 +28,17 @@ export function Auth({
   const signup = mode === "signup";
   async function submit() {
     if (busy) return;
+    const chosen = signup ? normalizePlayerName(firstName) : undefined;
+    if (signup && !chosen)
+      return fail(
+        "Enter a name or nickname of up to 20 characters using letters, spaces, hyphens or apostrophes.",
+      );
     if (!/^\S+@\S+\.\S+$/.test(email.trim()) || password.length < 8)
       return fail("Enter a valid email and at least 8 password characters.");
     wait(true);
     fail("");
     try {
-      done(await login(mode, email.trim(), password, save));
+      done(await login(mode, email.trim(), password, save, chosen));
     } catch (e) {
       fail(e instanceof Error ? e.message : "Unable to connect. Try again.");
     } finally {
@@ -47,10 +54,27 @@ export function Auth({
       />
       <Text style={ui.small}>
         {signup
-          ? "Bring your garden with you. New wins will count toward the Top 50 under a public garden name."
+          ? "Your companion uses this name in private. A separate garden name appears in the Top 50."
           : "Sign in to restore your garden, scores and history. Your guest game stays separate."}
       </Text>
       <View style={{ width: "100%", gap: 7 }}>
+        {signup && (
+          <>
+            <Text style={ui.lead}>What should your companion call you?</Text>
+            <TextInput
+              accessibilityLabel="Your name"
+              style={ui.input}
+              placeholder="First name or nickname"
+              placeholderTextColor={t.muted}
+              autoComplete="given-name"
+              autoCapitalize="words"
+              autoCorrect={false}
+              value={firstName}
+              onChangeText={setFirstName}
+              editable={!busy}
+            />
+          </>
+        )}
         <Text style={ui.lead}>Email</Text>
         <TextInput
           accessibilityLabel="Email"

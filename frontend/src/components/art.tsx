@@ -12,7 +12,7 @@ import Svg, {
 } from "react-native-svg";
 export const ink = t.ink,
   cream = t.paper;
-const palettes = [
+export const palettes = [
   ["#ffb09b", "#f35361", "#ba3146"],
   ["#dbbeff", "#9561dc", "#7044ae"],
   ["#ffe47a", "#ffae18", "#e57614"],
@@ -38,6 +38,8 @@ export const name = (seed: number) =>
   ] +
   " " +
   species[(seed >>> 5) % 8];
+export const flowerKind = (seed: number) =>
+  seed < 4 ? seed : (seed >>> 5) % 8;
 export function Flower({
   seed,
   size = 52,
@@ -50,7 +52,7 @@ export function Flower({
   const [tip, base, edge] = palettes[seed % 8];
   const accent = palettes[(seed >>> 12) % 8];
   const id = "petal" + React.useId().replace(/[^a-z0-9]/gi, "");
-  const kind = seed < 4 ? seed : (seed >>> 5) % 8;
+  const kind = flowerKind(seed);
   const count = [8, 9, 7, 6, 12, 5, 6, 15][kind];
   const petal = [
     "M0 2C-3 -8 -29 -47 -6 -46Q0 -43 6 -46C29 -47 3 -8 0 2",
@@ -205,25 +207,6 @@ export function Icon({
       ) : (
         <Path d={icons[icon]} />
       )}
-    </Svg>
-  );
-}
-export function Pip() {
-  return (
-    <Svg width={32} height={34} viewBox="0 0 40 42">
-      <Path
-        d="M19 15Q20 3 34 3Q32 14 19 15Q9 15 7 6Q16 5 19 15"
-        fill="#49843d"
-      />
-      <Path
-        fill="#b6dc73"
-        stroke="#639849"
-        strokeWidth={1.5}
-        d="M20 12C-1 12 -5 39 20 39C45 39 41 12 20 12"
-      />
-      <Circle cx={13} cy={25} r={2} fill={ink} />
-      <Circle cx={27} cy={25} r={2} fill={ink} />
-      <Path d="M17 29Q20 33 23 29" fill="none" stroke={ink} strokeWidth={1.7} />
     </Svg>
   );
 }

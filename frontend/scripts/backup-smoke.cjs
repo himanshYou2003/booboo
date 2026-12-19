@@ -17,7 +17,10 @@ async function run() {
       page.setDefaultTimeout(18000);
       page.on("pageerror", (e) => console.error(e.message));
       await page.goto(url);
-      await page.getByLabel("Field notes", { exact: true }).tap();
+      await page
+        .getByTestId("bottom-navigation")
+        .getByLabel("Profile", { exact: true })
+        .tap();
       await page.getByLabel("Game backup", { exact: true }).tap();
       return page;
     };
@@ -32,7 +35,7 @@ async function run() {
     await page.getByText("Show backup key").tap();
     assert.equal(await page.getByText(token, { exact: true }).count(), 1);
     await page.getByText("Home", { exact: true }).tap();
-    await page.getByLabel("Continue playing").tap();
+    await page.getByTestId("play-puzzle").tap();
     const pushed = page.waitForResponse(
       (response) =>
         response.url() === api &&
@@ -49,7 +52,7 @@ async function run() {
     await other.getByText("Replace local save").tap();
     await other.getByText("Backed up · revision " + revision).waitFor();
     await other.getByText("Home", { exact: true }).tap();
-    await other.getByLabel("Continue playing").tap();
+    await other.getByTestId("play-puzzle").tap();
     await other.getByText("Tap the center to gather all six.").waitFor();
     const win = other.waitForResponse(
       (r) =>
@@ -61,7 +64,10 @@ async function run() {
     await other.locator('[aria-label="C3 merge"]').tap();
     await win;
     await page.getByText("Restart", { exact: true }).tap();
-    await page.getByLabel("Field notes", { exact: true }).tap();
+    await page
+      .getByTestId("bottom-navigation")
+      .getByLabel("Profile", { exact: true })
+      .tap();
     await page.getByLabel("Game backup", { exact: true }).tap();
     await page.getByText(/A newer backup exists/).waitFor();
     console.log(

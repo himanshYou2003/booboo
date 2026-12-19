@@ -1,10 +1,18 @@
+import { HomeTabIcon } from "../features/home/components/HomeTabIcon";
 import React from "react";
-import { Text, View, Pressable, StyleSheet } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  Text,
+  View,
+  Pressable,
+  StyleSheet,
+  useWindowDimensions,
+} from "react-native";
 import { Icon, IconName, Flower } from "./art";
 import { s } from "./controls";
 import { t } from "./theme";
-import type {Screen,Go} from "../navigation/routes";
-export type {Screen,Go};
+import type { Screen, Go } from "../navigation/routes";
+export type { Screen, Go };
 export const ui = StyleSheet.create({
   over: {
     fontFamily: t.body,
@@ -20,9 +28,10 @@ export const ui = StyleSheet.create({
   line: { flexDirection: "row", alignItems: "center", gap: 12, width: "100%" },
   tile: {
     width: "100%",
-    borderRadius: 20,
-    backgroundColor: "#f1f3e8",
-    padding: 13,
+    borderBottomWidth: 1,
+    borderBottomColor: "#21644229",
+    paddingVertical: 12,
+    paddingHorizontal: 4,
     flexDirection: "row",
     alignItems: "center",
     gap: 13,
@@ -58,6 +67,7 @@ export function Heading({ label, title }: { label: string; title: string }) {
   );
 }
 export function Tile({
+  describe = false,
   title,
   note,
   icon,
@@ -65,6 +75,7 @@ export function Tile({
   color = t.sage,
   art,
 }: {
+  describe?: boolean;
   title: string;
   note?: string;
   icon?: IconName;
@@ -75,7 +86,7 @@ export function Tile({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={title}
+      accessibilityLabel={describe && note ? title + ", " + note : title}
       onPress={action}
       style={({ pressed }) => [ui.tile, { opacity: pressed ? 0.69 : 1 }]}
     >
@@ -90,6 +101,40 @@ export function Tile({
     </Pressable>
   );
 }
+export const DOCK_HEIGHT = 70;
+const tabs = [
+  ["home", "home", "Home"],
+  ["explore", "grid", "Explore"],
+  ["classic", "map", "Level map"],
+  ["ranking", "cup", "Top 50"],
+  ["profile", "user", "Profile"],
+] as const;
+type Tab = (typeof tabs)[number][0];
+const section: Record<Screen, Tab> = {
+  home: "home",
+  stats: "home",
+  explore: "explore",
+  classic: "classic",
+  game: "explore",
+  win: "explore",
+  daily: "explore",
+  trails: "explore",
+  masterpiece: "explore",
+  details: "profile",
+  discoveries: "profile",
+  treasures: "profile",
+  collection: "profile",
+  postcard: "profile",
+  ranking: "ranking",
+  profile: "profile",
+  signin: "profile",
+  signup: "profile",
+  history: "profile",
+  backup: "profile",
+  files: "profile",
+  settings: "profile",
+  help: "profile",
+};
 export function Dock({
   screen,
   go,
@@ -99,56 +144,63 @@ export function Dock({
   go: Go;
   width: number;
 }) {
-  const tabs: [Screen, IconName, string][] = [
-    ["home", "home", "Home"],
-    ["explore", "grid", "Explore"],
-    ["garden", "garden", "Garden"],
-    ["ranking", "cup", "Top 50"],
-    ["profile", "user", "Profile"],
-  ];
+  const windowWidth = useWindowDimensions().width;
+  const active = section[screen];
   return (
-    <View
-      style={{
-        alignSelf: "center",
-        width,
-        marginBottom: 10,
-        padding: 6,
-        flexDirection: "row",
-        borderRadius: 28,
-        backgroundColor: t.paper,
-        boxShadow: t.shadow,
-      }}
-    >
-      {tabs.map(([key, icon, title]) => (
-        <Pressable
-          key={key}
-          accessibilityRole="button"
-          accessibilityLabel={title}
-          onPress={() => go(key)}
-          style={{
-            borderRadius: 22,
-            flex: 1,
-            paddingVertical: 8,
-            alignItems: "center",
-            gap: 3,
-            backgroundColor: screen === key ? t.ink : undefined,
-          }}
-        >
-          <Icon
-            icon={icon}
-            size={21}
-            color={screen === key ? t.paper : t.ink}
-          />
-          <Text
-            style={[
-              s.text,
-              { color: screen === key ? t.paper : t.ink, fontSize: 12 },
-            ]}
+    <SafeAreaView edges={["bottom"]} style={{ backgroundColor: "#fffbea" }}>
+      <View
+        testID="bottom-navigation"
+        style={{
+          alignSelf: "center",
+          width: "100%",
+          minHeight: DOCK_HEIGHT,
+          paddingHorizontal: Math.max(4, (windowWidth - width) / 2),
+          paddingVertical: 7,
+          flexDirection: "row",
+          borderTopColor: "#e3d99f",
+          borderTopWidth: 2,
+        }}
+      >
+        {tabs.map(([key, icon, title]) => (
+          <Pressable
+            key={key}
+            accessibilityRole="button"
+            accessibilityLabel={title}
+            accessibilityState={{ selected: active === key }}
+            aria-pressed={active === key}
+            onPress={() => go(key)}
+            style={{
+              flex: 1,
+              paddingVertical: 3,
+              alignItems: "center",
+              gap: 3,
+            }}
           >
-            {title}
-          </Text>
-        </Pressable>
-      ))}
-    </View>
+            <View
+              style={{
+                paddingHorizontal: 9,
+                borderRadius: 20,
+                backgroundColor: active === key ? t.sage : "transparent",
+              }}
+            >
+              <HomeTabIcon icon={icon} />
+            </View>
+            <Text
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              style={[
+                s.text,
+                {
+                  color: active === key ? t.deep : t.muted,
+                  fontSize: width < 325 ? 11 : 12,
+                },
+              ]}
+            >
+              {title}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+    </SafeAreaView>
   );
 }

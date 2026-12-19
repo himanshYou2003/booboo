@@ -1,15 +1,12 @@
+import { MapInvitation } from "../../../components/RoamingCompanion";
 import React from "react";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
-import Svg, {
-  Defs,
-  LinearGradient,
-  Stop,
-  Path,
-  Ellipse,
-} from "react-native-svg";
-import { Pip, Flower, Icon } from "../../../components/art";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import Svg, { Circle, Path } from "react-native-svg";
+import { MapCompanion } from "./MapCompanion";
+import { Meadow } from "./Meadow";
+import { Flower, Icon } from "../../../components/art";
 import { s } from "../../../components/controls";
-import { t, meadowTints } from "../../../components/theme";
+import { t } from "../../../components/theme";
 import type { Save } from "../../../progress/game";
 import { Road } from "./Road";
 import Animated, {
@@ -25,11 +22,9 @@ const positions = [
   0.49, 0.685, 0.62, 0.39, 0.295, 0.47, 0.69, 0.645, 0.42, 0.305,
 ];
 const colors = {
-  focus: ["#ffb49e", "#ff5570", "#d72255", "#922046"],
-  played: ["#cffa8d", "#57c66b", "#239663", "#116451"],
-  pending: ["#9ceae5", "#38beb9", "#128888", "#10565d"],
-  milestone: ["#fff9aa", "#ffc540", "#e68a16", "#995115"],
-  started: ["#f1d7ff", "#b593f3", "#8959c0", "#633e94"],
+  focus: "#ff816f",
+  played: t.forest,
+  locked: "#dce5e6",
 };
 type State = keyof typeof colors;
 const xFor = (section: number, i: number) =>
@@ -88,7 +83,6 @@ function Marker({ left, reduced }: { left: boolean; reduced: boolean }) {
         movement,
       ]}
     >
-      <Pip />
       <View
         style={{
           marginTop: -3,
@@ -119,89 +113,32 @@ function Stone({
   size: number;
   badge?: number;
 }) {
-  const id = "stone" + level;
-  const [shine, bright, base, dark] = colors[state];
   const focus = state === "focus";
   const text = String(level);
   return (
     <>
       <Svg width={size} height={size} viewBox="0 0 100 100">
-        <Defs>
-          <LinearGradient id={id + "edge"} x1="0%" y1="0%" x2="100%" y2="0%">
-            {[dark, base, bright, base, dark].map((color, i) => (
-              <Stop key={i} offset={i / 4} stopColor={color} />
-            ))}
-          </LinearGradient>
-          <LinearGradient id={id} x1="25%" y1="0%" x2="60%" y2="100%">
-            <Stop offset={0} stopColor={shine} />
-            <Stop offset={0.43} stopColor={bright} />
-            <Stop offset={1} stopColor={base} />
-          </LinearGradient>
-        </Defs>
-        <Ellipse
-          cx={54}
-          cy={66}
-          rx={43}
-          ry={27}
-          fill="#324110"
-          opacity={0.23}
-        />
-        <Ellipse
-          cx={52}
-          cy={61}
-          rx={41}
-          ry={27}
-          fill="#383515"
-          opacity={0.32}
-        />
         {focus && (
-          <Ellipse
-            cx={50}
-            cy={48}
-            rx={48}
-            ry={38}
-            stroke="#fff498"
-            strokeWidth={4}
-            fill="#ffde55"
+          <Path
+            fill="#ffdf65"
+            stroke={t.paper}
+            strokeWidth={3}
+            d="M32 15Q50 -9 68 15Q97 11 94 40Q110 61 84 74Q78 99 50 89Q22 99 16 74Q-10 61 6 40Q3 11 32 15Z"
           />
         )}
-        <Path
-          d="M10 41V56A40 29 0 0 0 90 56V41Z"
-          fill={"url(#" + id + "edge)"}
-          stroke={dark}
-          strokeWidth={2}
-        />
-        <Ellipse cx={50} cy={44} rx={40} ry={29} fill={dark} />
-        <Ellipse
+        <Circle
           cx={50}
-          cy={40}
-          rx={40}
-          ry={29}
-          fill={"url(#" + id + ")"}
-          stroke={focus ? "#ffffed" : "#fff6cd"}
+          cy={50}
+          r={focus ? 37 : 39}
+          fill={colors[state]}
+          stroke={
+            state === "played"
+              ? t.paper
+              : state === "locked"
+                ? "#496577"
+                : t.forest
+          }
           strokeWidth={3}
-        />
-        <Ellipse
-          cx={50}
-          cy={40}
-          rx={34}
-          ry={23.5}
-          fill="none"
-          stroke={dark}
-          strokeOpacity={0.38}
-          strokeWidth={1.35}
-        />
-        <Path
-          d="M19 30Q29 13 58 16Q35 18 25 31Q18 36 19 30Z"
-          fill="#fff"
-          opacity={0.8}
-        />
-        <Path
-          d="M75 57Q80 54 83 47"
-          stroke="#fff"
-          strokeWidth={2}
-          strokeLinecap="round"
-          opacity={0.5}
         />
       </Svg>
       <View
@@ -210,19 +147,17 @@ function Stone({
           {
             justifyContent: "center",
             alignItems: "center",
-            bottom: size * 0.165,
+            paddingHorizontal: size * 0.16,
           },
         ]}
       >
         <Text
           numberOfLines={1}
+          adjustsFontSizeToFit
           style={{
             fontFamily: t.title,
-            color: state === "milestone" ? "#713d0c" : "#fffefa",
-            fontSize: size * Math.min(0.37, 1.05 / text.length),
-            textShadowColor: dark,
-            textShadowOffset: { width: 0, height: 2 },
-            textShadowRadius: 2,
+            color: state === "played" ? t.paper : t.deep,
+            fontSize: size * Math.min(0.38, 1.02 / text.length),
           }}
         >
           {text}
@@ -241,10 +176,33 @@ function Stone({
         >
           <Flower size={size * 0.39} seed={badge} layer />
         </View>
-      ) : state === "milestone" ? (
-        <View style={{ position: "absolute", top: -5 }}>
-          <Icon icon="cup" color={t.deep} size={22} />
-        </View>
+      ) : state === "locked" ? (
+        <Svg
+          width={size * 0.4}
+          height={size * 0.4}
+          viewBox="0 0 28 28"
+          style={{ position: "absolute", right: 0, bottom: 0 }}
+        >
+          <Circle
+            cx={14}
+            cy={14}
+            r={13}
+            fill="#374f60"
+            stroke={t.paper}
+            strokeWidth={2}
+          />
+          <Path
+            d="M10 13V10a4 4 0 0 1 8 0v3"
+            stroke={t.paper}
+            strokeWidth={2.5}
+            fill="none"
+          />
+          <Path
+            d="M7 14Q7 12 9 12H19Q21 12 21 14V19Q21 21 19 21H9Q7 21 7 19Z"
+            fill="#ffe279"
+          />
+          <Circle cx={14} cy={16.5} r={1.6} fill="#374f60" />
+        </Svg>
       ) : null}
     </>
   );
@@ -256,6 +214,8 @@ export type SectionProps = {
   step: number;
   save: Save;
   focus: number;
+  current: number;
+  companionLevel?: number;
   reduced: boolean;
   onPlay: (n: number) => void;
 };
@@ -266,29 +226,23 @@ export const Terrain = React.memo(function Terrain({
   step,
   save,
   focus,
+  current,
+  companionLevel,
   reduced,
   onPlay,
 }: SectionProps) {
   const d = road(section, width, step, height);
+  const [preferRight] = React.useState(() => Math.random() < 0.5);
   const first = sectionStart(section);
-  const tint = meadowTints[section % meadowTints.length];
-  const stroke = width * 0.078;
+
+  const stroke = width * 0.068;
   return (
     <View
-      style={{ width, height, overflow: "hidden", backgroundColor: "#a0cd53" }}
+      style={{ width, height, overflow: "hidden", backgroundColor: "#bee88c" }}
     >
-      <Image
-        source={require("../../../../assets/images/meadow.png")}
-        resizeMode="stretch"
-        style={{ width, height, transform: [{ scaleX: section % 2 ? -1 : 1 }] }}
-      />
-      <View
-        pointerEvents="none"
-        style={[
-          StyleSheet.absoluteFill,
-          { backgroundColor: tint, opacity: section === 0 ? 0 : 0.17 },
-        ]}
-      />
+      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        <Meadow {...{ width, height, section }} />
+      </View>
       <View pointerEvents="none" style={StyleSheet.absoluteFill}>
         <Road {...{ width, height, stroke, d }} />
       </View>
@@ -297,52 +251,119 @@ export const Terrain = React.memo(function Terrain({
         if (level > lastLevel) return null;
         const key = levelKey(level),
           flower = save.records[key]?.flowers[0];
-        const current = level === focus;
+        const locked = level > current && !save.records[key];
+        const state: State = locked
+          ? "locked"
+          : level === current
+            ? "focus"
+            : "played";
         const x = width * xFor(section, i);
-        const size = Math.round(step * (current ? 1.08 : i === 9 ? 1 : 0.9));
-        const state: State = current
-          ? "focus"
-          : flower
-            ? "played"
-            : save.runs[key]
-              ? "started"
-              : i === 9
-                ? "milestone"
-                : "pending";
+        const size = Math.round(
+          step *
+            (level === current || level === focus ? 1.08 : i === 9 ? 1 : 0.9),
+        );
+        const centerY = step * (i + 0.88);
+        // Perch on either flank when both have space for a short invitation.
+        const onRight =
+          level === companionLevel
+            ? Math.min(x, width - x) > size / 2 + 86
+              ? preferRight
+              : x < width / 2
+            : x > width * 0.5;
         return (
-          <Pressable
-            key={key}
-            accessibilityRole="button"
-            accessibilityLabel={"Level " + level}
-            accessibilityHint={
-              flower
-                ? "Completed. Best " + save.records[key].best + " moves"
-                : current
-                  ? "Current level"
-                  : "Play level"
-            }
-            onPress={() => onPlay(level)}
-            style={({ pressed }) => ({
-              position: "absolute",
-              width: size,
-              height: size,
-              bottom: step * (i + 0.88) - size * 0.5,
-              left: x - size / 2,
-              transform: [
-                { translateY: pressed ? 5 : 0 },
-                { scale: pressed ? 0.94 : 1 },
-              ],
-              alignItems: "center",
-            })}
-          >
-            <View
-              pointerEvents="none"
-              style={{ width: size, height: size, alignItems: "center" }}
+          <React.Fragment key={key}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={"Level " + level}
+              accessibilityValue={{
+                text: locked
+                  ? "Locked"
+                  : save.records[key]
+                    ? "Completed"
+                    : "Current level",
+              }}
+              accessibilityHint={
+                locked
+                  ? "Finish level " +
+                    current +
+                    " first. Shows how to return there."
+                  : save.records[key]
+                    ? "Replay. Best " + save.records[key].best + " moves"
+                    : "Play level"
+              }
+              onPress={() => onPlay(level)}
+              style={({ pressed }) => ({
+                position: "absolute",
+                width: size,
+                height: size,
+                bottom: centerY - size * 0.5,
+                left: x - size / 2,
+                transform: [
+                  { translateY: pressed ? 5 : 0 },
+                  { scale: pressed ? 0.94 : 1 },
+                ],
+                alignItems: "center",
+              })}
             >
-              <Stone {...{ level, state, size }} badge={flower?.seed} />
-              {current && <Marker reduced={reduced} left={x > width * 0.47} />}
-            </View>
-          </Pressable>
+              <View
+                pointerEvents="none"
+                style={{ width: size, height: size, alignItems: "center" }}
+              >
+                {level === focus && level !== current && (
+                  <View
+                    style={[
+                      StyleSheet.absoluteFill,
+                      {
+                        borderWidth: 4,
+                        borderRadius: size / 2,
+                        borderColor: "#ffdf65",
+                      },
+                    ]}
+                  />
+                )}
+                <Stone {...{ level, state, size }} badge={flower?.seed} />
+                {level === current && level !== companionLevel && (
+                  <Marker reduced={reduced} left={onRight} />
+                )}
+              </View>
+            </Pressable>
+            {level === companionLevel && (
+              <View
+                pointerEvents="box-none"
+                style={{
+                  position: "absolute",
+                  bottom: centerY - 31,
+                  ...(onRight
+                    ? { left: x + size / 2 + 6 }
+                    : { right: width - x + size / 2 + 6 }),
+                }}
+              >
+                <MapCompanion
+                  save={save}
+                  reduced={reduced}
+                  width={80}
+                  height={44}
+                />
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={"Play level " + level}
+                  onPress={() => onPlay(level)}
+                  style={{
+                    alignSelf: "center",
+                    height: 20,
+                    borderRadius: 10,
+                    backgroundColor: t.deep,
+                    paddingHorizontal: 9,
+                    justifyContent: "center",
+                    borderColor: t.paper,
+                    borderWidth: 1,
+                  }}
+                >
+                  <MapInvitation />
+                </Pressable>
+              </View>
+            )}
+          </React.Fragment>
         );
       })}
       {first + 10 <= lastLevel && (
@@ -356,16 +377,19 @@ export const Terrain = React.memo(function Terrain({
             alignItems: "center",
             height: 52,
             justifyContent: "center",
-            backgroundColor: "#184537",
-            borderTopWidth: 3,
-            borderTopColor: "#f4c76c",
-            borderBottomWidth: 3,
-            borderBottomColor: "#a96b2d",
+            backgroundColor: t.forest,
           }}
         >
-          <View style={s.row}>
+          <View style={[s.row, { flexWrap: "nowrap", paddingHorizontal: 10 }]}>
             <Flower seed={(section + 1) % 8} size={28} />
-            <Text style={[s.heading, { fontSize: 19, color: t.paper }]}>
+            <Text
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              style={[
+                s.heading,
+                { flexShrink: 1, fontSize: 18, color: t.paper },
+              ]}
+            >
               {region(section + 1)}
             </Text>
             <Text style={[s.text, { fontSize: 13, color: t.gold }]}>

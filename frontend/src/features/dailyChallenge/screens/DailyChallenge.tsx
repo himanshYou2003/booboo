@@ -1,7 +1,10 @@
 import React, { useState } from "react";
-import { Text, View } from "react-native";
+import { Text, View, Pressable } from "react-native";
 import { Puzzle, puzzle, today, weekDays } from "../../../content/catalog";
 import { Save } from "../../../progress/game";
+import { Flower, Icon } from "../../../components/art";
+import { ui } from "../../../components/layout";
+import { t } from "../../../components/theme";
 import { Btn, s } from "../../../components/controls";
 export function DailyChallenge({
   save,
@@ -35,15 +38,55 @@ export function DailyChallenge({
               action={() => set(week + 1)}
             />
           </View>
-          {list.map((p) => (
-            <Btn
-              key={p.key}
-              title={(p.i === day ? "Today · " : "") + p.title}
-              disabled={p.i > day}
-              active={!!save.records[p.key]}
-              action={() => start(p)}
-            />
-          ))}
+          <View style={{ width: "100%" }}>
+            {list.map((p) => {
+              const bloom = save.records[p.key]?.flowers[0];
+              const future = p.i > day;
+              const title = (p.i === day ? "Today · " : "") + p.title;
+              return (
+                <Pressable
+                  key={p.key}
+                  accessibilityRole="button"
+                  accessibilityLabel={
+                    title + (bloom ? ", complete" : future ? ", upcoming" : "")
+                  }
+                  accessibilityState={{ disabled: future }}
+                  disabled={future}
+                  onPress={() => start(p)}
+                  style={({ pressed }) => [
+                    ui.tile,
+                    { paddingVertical: 7, opacity: pressed ? 0.6 : 1 },
+                  ]}
+                >
+                  <View
+                    style={[
+                      ui.badge,
+                      { backgroundColor: p.i === day ? t.gold : "transparent" },
+                    ]}
+                  >
+                    {bloom ? (
+                      <Flower seed={bloom.seed} size={38} />
+                    ) : (
+                      <Icon icon="garden" color={future ? t.muted : t.ink} />
+                    )}
+                  </View>
+                  <Text
+                    style={[
+                      ui.lead,
+                      { flex: 1, color: future ? t.muted : t.ink },
+                    ]}
+                  >
+                    {title}
+                  </Text>
+                  {future ? (
+                    <Text style={ui.small}>Upcoming</Text>
+                  ) : (
+                    <Icon icon="next" size={16} />
+                  )}
+                </Pressable>
+              );
+            })}
+          </View>
           <Text style={s.text}>
             {list.filter((p) => save.records[p.key]).length} / 7 daily flowers
           </Text>

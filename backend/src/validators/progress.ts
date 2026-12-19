@@ -1,6 +1,8 @@
 import { puzzleKey, uploadedSaveSchema } from "../models";
 import {
   campaign,
+  canPlay,
+  resumeUnlocked,
   secret,
   puzzle,
   weekDays,
@@ -57,6 +59,11 @@ export function resolve(id: string) {
   return puzzle(mode as Mode, i, target);
 }
 export function unlocked(s: Save, p: Puzzle) {
+  requireValid(canPlay(s, p), "Finish the current level first");
+  checkMode(s, p);
+}
+
+function checkMode(s: Save, p: Puzzle) {
   if (p.mode === "weekly")
     requireValid(
       weekDays(p.i).every((d) => s.records[d.key]),
@@ -124,10 +131,12 @@ export function validateSave(raw: unknown): Save {
     new Set(s.crosses).size === s.crosses.length,
     "Duplicate crosses",
   );
-  unlocked(s, s.current);
+  // Older backups may contain out-of-order wins and dormant runs.
+  // Verify every route, then move a locked selection to the first gap.
+  checkMode(s, s.current);
   for (const [id, entry] of Object.entries(s.records)) {
     const p = resolve(id);
-    unlocked(s, p);
+    checkMode(s, p);
     const paths = new Set<string>();
     for (const b of entry.flowers) {
       verifyRun(p, b, b.seed);
@@ -142,8 +151,8 @@ export function validateSave(raw: unknown): Save {
   }
   for (const [id, r] of Object.entries(s.runs)) {
     const p = resolve(id);
-    unlocked(s, p);
+    checkMode(s, p);
     verifyRun(p, r);
   }
-  return s;
+  return resumeUnlocked(s);
 }

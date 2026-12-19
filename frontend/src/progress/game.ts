@@ -1,3 +1,4 @@
+import type { CompanionId } from "../content/companions";
 import { matches, move, points, won } from "../engine/puzzle";
 import { campaign, Puzzle, weekDays } from "../content/catalog";
 export type Run = { path: number[]; guided: boolean; parents?: number[] };
@@ -12,6 +13,7 @@ export type Save = {
   sound: boolean;
   night: boolean;
   pip: boolean;
+  companion?: CompanionId;
   vibrate: boolean;
   crosses: number[];
 };

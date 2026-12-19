@@ -11,22 +11,18 @@ export function Road({ width, height, stroke, d }: RoadProps) {
     <Svg width={width} height={height}>
       <Path
         d={d}
-        stroke="#685316"
-        opacity={0.34}
-        strokeWidth={stroke + 9}
+        stroke="#fff8dc"
+        strokeWidth={stroke + 5}
         fill="none"
-        transform="translate(2 5)"
+        strokeLinecap="round"
       />
       <Path
         d={d}
-        stroke="#ae702d"
-        strokeWidth={stroke + 5}
+        stroke="#ffe39c"
+        strokeWidth={stroke}
         fill="none"
-        transform="translate(0 3)"
+        strokeLinecap="round"
       />
-      <Path d={d} stroke="#fff2ba" strokeWidth={stroke + 4} fill="none" />
-      <Path d={d} stroke="#edb970" strokeWidth={stroke} fill="none" />
-      <Path d={d} stroke="#ffd995" strokeWidth={stroke - 5} fill="none" />
       <Path
         d={d}
         stroke="#fff8ce"

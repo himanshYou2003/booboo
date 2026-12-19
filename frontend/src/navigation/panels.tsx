@@ -5,6 +5,7 @@ import { BackupPanel } from "../features/backup/components/BackupPanel";
 import { Discoveries } from "../features/achievements/screens/Discoveries";
 import { DailyChallenge } from "../features/dailyChallenge/screens/DailyChallenge";
 import { Explore } from "../features/explore/screens/Explore";
+import { Scorebook } from "../features/home/screens/Scorebook";
 import { Modes } from "../features/home/screens/HomeScreen";
 import { Auth } from "../features/auth/screens/AuthScreen";
 import {
@@ -21,10 +22,7 @@ import { HelpScreen } from "../features/settings/screens/HelpScreen";
 import { SettingsScreen } from "../features/settings/screens/SettingsScreen";
 import { WinScreen } from "../features/gameplay/screens/WinScreen";
 import { Results } from "../features/leaderboard/screens/ResultsScreen";
-type PanelName = Exclude<
-  Screen,
-  "home" | "game" | "classic" | "garden" | "treasures"
->;
+type PanelName = Exclude<Screen, "home" | "game" | "classic" | "treasures">;
 type Panel = React.ComponentType<ScreenProps>;
 const scores =
   (history: boolean): Panel =>
@@ -66,6 +64,7 @@ export const panels: Record<PanelName, Panel> = {
   signup: auth("signup"),
   ranking: scores(false),
   history: scores(true),
+  stats: Scorebook,
   backup: ({ go, backup, user }) => (
     <>
       <Tile
@@ -86,7 +85,15 @@ export const panels: Record<PanelName, Panel> = {
       }}
     />
   ),
-  collection: ({ save, details }) => <Album save={save} show={details} />,
+  collection: ({ save, details, go }) => (
+    <>
+      <Album save={save} show={details} />
+      <Tile title="Discoveries" icon="star" action={() => go("discoveries")} />
+      {save.order.length >= 1 && (
+        <Tile title="Treasures" icon="garden" action={() => go("treasures")} />
+      )}
+    </>
+  ),
   discoveries: ({ save }) => <Discoveries n={save.order.length} />,
   details: ({ selection, save, start, show, go }) =>
     selection ? (

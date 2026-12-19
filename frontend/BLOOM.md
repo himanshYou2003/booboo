@@ -5,21 +5,33 @@
 
 [Play BLOOM](https://bloom-petal-lake.spekctrum-6806.chatgpt.site)
 
-**Every flower remembers how you made it.** Find the empty spot that brings several flowers together. Solve the puzzle, plant the result, then tap it in the garden. A butterfly in the flower’s colors flies through the places you tapped, playing a note at each stop.
+**Every flower remembers how you made it.** Find the empty spot that brings several flowers together. Open **Profile → My collection** to see your flowers and their solutions.
 
 The final appendix contains a shortest route for each Classic level. Stop before it if you want to solve the levels yourself.
 
 ## 1. What to try first
 
-1. In Level 1, tap the ring between the two flowers at the top. Watch the two flowers become one.
+1. In Level 1, tap the sprout between the two flowers at the top. Watch the two flowers become one.
 2. Tap the middle of the whole board. Three pairs now share a center. Six flowers move at once.
-3. Open **My garden** on the completion screen. Tap the flower marked **1**. The butterfly rises to the top middle of the sky, drops toward the center and returns to the flower. Its two notes correspond to those two taps.
-4. Solve two more distinct puzzles. Use **Moonlight** to see the garden after dark.
-5. At five Classic flowers, open **My garden** and touch the purple **Secret Garden** seed. Watch your plants lift from the grass and become a playable board. When you finish, return to the meadow and choose **Play garden**. The meadow performs the solutions in the order you first completed those levels.
+3. Open **Level map** from the center tab and select your next level.
+4. Solve two more distinct puzzles. Open **Profile → My collection → Treasures** and use **Moonlight** to see the garden after dark.
+5. At five Classic flowers, choose **Explore → Secret Garden** to play your first hybrid puzzle.
+
+Choose one of 20 companions in **Profile → Settings**. Tap your companion to chat. During a puzzle, tap to ask about the current board and tap again to dismiss the advice. Your companion checks winning routes, notices shared midpoints and can tell you how many moves to undo if you get stuck. It leaves the exact move for you to find. Use **Hint** for guided play.
+
+Tap an empty spot along your companion’s path to call it over. During a puzzle it follows your last merge from below the board and stays nearby while you read a strategy tip. Try different companions to see how they move. With reduced motion enabled, the companion stays in place.
+
+The companion remembers recent retries and conversations during the session. Advice runs on your device and does not change your score. On the level map, look beside your current level. If you scroll away, your companion waits by the meadow name. Tap **My level** to return.
+
+Your companion keeps exploring when you change screens. Expect casual greetings at home, puzzle tips while playing and short messages about each screen you visit. On the map, tap the invitation beside your current level to play. The Show switch hides your companion while keeping your choice. With reduced motion enabled, expressions replace movement.
+
+When you sign up, choose a first name or nickname for your companion to use in greetings, encouragement and celebrations. The game stores it with your account and on your signed-in device. The leaderboard uses a separate garden name. Guests and older accounts without a name still get companion messages.
 
 A player can enjoy the puzzle with sound muted. The route, flower colors and flight carry the same story visually.
 
 ### Choose your session
+
+Tap the score bar on Home to see your personal bests. Classic points count the best finish on each Classic level, while Best score covers a single puzzle in any mode. Planted counts distinct Classic flowers. Open a mode to review scores and replay solved puzzles. My score history lists individual finishes, including replays. Signed-in players can compare their saved points with the verified leaderboard total after syncing.
 
 Open the four-square menu or tap the puzzle title. The level map shows 120 Classic boards, including the original 60. The updated sequence places additional puzzles between them. Returning players keep their original boards and progress under the new numbers.
 
@@ -28,7 +40,7 @@ Open the four-square menu or tap the puzzle title. The level map shows 120 Class
 | A short break | Daily Seed | A shared board for the calendar date and a personal bloom |
 | A few quiet minutes | Classic | A permanent meadow plant for each new level |
 | An urge to experiment | Masterpiece | A second flower from a different solution to the same puzzle |
-| A precision challenge | Butterfly trails | A specified final dot, with hints that respect it |
+| A precision challenge | Butterfly trails | A specified final position, with hints that respect it |
 | Five collected Classic flowers | Secret Garden | A puzzle made from the flowers you planted |
 | Seven completed seeds from one set | Weekly Bloom | A hybrid puzzle made from those seven daily flowers |
 
@@ -40,9 +52,9 @@ The catalog contains 1,096 distinct daily layouts, indexed from that starting da
 
 ### Butterfly trails and Masterpiece
 
-**Butterfly trails** has 194 reachable targets across 59 Classic boards. Pick a level and a final coordinate. The butterfly marks that dot. You can use the dot earlier in the route. If the last flower lands elsewhere, undo and try another finish. For example, Level 9 has endings at D3 and D4. Each target has a separate record.
+**Butterfly trails** has 194 reachable targets across 59 Classic boards. Pick a level and a final coordinate. The butterfly marks that position. You can use the position earlier in the route. If the last flower lands elsewhere, undo and try another finish. For example, Level 9 has endings at D3 and D4. Each target has a separate record.
 
-**Masterpiece** contains 102 Classic puzzles with at least two winning move sequences. A ring means you have one recorded flower. Green means you have saved different routes. A second solution can end on the same dot. The game retains the latest winning route and up to four previous distinct ones per puzzle. Select an earlier flower to download its postcard. A different order sometimes makes a bigger visual difference than a shorter route.
+**Masterpiece** contains 102 Classic puzzles with at least two winning move sequences. A ring means you have one recorded flower. Green means you have saved different routes. A second solution can end on the same position. The game retains the latest winning route and up to four previous distinct ones per puzzle. Select an earlier flower to download its postcard. A different order sometimes makes a bigger visual difference than a shorter route.
 
 ## 2. Design brief
 
@@ -66,16 +78,16 @@ A useful demonstration is Level 1 followed by its flower. A more revealing demon
 
 ## 3. Exact rules
 
-The board has 25 positions. Columns A through E run left to right. Rows 1 through 5 run top to bottom. These coordinates appear in the guide and the garden’s playback caption. The board itself uses dots.
+The board has 25 positions. Columns A through E run left to right. Rows 1 through 5 run top to bottom. These coordinates appear in hints and the garden’s playback caption. Grass marks empty spaces. A two-leaf sprout marks a playable space.
 
 1. Choose an **empty** grid position.
-2. Find every pair of flowers for which that dot is the exact midpoint. The two flowers must be equally far away in opposite directions.
-3. If no pair qualifies, the board stays as it was. Otherwise, all qualifying flowers move together, leaving one new flower on the chosen dot.
+2. Find every pair of flowers for which that position is the exact midpoint. The two flowers must be equally far away in opposite directions.
+3. If no pair qualifies, the board stays as it was. Otherwise, all qualifying flowers move together, leaving one new flower on the chosen position.
 4. This flower has the same gameplay properties as every other flower. Continue until exactly one remains anywhere on the board.
 
 Horizontal, vertical, diagonal and other slopes all work. For example, A2 and E4 meet at C3. A flower closer to the center never blocks a more distant pair. A player cannot exclude a qualifying pair. The entire merge counts as one move.
 
-**A legal move can still lose the puzzle.** Two flowers on B3 and E3 would meet halfway between C3 and D3. There is no dot there. Undo is the intended way to explore another branch.
+**A legal move can still lose the puzzle.** Two flowers on B3 and E3 would meet halfway between C3 and D3. There is no position there. Undo is the intended way to explore another branch.
 
 ### Worked example · Level 2
 
@@ -89,47 +101,37 @@ The tempting four-flower opening teaches why it pays to look one move ahead.
 
 ## 4. Controls and feedback
 
+Every screen except Home has the same top bar. Back returns to the previous screen, BLOOM opens Home, and the question mark opens Pip’s field notes.
+
 | Control | Behavior |
 |---|---|
 | Hover, or hold and slide | Preview the participating flowers and their connecting lines. |
-| Release on a legal dot | Commit the merge. Slide off the board before releasing to cancel. |
+| Release on a sprout | Commit the merge. Slide off the board before releasing to cancel. |
 | Undo | Restore the previous arrangement and its flower designs. No quota applies. |
-| Hint | First highlight a row, then a pair, then give the exact dot on a shortest route. If legal moves remain but none can win, report how many moves to undo. |
+| Hint | First highlight a row, then a pair, then give the exact position on a shortest route. If legal moves remain but none can win, report how many moves to undo. |
 | Restart | Restore this level’s original board. Previously collected flowers remain. |
 | Level title | Open Explore, then Classic. All 120 levels are available immediately. Completed levels are highlighted. |
-| Speaker | Toggle sound in both the puzzle and the garden. On narrow screens use the question mark or the meadow speaker. |
-| Question mark | Open Pip’s field notes for the rules, sound, optional vibration, mascot visibility and backups. |
-| My garden | Visit the collection from a puzzle or a completion screen. |
+| Speaker | Toggle sound in the puzzle or garden. |
+| Question mark | Practice a merge and learn how Undo, Hint and Restart work. Practice leaves your puzzle unchanged. |
+| Profile | Open Settings to adjust sound, vibration and Pip. Choose Game backup to sync or restore progress. |
+| Level map | Start at level 1. Finish each level to unlock the next, or replay any completed level. |
 | Next level | Continue to the next unsolved level, wrapping to earlier gaps when needed. |
 
-Legal dots appear darker. A ring and dashed lines identify a preview or hint. If no pairs remain and the board has several pieces, use Undo. The completion panel reports the move count and the shortest-route comparison or an all-pairs result. A guided finish records hint use. It also shows the finished flower and the latest garden discovery.
+A gold sprout and dashed lines show which flowers will merge. If no pairs remain and the board has several pieces, use Undo. The completion panel reports the move count and the shortest-route comparison or an all-pairs result. A guided finish records hint use. It also shows the finished flower and the latest garden discovery.
 
 ## 5. How the garden grows
 
-Each **distinct Classic level** contributes one plant. Any order works. Ten plants fill a meadow. A new meadow becomes available when the next flower is earned. The number beneath each flower is its current Classic number.
+Each numbered plot matches the level map. Finish all 120 Classic levels to enter Endless at level 121. The same unlock order applies in Masterpiece. Older saves keep completed flowers and unfinished moves. My level takes you to the first unfinished stop and skips any later wins once you reach them.
 
-| Order earned | Meadow | What fills it |
-|---|---|---|
-| 1–10 | Dawn meadow | The first ten distinct solutions |
-| 11–20 | Honey hollow | The next ten |
-| 21–30 | Lilac shore | The third group |
-| 31–40 | Rosewater cove | The fourth group |
-| 41–50 | Bluebell bank | The fifth group |
-| 51–60 | Starlight field | The sixth group |
-| 61–70 | Peach orchard | The seventh group |
-| 71–80 | Fern glade | The eighth group |
-| 81–90 | Orchid isle | The ninth group |
-| 91–100 | Clover valley | The tenth group |
-| 101–110 | Moon garden | The eleventh group |
-| 111–120 | Aurora lake | The final ten |
+Tap a numbered level on **Level map** to start or resume it. Choose **Jump to level** to enter a number. Open **Profile → My collection** for flower details and Discoveries. Open Treasures after one Classic win to hear a flower’s melody. Two Classic wins unlock crossing.
 
-These are twelve color variations of a shared lakeside landscape. Each has its own plants and music. The pages share the background illustration and unlocked weather effects. Sprouts mark unfilled positions. Numbered controls switch meadows once the second meadow opens.
+Classic playback follows planting order within each meadow. Endless playback follows level order. Empty plots are skipped. Discoveries and Secret Garden unlocks still count Classic wins.
 
 ### Discoveries
 
 | Flowers | What changes | How to see or hear it |
 |---:|---|---|
-| 1 | A flower releases a butterfly in its colors. | Tap its petals in My garden. |
+| 1 | Your first flower appears in My collection. | Tap the flower to see its solution. |
 | 2 | Cross two plants. | Open Treasures and choose two parents. |
 | 3 | A visitor appears and a second lighting mode opens. | Choose Moonlight. Choose Sunrise to return. |
 | 5 | Secret Garden unlocks and the current meadow becomes a musical sequence. | Choose Play garden. Stop ends playback. |
@@ -142,9 +144,7 @@ These are twelve color variations of a shared lakeside landscape. Each has its o
 
 ### The Secret Garden
 
-The first purple seed appears in Dawn meadow after five Classic solves. The next eleven appear when their individual meadows fill, at 20, 30, 40 and so on through 120. Switch meadow pages to revisit them. If a plant’s details cover the seed, choose **Meadow** to return to the discovery controls.
-
-The first puzzle uses the first five flowers in collection order. Each subsequent puzzle uses the ten plants on that page. They rise into an arrangement with a verified solution. The board changes to dark green. Merge them using the normal midpoint rule. Victory adds a collectible hybrid to **Treasures**. The original plants, scores and order stay in place. The seed becomes a **Secret bloom** button with the new flower. A second solve can produce an alternative design.
+Dawn meadow unlocks the first Secret Garden after five Classic wins. The next eleven unlock after 20, 30, 40 and so on through 120 Classic wins. The first puzzle uses the first five flowers in completion order. Later puzzles use groups of ten in that same order, even when those flowers live in different numbered meadows. Victory adds a hybrid to Treasures and preserves the original flowers.
 
 ### Crosses, visitors and postcards
 
@@ -171,7 +171,7 @@ Names combine a prefix and species and can repeat. The generated styling varied 
 
 ## 6. Visual and interaction direction
 
-The board sits on an ivory surface over a painted lake. Deep green text, small dots and saturated petals separate the puzzle from the scenery. The garden opens the landscape so the flowers become part of the ground. It uses swaying stems, glowing particles, changing light and wing movement. A quieter board keeps motion out of the way while the player thinks.
+The board opens onto a grassy valley. Dark green sprouts and bright petals stand out against the meadow. The garden opens the landscape so the flowers become part of the ground. It uses swaying stems, glowing particles, changing light and wing movement. A quieter board keeps motion out of the way while the player thinks.
 
 The board uses individually labeled buttons with keyboard focus, a live instruction area, pointer previews, a sound toggle and support for the browser’s reduced-motion setting. With reduced motion enabled, the flying butterfly appears at a fixed point and most movement stops. The coordinate caption still communicates the route. Full screen-reader usability, physical-device touch accuracy and contrast across displays need dedicated testing.
 
@@ -232,7 +232,7 @@ The prototype is a static browser game. It uses HTML, CSS, JavaScript, inline SV
 
 ### Solver
 
-Map each position to a zero-based integer using `5 × row + column`. The upper-left dot is 0 and the lower-right dot is 24. One bit per position describes occupancy. The solver ignores cosmetic properties.
+Map each position to a zero-based integer using `5 × row + column`. The upper-left position is 0 and the lower-right position is 24. One bit per position describes occupancy. The solver ignores cosmetic properties.
 
 For candidate center M and occupied point P, compute Q = 2M − P separately on both axes. Reject out-of-range reflections and count each opposite pair once. If M is empty and at least one pair is present, remove all matched endpoints and set M. Each move strictly decreases the number of occupied positions, so repeated moves cannot form a cycle.
 
@@ -279,7 +279,7 @@ The verifier compares each solver-selected set of endpoints with a separate coor
 
 Observe new players before explaining the midpoint. Measure time to the first intentional merge, whether they can explain the rule after Level 1, how they recover in Level 2 and whether they recognize the butterfly’s flight. Ask them to show another person their favorite moment. Test children and adults separately with appropriate consent. Avoid collecting identifying data when observation alone answers the question.
 
-If players repeatedly tap flowers, improve the midpoint lesson. If they find solutions by scanning dark dots without thinking, try reducing the difference between dots after the tutorial. If they miss the connection between the board and the flight, briefly reveal the same five-by-five pattern in the sky. These are proposals for testing.
+If players repeatedly tap flowers, improve the midpoint lesson. If they find solutions by scanning sprouts without thinking, try reducing the contrast of the sprouts after the tutorial. If they miss the connection between the board and the flight, briefly reveal the same five-by-five pattern in the sky. These are proposals for testing.
 
 ## 10. Earlier decisions and future scope
 
@@ -297,7 +297,7 @@ The design goal is a puzzle people voluntarily revisit. No playtest has establis
 
 ## Appendix A · Classic solutions and spoilers
 
-**Stop here to play without spoilers.** Each row gives one shortest route. The starting dots are occupied. Tap the indicated empty dots in order. A repeated coordinate is legal once it has cleared. For target challenges use the in-game hints, since a Classic route can end on the wrong dot.
+**Stop here to play without spoilers.** Each row gives one shortest route. The starting positions are occupied. Tap the indicated sprouts in order. A repeated coordinate is legal once it has cleared. For target challenges use the in-game hints, since a Classic route can end on the wrong position.
 
 | Level | Starting dots | Shortest taps | One shortest route |
 |---:|---|---:|---|

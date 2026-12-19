@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { MongoClient } from "mongodb";
 import { database } from "../scripts/database";
 import { api } from "../src/api";
-import { players, levels } from "../src/models";
+import { players, levels, signUpSchema } from "../src/models";
 import { seed } from "../src/config/database";
 import {
   Save,
@@ -93,6 +93,8 @@ test("MongoDB catalog, players, gameplay and synchronized backups", async (t) =>
     return res.json();
   }
   await act({ type: "open", key: "weekly/0" }, 422);
+  await act({ type: "open", key: "classic/1" }, 422);
+  await act({ type: "open", key: "endless/0" }, 422);
   await act({ type: "open", key: "secret/0" }, 422);
   await act({ type: "open", key: "trail/0/12" }, 422);
   await act({ type: "move", cell: 1 }, 422);
@@ -102,6 +104,9 @@ test("MongoDB catalog, players, gameplay and synchronized backups", async (t) =>
   await act({ type: "restart" });
   await act({ type: "move", cell: 2 });
   assert.deepEqual((await act({ type: "move", cell: 12 })).save.order, [0]);
+  await act({ type: "open", key: "classic/2" }, 422);
+  await act({ type: "open", key: "classic/1" });
+  await act({ type: "open", key: "classic/0" });
   await act({ type: "settings", values: { sound: false } });
   assert.equal(
     (await get("/v1/me", second.json().token)).json().save.order.length,
@@ -152,7 +157,24 @@ test("MongoDB catalog, players, gameplay and synchronized backups", async (t) =>
   assert.equal((await get("/v1/me", token)).statusCode, 401);
 });
 
-test("email accounts, verified finishes, privacy, top 50 and personal rank", async (t) => {
+test("signup accepts omitted names and trims before counting Unicode code points", () => {
+  const credentials = { email: "name@example.com", password: "test password" };
+  assert.equal(signUpSchema.parse(credentials).firstName, undefined);
+  // The last letter occupies two UTF-16 code units.
+  const name = "a".repeat(19) + "𐐀";
+  assert.equal(
+    signUpSchema.parse({ ...credentials, firstName: `  ${name}  ` }).firstName,
+    name,
+  );
+  for (const firstName of ["", "   ", name + "a", null, 42]) {
+    assert.equal(
+      signUpSchema.safeParse({ ...credentials, firstName }).success,
+      false,
+    );
+  }
+});
+
+test("email accounts, private first name, verified finishes, top 50 and personal rank", async (t) => {
   const mongo = await database();
   const client = await MongoClient.connect(mongo.getUri(), {
     ignoreUndefined: true,
@@ -176,8 +198,19 @@ test("email accounts, verified finishes, privacy, top 50 and personal rank", asy
       headers: { authorization: "Bearer " + token },
       payload,
     });
-  const register = await post("auth/signup", login);
+  for (const firstName of ["   ", "a".repeat(21)]) {
+    const invalid = await post("auth/signup", { ...login, firstName });
+    assert.equal(invalid.statusCode, 400);
+    assert.equal(invalid.json().field, "firstName");
+  }
+  const register = await post("auth/signup", {
+    ...login,
+    firstName: "  Amélie  ",
+  });
   assert.equal(register.statusCode, 201);
+  const publicName = register.json().name;
+  assert.match(publicName, /^[A-Za-z]+ [A-F0-9]{6}$/);
+  assert.equal(register.json().firstName, "Amélie");
   assert.equal((await post("auth/signup", login)).statusCode, 409);
   assert.equal(
     (await post("auth/signin", { ...login, password: "wrong password" }))
@@ -185,6 +218,8 @@ test("email accounts, verified finishes, privacy, top 50 and personal rank", asy
     401,
   );
   const session = (await post("auth/signin", login)).json();
+  assert.equal(session.firstName, "Amélie");
+  assert.equal(session.name, publicName);
   const get = (url: string) =>
     app.inject({
       method: "GET",
@@ -197,6 +232,16 @@ test("email accounts, verified finishes, privacy, top 50 and personal rank", asy
     path: [2, 12],
     guided: false,
   };
+  assert.equal(
+    (
+      await post(
+        "me/wins",
+        { ...event, key: "classic/2", path: [12] },
+        session.token,
+      )
+    ).statusCode,
+    422,
+  );
   assert.equal(
     (await post("me/wins", { ...event, path: [12] }, session.token)).statusCode,
     422,
@@ -211,7 +256,15 @@ test("email accounts, verified finishes, privacy, top 50 and personal rank", asy
   const leaders = await get("leaderboard");
   assert.equal(leaders.json().me.total, 150, leaders.body);
   assert.equal(leaders.json().me.best, 150);
+  assert.equal(leaders.json().me.name, publicName);
   assert(!leaders.body.includes("example.com"));
+  const anonymous = await app.inject({ method: "GET", url: "/v1/leaderboard" });
+  assert.equal(anonymous.statusCode, 200);
+  assert.equal(anonymous.json().top[0].name, publicName);
+  for (const response of [anonymous, leaders]) {
+    assert(!response.body.includes("firstName"));
+    assert(!response.body.includes("Amélie"));
+  }
   const testUsers = Array.from({ length: 55 }, (_, i) => ({
     _id: "test-" + i,
     account: { name: "Other " + i },
@@ -253,6 +306,7 @@ test("registered player keeps all modes, settings, unfinished runs and garden ac
     app.inject({ method: "POST", url: "/v1/auth/" + route, payload });
   const signup = await auth("signup", credentials);
   assert.equal(signup.statusCode, 201);
+  assert.equal(signup.json().firstName, undefined);
   const token = signup.json().token;
   const headers = { authorization: "Bearer " + token };
   let save: Save = initial;
@@ -304,6 +358,7 @@ test("registered player keeps all modes, settings, unfinished runs and garden ac
   await seed(db);
   const login = await auth("signin", credentials);
   assert.equal(login.statusCode, 200);
+  assert.equal(login.json().firstName, undefined);
   assert.equal(login.json().revision, 2);
   assert.deepEqual(login.json().save, cross.json().save);
   assert.equal(login.json().account, undefined);
