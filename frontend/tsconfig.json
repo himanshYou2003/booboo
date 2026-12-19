@@ -13,7 +13,6 @@
     "theme/**/*.tsx",
     "scripts/**/*.ts",
     "tests/**/*.ts",
-    "*.d.ts",
-    ".expo/types/**/*.ts"
+    "*.d.ts"
   ]
 }

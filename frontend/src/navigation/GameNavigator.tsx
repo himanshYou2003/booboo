@@ -104,7 +104,7 @@ function ActiveScreen({ navigation, route }: RouteProps) {
         index: names.length - 1,
         routes: names.map((name) => ({ name })),
       });
-    } else navigation.dispatch(CommonActions.navigate({ name: q, pop: true }));
+    } else navigation.dispatch(CommonActions.navigate(q, undefined, { pop: true }));
   }
   const back = () =>
     navigation.canGoBack() ? navigation.goBack() : go("home");

@@ -80,12 +80,12 @@ export function Flower({
       <Defs>
         <LinearGradient id={id} x1="0%" y1="0%" x2="0%" y2="100%">
           <Stop offset="0" stopColor={tip} />
-          <Stop offset=".55" stopColor={base} />
+          <Stop offset={0.55} stopColor={base} />
           <Stop offset="1" stopColor={edge} />
         </LinearGradient>
         <LinearGradient id={id + "inner"} x1="0%" y1="0%" x2="0%" y2="100%">
           <Stop offset="0" stopColor={accent[0]} />
-          <Stop offset=".55" stopColor={base} />
+          <Stop offset={0.55} stopColor={base} />
           <Stop offset="1" stopColor={accent[2]} />
         </LinearGradient>
       </Defs>

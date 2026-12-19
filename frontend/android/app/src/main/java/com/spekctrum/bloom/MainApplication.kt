@@ -6,7 +6,6 @@ import android.content.res.Configuration
 import com.facebook.react.PackageList
 import com.facebook.react.ReactApplication
 import com.facebook.react.ReactNativeApplicationEntryPoint.loadReactNative
-import com.facebook.react.ReactNativeHost
 import com.facebook.react.ReactPackage
 import com.facebook.react.ReactHost
 import com.facebook.react.common.ReleaseLevel
@@ -18,7 +17,7 @@ import expo.modules.ReactNativeHostWrapper
 
 class MainApplication : Application(), ReactApplication {
 
-  override val reactNativeHost: ReactNativeHost = ReactNativeHostWrapper(
+  private val expoHost = ReactNativeHostWrapper(
       this,
       object : DefaultReactNativeHost(this) {
         override fun getPackages(): List<ReactPackage> =
@@ -35,8 +34,12 @@ class MainApplication : Application(), ReactApplication {
       }
   )
 
+  @Deprecated("Required by ReactApplication for compatibility. Use reactHost instead.", ReplaceWith("reactHost"))
+  override val reactNativeHost: ReactNativeHostWrapper
+    get() = expoHost
+
   override val reactHost: ReactHost
-    get() = ReactNativeHostWrapper.createReactHost(applicationContext, reactNativeHost)
+    get() = ReactNativeHostWrapper.createReactHost(applicationContext, expoHost)
 
   override fun onCreate() {
     super.onCreate()
