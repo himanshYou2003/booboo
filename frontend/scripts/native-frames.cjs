@@ -5,8 +5,10 @@
 const { execFileSync } = require("node:child_process");
 const { setTimeout: wait } = require("node:timers/promises");
 const { performance } = require("node:perf_hooks");
-const app = "com.spekctrum.bloom";
 const budget = Math.ceil(1e9 / 60);
+// Allow 1 ms of display timestamp jitter. Even a single skipped vsync on
+// a 60 Hz display still exceeds this limit by more than 15 ms.
+const gapLimit = budget + 1e6;
 
 function collect(output, frames = new Map()) {
   let columns;
@@ -41,8 +43,29 @@ function summarize(frames, seconds) {
   const p = (n) => +(samples[Math.ceil(n * count) - 1] / 1e6).toFixed(3);
   const slow = samples.filter((ns) => ns > budget).length;
   const throughput = count / seconds;
+  // Multiple windows and repeated polls can arrive out of timestamp order.
+  // Subtract while still in bigint to preserve precision on long uptimes.
+  const starts = [...frames.keys()].sort((a, b) => Number(a - b));
+  const span = Number(starts[count - 1] - starts[0]);
+  let maxGap = 0;
+  let gapsOverBudget = 0;
+  for (let i = 1; i < count; i++) {
+    const gap = Number(starts[i] - starts[i - 1]);
+    maxGap = Math.max(maxGap, gap);
+    if (gap > gapLimit) gapsOverBudget++;
+  }
+  // Sampling can cut through a frame at either edge. Reject short bursts
+  // on high-refresh displays and timestamps outside the capture duration.
+  const covered = Math.abs(span - seconds * 1e9) <= 2 * gapLimit;
   return {
     seconds: +seconds.toFixed(2),
+    // USB transfer time and intentional pauses can both reduce coverage.
+    // Without a complete window, report uncertainty separately from jank.
+    coverageComplete: covered,
+    inconclusive: slow === 0 && gapsOverBudget === 0 && (!covered || seconds < 5),
+    spanSeconds: +(span / 1e9).toFixed(4),
+    maxGapMs: +(maxGap / 1e6).toFixed(3),
+    gapsOverBudget,
     count,
     renderedPerSecond: +throughput.toFixed(2),
     p50Ms: p(0.5),
@@ -50,14 +73,27 @@ function summarize(frames, seconds) {
     p99Ms: p(0.99),
     worstMs: p(1),
     overBudget: slow,
-    pass: seconds >= 5 && throughput >= 59.5 && slow === 0,
+    pass:
+      seconds >= 5 &&
+      throughput >= 59.5 &&
+      slow === 0 &&
+      gapsOverBudget === 0 &&
+      covered,
   };
 }
+function framePackage(app = "com.spekctrum.bloom") {
+  if (!["com.spekctrum.bloom", "com.spekctrum.bloom.frametest"].includes(app))
+    throw Error(
+      "Invalid BLOOM_FRAME_PACKAGE. Choose com.spekctrum.bloom or com.spekctrum.bloom.frametest.",
+    );
+  return app;
+}
 async function main() {
+  const app = framePackage(process.env.BLOOM_FRAME_PACKAGE);
   const arg = process.argv[2] ?? "15";
   if (arg === "--help") {
     console.log(
-      "node scripts/native-frames.cjs [5–120 seconds, default 15]. Open com.spekctrum.bloom release build, continuously play or scroll during capture. Resets this app’s gfxinfo counters. Pass requires at least 59.5 rendered frames/s and zero completed frames over 16.667 ms. Exit 1 for a missed budget, 2 for capture errors.",
+      `node scripts/native-frames.cjs [5–120 seconds, default 15]. Open the ${app} release build and continuously play or scroll during capture. BLOOM_FRAME_PACKAGE selects com.spekctrum.bloom or com.spekctrum.bloom.frametest. Resets this app’s gfxinfo counters. Pass requires at least 59.5 rendered frames/s, no completed frames over 16.667 ms, no intended vsync gaps over 17.667 ms and full coverage within two intervals. Exit 1 for a missed budget, 2 for incomplete coverage or capture errors.`,
     );
     return;
   }
@@ -83,9 +119,9 @@ async function main() {
   } while (performance.now() - start < seconds * 1000);
   const report = summarize(frames, (performance.now() - start) / 1000);
   console.log(JSON.stringify(report, null, 2));
-  if (!report.pass) process.exitCode = 1;
+  if (!report.pass) process.exitCode = report.inconclusive ? 2 : 1;
 }
-module.exports = { collect, summarize };
+module.exports = { collect, summarize, framePackage };
 if (require.main === module)
   main().catch((err) => {
     console.error(err.message);
