@@ -1,6 +1,9 @@
 import { puzzleKey, uploadedSaveSchema } from "../models";
 import {
   campaign,
+  today,
+  lastStoredDay,
+  released,
   canPlay,
   resumeUnlocked,
   secret,
@@ -34,6 +37,9 @@ export function requireValid(
   if (!ok) throw new Problem(422, message);
 }
 export function resolve(id: string) {
+  return resolveAt(id, today());
+}
+function resolveAt(id: string, day: number) {
   const [mode, num, dot] = puzzleKey.parse(id).split("/");
   const i = +num,
     target = dot === undefined ? undefined : +dot;
@@ -49,13 +55,7 @@ export function resolve(id: string) {
       "Invalid target",
     );
   if (mode === "secret") requireValid(i < secret.length, "Unknown meadow");
-  if (mode === "daily" || mode === "weekly") {
-    // The furthest local calendar is UTC+14. This allows players ahead of server time.
-    const latest = Math.floor(
-      (Date.now() + 14 * 3600000 - Date.UTC(2026, 11, 1)) / 86400000,
-    );
-    requireValid((mode === "daily" ? i : i * 7 + 6) <= latest, "Future seed");
-  }
+  requireValid(released(id, day), "Future seed");
   return puzzle(mode as Mode, i, target);
 }
 export function unlocked(s: Save, p: Puzzle) {
@@ -117,7 +117,8 @@ function attainable(p: Puzzle, length: number) {
 }
 export function validateSave(raw: unknown): Save {
   const parsed = uploadedSaveSchema.parse(raw);
-  const s: Save = { ...parsed, current: resolve(parsed.current.key) };
+  const day = lastStoredDay();
+  const s: Save = { ...parsed, current: resolveAt(parsed.current.key, day) };
   const ids = Object.keys(s.records);
   requireValid(
     new Set(s.order).size === s.order.length &&
@@ -135,7 +136,7 @@ export function validateSave(raw: unknown): Save {
   // Verify every route, then move a locked selection to the first gap.
   checkMode(s, s.current);
   for (const [id, entry] of Object.entries(s.records)) {
-    const p = resolve(id);
+    const p = resolveAt(id, day);
     checkMode(s, p);
     const paths = new Set<string>();
     for (const b of entry.flowers) {
@@ -150,7 +151,7 @@ export function validateSave(raw: unknown): Save {
       requireValid(attainable(p, entry.best), "Impossible score");
   }
   for (const [id, r] of Object.entries(s.runs)) {
-    const p = resolve(id);
+    const p = resolveAt(id, day);
     checkMode(s, p);
     verifyRun(p, r);
   }

@@ -1,6 +1,7 @@
 import React from "react";
 import { View, useWindowDimensions } from "react-native";
-import Svg, {
+import { FlatSvg } from "../../../components/FlatSvg";
+import {
   Path,
   Defs,
   LinearGradient,
@@ -50,14 +51,20 @@ export const Valley = React.memo(function Valley({
   const border = Math.min(width / 400, height / 720, 1.4);
   return (
     <View pointerEvents="none" style={{ position: "absolute", width, height }}>
-      <Svg width={width} height={height}>
+      <FlatSvg cacheKey={`valley-sky:${secret}`} width={width} height={height}>
         <Defs>
           <LinearGradient id={id + "sky"} x2="0%" y2="100%">
             <Stop offset={0} stopColor={secret ? "#c2c4fd" : "#83d9ed"} />
             <Stop offset={0.6} stopColor={secret ? "#f9cbdd" : "#dcf9ee"} />
             <Stop offset={1} stopColor="#ffedac" />
           </LinearGradient>
-          <RadialGradient id={id + "sun"}>
+          <RadialGradient
+            id={id + "sun"}
+            cx={203}
+            cy={142}
+            r={168}
+            gradientUnits="userSpaceOnUse"
+          >
             <Stop offset={0} stopColor="#fffcec" />
             <Stop offset={1} stopColor="#fff5c1" stopOpacity={0} />
           </RadialGradient>
@@ -147,7 +154,7 @@ export const Valley = React.memo(function Valley({
             </G>
           </G>
         ))}
-        <G y={horizon}>
+        <G transform={`translate(0 ${horizon})`}>
           {grass.map((d, i) => (
             <Path
               key={i}
@@ -211,7 +218,7 @@ export const Valley = React.memo(function Valley({
             ))}
           </G>
         ))}
-      </Svg>
+      </FlatSvg>
     </View>
   );
 });

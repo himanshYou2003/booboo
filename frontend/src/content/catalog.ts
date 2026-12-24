@@ -15,13 +15,43 @@ export const meadows = [
   "Clover valley",
   "Moon garden",
   "Aurora lake",
+  ...[
+    "Willow",
+    "Iris",
+    "Amber",
+    "Dahlia",
+    "Lotus",
+    "Aster",
+    "Maple",
+    "Jasmine",
+    "Velvet",
+    "Silver",
+    "Star",
+  ].flatMap((tree) =>
+    [
+      "brook",
+      "grove",
+      "falls",
+      "marsh",
+      "ridge",
+      "haven",
+      "bluffs",
+      "summit",
+    ].map((land) => tree + " " + land),
+  ),
 ];
 export const meadow = (i: number) => meadows[i] ?? "Meadow " + (i + 1);
 const epoch = Date.UTC(2026, 11, 1);
 export const today = (d = new Date()) =>
-  Math.floor(
-    (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - epoch) / 86400000,
-  );
+  Math.floor((d.getTime() - epoch) / 86400000);
+// Older clients generated puzzles at local midnight, up to 14 hours early.
+// Use this grace window only to preserve dormant progress in old snapshots.
+export const lastStoredDay = () => today(new Date(Date.now() + 14 * 3600000));
+export function released(key: string, day: number) {
+  if (key.startsWith("daily/")) return Number(key.slice(6)) <= day;
+  if (key.startsWith("weekly/")) return Number(key.slice(7)) * 7 + 6 <= day;
+  return true;
+}
 export const date = (i: number) =>
   new Date(epoch + i * 86400000).toLocaleDateString("en-GB", {
     day: "numeric",

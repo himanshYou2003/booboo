@@ -42,11 +42,13 @@ type Props = {
 };
 
 function Directory({
+  section,
   save,
   jump,
   reduced,
   close,
 }: {
+  section: number;
   save: Save;
   reduced: boolean;
   jump: (n: number) => void;
@@ -58,6 +60,12 @@ function Directory({
     if (valid) jump(Number(input));
   }
   const chapters = Math.ceil(campaign.length / perSection);
+  const pageSize = 10;
+  const [page, turn] = useState(() =>
+    Math.floor(Math.min(section, chapters - 1) / pageSize),
+  );
+  const start = page * pageSize;
+  const count = Math.min(pageSize, chapters - start);
   React.useEffect(() => {
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
       close();
@@ -131,7 +139,27 @@ function Directory({
               />
             </View>
             <View style={{ width: "100%", gap: 7 }}>
-              {Array.from({ length: chapters }, (_, chapter) => {
+              {chapters > pageSize && (
+                <View style={s.row}>
+                  <Btn
+                    icon="back"
+                    access="Previous meadows"
+                    disabled={!page}
+                    action={() => turn(page - 1)}
+                  />
+                  <Text style={s.text}>
+                    Meadows {start + 1}–{start + count}
+                  </Text>
+                  <Btn
+                    icon="next"
+                    access="Next meadows"
+                    disabled={start + count >= chapters}
+                    action={() => turn(page + 1)}
+                  />
+                </View>
+              )}
+              {Array.from({ length: count }, (_, index) => {
+                const chapter = start + index;
                 const first = sectionStart(chapter);
                 return (
                   <Pressable
@@ -180,7 +208,7 @@ function windowFor(section: number) {
     Math.min(sectionOf(lastLevel) + 1 - span, section - span / 2),
   );
 }
-function Trail({
+const Trail = React.memo(function Trail({
   save,
   focus,
   onPlay,
@@ -224,6 +252,10 @@ function Trail({
   const playerY =
     (sectionOf(current) - base) * height +
     (((current - 1) % perSection) + 0.88) * step;
+  // Scroll events are frequent. Only notify the header when the displayed
+  // section or the companion's position actually changes.
+  const lastNearby = useRef<boolean | undefined>(undefined);
+  const lastSection = useRef(target);
   const updateProximity = useCallback(
     (y: number) => {
       const bottom = playerY - y;
@@ -233,10 +265,27 @@ function Trail({
         base + Math.floor((y + viewport * 0.42) / height),
       );
       const browsing = focus !== current || center !== sectionOf(current);
-      setNearby(bottom >= (browsing ? 96 : 28) && bottom <= viewport - 28);
+      const nearby = bottom >= (browsing ? 96 : 28) && bottom <= viewport - 28;
+      if (lastNearby.current !== nearby) {
+        lastNearby.current = nearby;
+        setNearby(nearby);
+      }
+      if (lastSection.current !== center) {
+        lastSection.current = center;
+        sectionChanged(center);
+      }
       return center;
     },
-    [playerY, viewport, setNearby, focus, current, base, height],
+    [
+      playerY,
+      viewport,
+      setNearby,
+      sectionChanged,
+      focus,
+      current,
+      base,
+      height,
+    ],
   );
   React.useLayoutEffect(() => {
     updateProximity(offset.current);
@@ -245,7 +294,6 @@ function Trail({
     if (pending.current || y < 0) return;
     offset.current = y;
     const center = updateProximity(y);
-    sectionChanged(center);
     const newBase = windowFor(center);
     if ((center < base + 3 || center >= base + span - 3) && newBase !== base) {
       pending.current = true;
@@ -295,7 +343,7 @@ function Trail({
       )}
     />
   );
-}
+});
 
 const hudButton = {
   width: 44,
@@ -307,7 +355,7 @@ const hudButton = {
 export function LevelMap({ save, start, reduced, directory, toggle }: Props) {
   const { width: screenWidth } = useWindowDimensions(),
     width = Math.min(520, screenWidth);
-  const current = playerLevel(save);
+  const current = useMemo(() => playerLevel(save), [save.records]);
   const [focus, mark] = useState(current);
   const [section, track] = useState(sectionOf(current));
   const [viewport, measure] = useState(0);
@@ -360,7 +408,13 @@ export function LevelMap({ save, start, reduced, directory, toggle }: Props) {
           ]}
         >
           <View
-            style={{ flex: 1, gap: 3, minHeight: 52, justifyContent: "center" }}
+            // Reserve the companion and caption height even when Pip is on the trail.
+            style={{
+              flex: 1,
+              gap: 3,
+              minHeight: save.pip ? 61 : 52,
+              justifyContent: "center",
+            }}
           >
             <Text
               numberOfLines={1}
@@ -426,7 +480,7 @@ export function LevelMap({ save, start, reduced, directory, toggle }: Props) {
         >
           {viewport > 0 && (
             <Trail
-              key={[version, width, viewport].join("-")}
+              key={[version, width].join("-")}
               {...{ width, viewport, save, reduced, focus, onPlay }}
               current={current}
               showCompanion={save.pip && !directory && nearby}
@@ -490,6 +544,7 @@ export function LevelMap({ save, start, reduced, directory, toggle }: Props) {
       </View>
       {directory && (
         <Directory
+          section={section}
           reduced={reduced}
           save={save}
           jump={jump}

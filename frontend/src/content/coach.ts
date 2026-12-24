@@ -64,7 +64,7 @@ export function createCoach(random = Math.random, firstName?: string) {
     const day = today(new Date(now));
     const daily = "daily/" + day;
     const dailyDone = day >= 0 && !!save.records[daily];
-    const name = companionFor(save.companion).name;
+    const name = save.world?.nickname || companionFor(save.companion).name;
     switch (screen) {
       case "home": {
         const hour = new Date(now).getHours();

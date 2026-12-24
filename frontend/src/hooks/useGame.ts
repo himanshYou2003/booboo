@@ -1,7 +1,8 @@
+import type { Invitation } from "../features/together/invite";
 import { useState, useEffect } from "react";
 import { AccessibilityInfo } from "react-native";
 import { useBackup } from "../features/backup/hooks/useBackup";
-import { Account, scope } from "../features/auth/services/session";
+import { Account } from "../features/auth/services/session";
 import { Selection } from "../features/collection/screens/Collection";
 
 import { Screen } from "../components/layout";
@@ -14,14 +15,10 @@ export type PlayerProps = {
 };
 export function useGame({ user, setUser }: PlayerProps) {
   const { save, set, ready, error } = useProgress(user?.name);
-  const backup = useBackup(
-    save,
-    ready,
-    set,
-    user ? scope(user.name) : undefined,
-  );
+  const backup = useBackup(save, ready, set, user);
   const journal = useJournal(user, backup.synced, save.records);
 
+  const [invite, receive] = useState<Invitation>();
   const [selection, show] = useState<Selection>();
   const [reduced, reduce] = useState(false);
   useEffect(() => {
@@ -42,6 +39,8 @@ export function useGame({ user, setUser }: PlayerProps) {
     journal,
     user,
     setUser,
+    invite,
+    receive,
     selection,
     show,
     reduced,

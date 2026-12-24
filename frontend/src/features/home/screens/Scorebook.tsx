@@ -1,16 +1,20 @@
+import { useSeedDay } from "../../../hooks/useSeedDay";
+import { Pager } from "../../../components/Pager";
+import { ScoreStats } from "../../../components/ScoreStats";
 import React, { useMemo, useState } from "react";
 import { Text, Pressable, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { Heading, Tile, ui } from "../../../components/layout";
 import { Btn, s } from "../../../components/controls";
 import { Flower, Icon } from "../../../components/art";
-import { Mode, campaign, today, weekDays } from "../../../content/catalog";
+import { Mode, campaign, weekDays } from "../../../content/catalog";
 import type { ScreenProps } from "../../../hooks/useGame";
 import { request } from "../../../services/remote";
 import { Standing } from "../../../progress/score";
-import { summarize, scoredRecord } from "../../../progress/summary";
+import { useScoreSummary } from "../../../hooks/useScoreSummary";
+import { scoredRecord } from "../../../progress/summary";
 
-import { goals } from "../../achievements/screens/Discoveries";
+import { goals } from "../../../content/discoveries";
 
 const names: Record<Mode, string> = {
   classic: "Classic",
@@ -24,7 +28,7 @@ const format = (v: number) => v.toLocaleString("en-US");
 export function Scorebook({ save, user, journal, go, start }: ScreenProps) {
   const [mode, select] = useState<Mode | null>(null);
   const [page, setPage] = useState(0);
-  const totals = useMemo(() => summarize(save.records), [save.records]);
+  const totals = useScoreSummary(save.records);
   const rankings = useQuery({
     queryKey: ["rankings", user?.name, journal.revision],
     enabled: !!user,
@@ -39,14 +43,14 @@ export function Scorebook({ save, user, journal, go, start }: ScreenProps) {
   const standing = rankings.data?.me;
   const planted = save.order.length;
   const goal = goals.find(([n]) => n > planted);
-  const day = today();
+  const day = useSeedDay();
   const week =
     day < 0
       ? 0
       : weekDays(Math.floor(day / 7)).filter((p) => save.records[p.key]).length;
   const results = useMemo(
     () =>
-      mode
+      mode && totals
         ? Object.entries(save.records)
             .flatMap(([key, entry]) => {
               const result = scoredRecord(key, entry);
@@ -54,8 +58,9 @@ export function Scorebook({ save, user, journal, go, start }: ScreenProps) {
             })
             .sort((a, b) => a.puzzle.i - b.puzzle.i)
         : [],
-    [save.records, mode],
+    [save.records, mode, totals],
   );
+  if (!totals) return <Heading label="Your garden" title="Counting points…" />;
   if (mode) {
     return (
       <>
@@ -94,21 +99,11 @@ export function Scorebook({ save, user, journal, go, start }: ScreenProps) {
             );
           })}
         {results.length > 10 && (
-          <View style={s.row}>
-            <Btn
-              title="Previous"
-              disabled={!page}
-              action={() => setPage(page - 1)}
-            />
-            <Text style={s.text}>
-              {page + 1} / {Math.ceil(results.length / 10)}
-            </Text>
-            <Btn
-              title="Next"
-              disabled={(page + 1) * 10 >= results.length}
-              action={() => setPage(page + 1)}
-            />
-          </View>
+          <Pager
+            page={page}
+            pages={Math.ceil(results.length / 10)}
+            turn={setPage}
+          />
         )}
       </>
     );
@@ -130,20 +125,13 @@ export function Scorebook({ save, user, journal, go, start }: ScreenProps) {
   return (
     <>
       <Heading label="Your garden" title="Score details" />
-      <View style={[s.row, { width: "100%", justifyContent: "space-evenly" }]}>
-        {[
-          [totals.classic, "Classic pts"],
-          [totals.best, "Best score"],
-          [totals.perfect, "Shortest wins"],
-        ].map(([value, title]) => (
-          <View key={title}>
-            <Text style={[s.heading, { fontSize: 23 }]}>
-              {format(Number(value))}
-            </Text>
-            <Text style={[ui.small, { fontSize: 13 }]}>{title}</Text>
-          </View>
-        ))}
-      </View>
+      <ScoreStats
+        stats={[
+          ["Classic pts", totals.classic],
+          ["Best score", totals.best],
+          ["Shortest wins", totals.perfect],
+        ]}
+      />
       <Text style={ui.small}>
         {format(
           Object.values(totals.modes).reduce((sum, m) => sum + m.points, 0),
@@ -194,10 +182,21 @@ export function Scorebook({ save, user, journal, go, start }: ScreenProps) {
                     ? solved + " solved · Best " + format(best)
                     : "No finishes yet"}
                 </Text>
+                {solved > 0 && (
+                  <Text
+                    style={[
+                      s.heading,
+                      {
+                        fontSize: 18,
+                        textAlign: "left",
+                        fontVariant: ["tabular-nums"],
+                      },
+                    ]}
+                  >
+                    {format(points)} pts
+                  </Text>
+                )}
               </View>
-              <Text style={[s.heading, { fontSize: 18 }]}>
-                {solved ? format(points) + " pts" : "—"}
-              </Text>
               {solved > 0 ? (
                 <Icon icon="next" size={14} />
               ) : (

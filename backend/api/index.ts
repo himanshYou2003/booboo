@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { FastifyInstance } from "fastify";
-import { ConfigError, settings } from "../dist/backend/src/config/environment.js";
+import { settings } from "../dist/backend/src/config/environment.js";
 import { connect } from "../dist/backend/src/config/database.js";
 import { api } from "../dist/backend/src/api.js";
 
@@ -35,18 +35,12 @@ export default async function handler(
   } catch (err) {
     console.error(
       "BLOOM serverless request failed",
-      err instanceof Error ? err.message : "unknown",
+      err instanceof Error ? err.name : "unknown",
     );
     if (!res.headersSent) {
       res.statusCode = 500;
       res.setHeader("Content-Type", "application/json");
-      const detail =
-        err instanceof ConfigError
-          ? err.message
-          : err instanceof Error
-            ? err.name
-            : "unknown";
-      res.end(JSON.stringify({ error: "Server initialization failed", detail }));
+      res.end(JSON.stringify({ error: "Server initialization failed" }));
     }
   }
 }

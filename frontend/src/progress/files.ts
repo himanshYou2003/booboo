@@ -6,16 +6,24 @@ import {
   Puzzle,
   secret,
   today,
+  lastStoredDay,
+  released,
   weekDays,
   trails,
 } from "../content/catalog";
 import { cells, points, label, move, solver, won } from "../engine/puzzle";
 import { initial, Save, update, Run, reconstruct } from "./game";
 
+import { shortestMoves } from "./score";
+
+const trailIndex = new Map(trails.map((p) => [p.key, p]));
 function valid(v: unknown): asserts v {
   if (!v) throw Error("Unsupported or damaged backup. Your game is unchanged.");
 }
-export function fromKey(key: string): Puzzle {
+export function fromKey(key: string, day = today()): Puzzle {
+  return parseKey(key, day);
+}
+function parseKey(key: string, day: number): Puzzle {
   valid(
     typeof key === "string" &&
       /^(classic|trail|daily|weekly|secret|endless)\/(0|[1-9]\d{0,9})(\/\d{1,2})?$/.test(
@@ -26,13 +34,12 @@ export function fromKey(key: string): Puzzle {
     i = Number(n);
   valid((mode === "trail") === (target !== undefined) && i <= 4294967295);
   if (mode === "trail") {
-    const p = trails.find((p) => p.key === key);
+    const p = trailIndex.get(key);
     valid(p);
     return p;
   }
   if (mode === "classic") valid(campaign[i]);
-  if (mode === "daily") valid(i <= today());
-  if (mode === "weekly") valid(i * 7 + 6 <= today());
+  valid(released(key, day));
   if (mode === "secret") valid(secret[i]);
   return puzzle(mode as Mode, i);
 }
@@ -87,7 +94,8 @@ export function parseSave(text: string): Save {
       (!s.crosses.length || s.order.length >= 2) &&
       (!s.night || s.order.length >= 3),
   );
-  s.current = fromKey(s.current.key);
+  const day = lastStoredDay();
+  s.current = parseKey(s.current.key, day);
   check(s.current, s);
   valid(
     !Array.isArray(s.records) &&
@@ -96,13 +104,13 @@ export function parseSave(text: string): Save {
       typeof s.records === "object",
   );
   for (const [key, entry] of Object.entries(s.records)) {
-    const p = fromKey(key);
+    const p = parseKey(key, day);
     valid(
       Array.isArray(entry.flowers) &&
         entry.flowers.length >= 1 &&
         entry.flowers.length <= 5 &&
         Number.isInteger(entry.best) &&
-        entry.best >= solver(p.target)(p.board).cost,
+        entry.best >= shortestMoves(p),
     );
     for (const r of entry.flowers) {
       check(p, s, r);
@@ -115,7 +123,7 @@ export function parseSave(text: string): Save {
     }
   }
   for (const [key, run] of Object.entries(s.runs)) {
-    const p = fromKey(key);
+    const p = parseKey(key, day);
     valid(run);
     check(p, s, run);
     valid(!won(reconstruct(p, run).board, p.target));

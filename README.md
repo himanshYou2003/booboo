@@ -9,15 +9,19 @@ The [frontend architecture](frontend/README.md#design-and-extension-points) cove
 
 ## Play and compete
 
-Open **Home → Level map** to climb the [garden trail](frontend/docs/level-map.png). Levels 1–120 are Classic, and Level 121 begins Endless. Tap any numbered platform to play. Use the grid in the upper right to jump to a number or a meadow. **My level** takes you back to your current puzzle.
+Open **Home → Level map** to climb the [garden trail](frontend/docs/level-map.png). Levels 1–1,000 are Classic, and Level 1,001 begins Endless. See the [research and progression report](frontend/docs/engagement-research.md) for design decisions and playtest criteria. Tap any numbered platform to play. Use the grid in the upper right to jump to a number or a meadow. **My level** takes you back to your current puzzle.
 
-From Home, press the large play card to start. On Level 1, tap the ring and then the center. Explore opens Classic, Daily Seed, Butterfly trails, Masterpiece, Endless and the Secret Garden entry. Garden contains your flowers, their playback and the discovery list. Select a bloom and open Details to see alternative solutions, download a 1080 × 1350 postcard or copy a challenge link.
+From Home, press the play card to start. On Level 1, tap the ring and then the center.
 
-Open **Profile → Sign up** to register with an email address and an 8–128 character password. A new account starts with a copy of your guest game. Sign-in loads the selected account. Signing out returns to the separate guest game. Save synchronization starts automatically for signed-in players. If another device has newer progress, review the backup before choosing whether to restore. Sign out after pending uploads finish.
+- **Adventure** holds the map, Daily Seed, Butterfly trails, Masterpiece, Magic trails, seasonal puzzles and guardian encounters. The 89 optional boards include 10 lessons, 16 seasonal stages and 21 three-stage guardians. Guardians arrive at Level 25 and every 50 levels from 50 through 1,000. Finish a stage to save it. Leaving mid-stage resets that board. After your first Classic win, try Legendary Bloom for a five-pair collision.
+- **My garden** lets you plant flowers in five spots, change the weather, decorate the scene and customize your companion. Open Field guide for quests and rarities, My collection for solution playback and postcards, or Bloom Symphony to arrange and save a solo or duet.
+- **Community** includes Top 50, weekly forest progress, Daily Seed results and opt-in garden visits. Bloom Together lets a friend solve a puzzle in guest practice and automatically receive a dated hybrid with its own melody in both gardens. Offline players can exchange a return link. Practice leaves the campaign and score queue unchanged.
 
-**Top 50** lists accounts on the configured server by their total Classic score. Public garden names are generated automatically. Emails are private. **Profile → Score history** shows each completed puzzle, route, score and timestamp. Guests have local history. Only new signed-in finishes count toward rankings. Imported saves do not award points. A verified finish earns 100 + 25 × shortest moves − 10 × extra moves. Hints cost nothing. The Classic total counts each Classic level’s best score once. The personal high score is the highest single finish in any mode.
+**Profile → Playtest diary** is optional. Counters stay on this device unless you choose to send a one-time summary. The diary measures time from dispatch to the next JavaScript frame. Native frame rates need separate device profiling.
 
-**Profile → Game backup → Save files** downloads or restores game JSON with confirmation. Authentication, personal score history and public rankings stay separate. The legacy reader supports the documented Classic numbering and numeric or coordinate routes. Legacy saves without routes use reconstructed shortest paths. Keep the original export, since arbitrary browser formats, cosmetics and historic best scores cannot all be recovered.
+Open **Profile → Sign up** to register with an email address and an 8–128 character password. Signing up or signing in moves this device’s guest progress and score queue into that account. Existing wins are combined and each personal best is retained. An unfinished puzzle keeps the longer attempt if both players have one, with account progress winning ties. Up to five distinct flower variants are retained per puzzle. Signing out opens a fresh guest garden. Unsynced account changes stay under the account on this device until the next sign-in.
+
+**Top 50** lists accounts on the configured server by their total Classic score. Public garden names are generated automatically. Emails are private. **Profile → Score history** shows each completed puzzle, route, score and timestamp. Guests have local history. Guest wins are submitted for server verification after sign-in. Only verified routes award ranking points. A verified finish earns 100 + 25 × shortest moves − 10 × extra moves. Hints cost nothing. The Classic total counts each Classic level’s best score once. The personal high score is the highest single finish in any mode.
 
 ## Local development
 
@@ -42,11 +46,11 @@ The development database downloads MongoDB on first use and stores data in `back
 
 ## Connect the game
 
-For a guest game, play offline or open **? → Game backup → Enable backup** to upload your current progress and subsequent changes. Select **Show backup key** and keep a private copy. On another device, enter the key in Game backup, choose **Review backup**, then confirm **Replace local save**. Restore replaces local progress. The server rejects stale writes, and there is no automatic merge between devices.
+Guest games save automatically on the device. Removing the app or clearing app or browser data can erase local progress. Sign in and wait for sync before switching devices. The app retries interrupted uploads and combines conflicting server revisions. There is no manual game file export or import.
 
 The default API host is 127.0.0.1 on web and iOS, and 10.0.2.2 on the Android emulator. For a physical phone, configure a reachable HTTPS API using `EXPO_PUBLIC_API_URL` in `frontend/.env.development` and restart Expo. Set the API host and allowed web origins in `backend/.env.development` as appropriate. The local database and development API listen on loopback by default. With `NODE_ENV=production`, the API listens on all IPv4 interfaces unless you override `HOST`.
 
-To serve the exported preview, run `cd frontend && npm run build:preview && python3 -m http.server 4173 --bind 127.0.0.1 --directory dist`. The backup smoke test uses this preview and the local API. Run `node frontend/scripts/backup-smoke.cjs` to test two browser sessions. It creates and removes its own test player.
+For an isolated browser regression, run `npm --prefix frontend run build:preview` with the default web API endpoint and then `cd backend && node --import tsx scripts/browser.ts`. This uses a temporary MongoDB database and Chromium.
 
 ## Production configuration
 

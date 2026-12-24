@@ -1,3 +1,4 @@
+import { Evolution } from "../features/living/GardenLife";
 import React, { useState, useEffect, useRef, useContext } from "react";
 import { AppState, Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
@@ -12,6 +13,9 @@ import { createCoach } from "../content/coach";
 import type { Save } from "../progress/game";
 import type { Cue } from "../content/reactions";
 import type { CompanionId } from "../content/companions";
+import { features } from "../features/living/landscape";
+import { Flower } from "./art";
+import Svg, { Path } from "react-native-svg";
 import { t } from "./theme";
 
 type Session = {
@@ -67,6 +71,7 @@ export function CompanionSession({
     </CompanionAction.Provider>
   );
 }
+const Appearance = React.createContext({ tier: 0, accessory: 0, nickname: "" });
 const Speech = React.createContext<string | null>(null);
 const Reply = React.createContext<() => void>(() => {});
 export function ScreenDialogue({
@@ -126,9 +131,17 @@ export function ScreenDialogue({
   }, [active, coach, screen, save, landing]);
   const reply = React.useCallback(() => respond.current(), []);
   return (
-    <Reply.Provider value={reply}>
-      <Speech.Provider value={speech}>{children}</Speech.Provider>
-    </Reply.Provider>
+    <Appearance.Provider
+      value={{
+        tier: features(save).tier,
+        accessory: features(save).accessory,
+        nickname: save.world?.nickname ?? "",
+      }}
+    >
+      <Reply.Provider value={reply}>
+        <Speech.Provider value={speech}>{children}</Speech.Provider>
+      </Reply.Provider>
+    </Appearance.Provider>
   );
 }
 export function VictoryMessage() {
@@ -193,6 +206,7 @@ export function RoamingCompanion({
   const speech = useContext(Speech);
   const reply = useContext(Reply);
   const [bounds, measure] = useState({ width: 0, height: 0 });
+  const { tier, accessory, nickname } = useContext(Appearance);
   const box = Math.max(44, pet.size);
   const dx = Math.max(0, bounds.width - box),
     dy = Math.max(0, bounds.height - box);
@@ -297,8 +311,32 @@ export function RoamingCompanion({
           style={[{ position: "absolute", width: box, height: box }, movement]}
         >
           <Animated.View style={body}>
+            {tier > 0 && (
+              <View
+                pointerEvents="none"
+                style={{
+                  position: "absolute",
+                  width: box,
+                  height: box,
+                  borderRadius: box / 2,
+                  backgroundColor: [
+                    "transparent",
+                    "#bef98155",
+                    "#ff97c776",
+                    "#ffdf77a6",
+                    "#ffe865ca",
+                  ][tier],
+                  borderWidth: tier >= 3 ? 2 : 0,
+                  borderColor: "#fffcdc",
+                }}
+              />
+            )}
+            <Evolution tier={tier} size={box} />
             <LivingCompanion
               {...pet}
+              label={
+                pet.label ?? (nickname ? "Play with " + nickname : undefined)
+              }
               expression={expression}
               compact
               onPress={() => {
@@ -306,6 +344,29 @@ export function RoamingCompanion({
                 reply();
               }}
             />
+            {accessory > 0 && (
+              <View
+                pointerEvents="none"
+                style={{ position: "absolute", top: 0, left: box * 0.12 }}
+              >
+                {accessory === 2 ? (
+                  <Flower seed={2} size={box * 0.36} />
+                ) : (
+                  <Svg width={box * 0.4} height={box * 0.4} viewBox="0 0 25 25">
+                    <Path
+                      d={
+                        accessory === 1
+                          ? "M12 12Q-6 -3 3 21L12 15Q32 28 22 6Z"
+                          : "M2 4L8 10L13 2L18 10L23 4L20 20H5Z"
+                      }
+                      fill={accessory === 1 ? "#fa6580" : "#ffe45c"}
+                      stroke="#723823"
+                      strokeWidth={2}
+                    />
+                  </Svg>
+                )}
+              </View>
+            )}
           </Animated.View>
         </Animated.View>
       )}

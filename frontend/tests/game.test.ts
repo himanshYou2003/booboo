@@ -15,6 +15,7 @@ import {
 } from "../src/engine/puzzle";
 import {
   campaign,
+  classic,
   trails,
   masterpiece,
   daily,
@@ -60,8 +61,8 @@ test("all documented shortest routes and target counts", () => {
     .split("## Appendix A")[1]
     .split("\n")
     .filter((l) => /^\| \d+ \|/.test(l));
-  assert.equal(rows.length, campaign.length);
-  const total = campaign.reduce((sum, p, i) => {
+  assert.equal(rows.length, 120);
+  const total = campaign.slice(0, rows.length).reduce((sum, p, i) => {
     const taps = rows[i]
       .split("|")[4]
       .trim()
@@ -70,10 +71,51 @@ test("all documented shortest routes and target counts", () => {
     return sum + verify(p, taps);
   }, 0);
   assert.equal(total, 623);
-  assert.equal(trails.length, 194);
-  assert.equal(masterpiece.length, 102);
+  assert.equal(trails.length, 2103);
+  assert.equal(masterpiece.length, 916);
   for (const p of trails) verify(p);
 });
+test("all 1000 levels meet their move goals and each new meadow has a recovery and finale", () => {
+  assert.equal(campaign.length, 1000);
+  assert.equal(secret.length, 100);
+  const costs = campaign.map((p, i) => {
+    const cost = verify(p);
+    assert.equal(cost, classic[i].shortest);
+    assert.ok(points(p.board).length <= 11);
+    const search = solver()(p.board);
+    assert.deepEqual(points(search.ends), classic[i].targets);
+    assert.equal(search.ways > 1, classic[i].multiple);
+    return cost;
+  });
+  for (let i = 120; i < campaign.length; i += 10) {
+    const board = campaign[i].board;
+    assert.ok(points(matches(board, solver()(board).next)).length >= 4);
+    assert.ok(classic[i + 2].targets.length >= 2);
+    assert.ok(costs[i + 5] < costs[i + 4]);
+    assert.ok(costs[i + 9] > Math.max(...costs.slice(i, i + 9)));
+  }
+});
+
+test("no generated layout repeats another under rotation or reflection", () => {
+  const seen = new Set<number>();
+  for (const board of [
+    ...campaign.map((p) => p.board),
+    ...daily,
+    ...weekly,
+    ...secret,
+  ]) {
+    let dots = points(board);
+    const variants = [];
+    for (let turn = 0; turn < 4; turn++) {
+      variants.push(mask(dots), mask(dots.map((p) => y(p) * 5 + 4 - x(p))));
+      dots = dots.map((p) => x(p) * 5 + 4 - y(p));
+    }
+    const canonical = Math.min(...variants);
+    assert.ok(!seen.has(canonical), String(board));
+    seen.add(canonical);
+  }
+});
+
 test("special layouts are unique, replayable and solvable", () => {
   const boards = new Set(campaign.map((p) => p.board));
   for (const mode of ["daily", "weekly", "secret"] as const) {
@@ -122,8 +164,8 @@ test("replays, daily hybrids and secret wins preserve original planting order", 
     s = solve(s, p);
   }
   assert.deepEqual(s.order, [3, 1, 0, 4, 2]);
-  assert.equal(today(new Date(2026, 11, 1)), 0);
-  assert.equal(today(new Date(2027, 0, 1)), 31);
+  assert.equal(today(new Date(Date.UTC(2026, 11, 1))), 0);
+  assert.equal(today(new Date(Date.UTC(2027, 0, 1))), 31);
   assert.equal(puzzle("daily", 0).board, puzzle("daily", 1096).board);
   assert.notEqual(puzzle("daily", 0).key, puzzle("daily", 1096).key);
 });

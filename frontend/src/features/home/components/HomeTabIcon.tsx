@@ -1,3 +1,4 @@
+import { Flower } from "../../../components/art";
 import { TrailMap } from "../screens/HomeArt";
 import React from "react";
 import Svg, { G, Path, Rect } from "react-native-svg";
@@ -6,6 +7,15 @@ const shine = "#fff9d7";
 
 function illustration(icon: string) {
   switch (icon) {
+    case "community":
+      return (
+        <>
+          <Path d="M2 23Q2 13 10 13Q18 13 18 23V25H2Z" fill="#79cfbb" />
+          <Path d="M12 25Q12 15 21 15Q28 15 28 25Z" fill="#ffc964" />
+          <Path d="M4 9a6 6 0 1 0 12 0 6 6 0 1 0 -12 0" fill="#ffcf93" />
+          <Path d="M16 11a5 5 0 1 0 10 0 5 5 0 1 0 -10 0" fill="#ffa396" />
+        </>
+      );
     case "home":
       return (
         <>
@@ -83,6 +93,7 @@ function illustration(icon: string) {
 }
 
 export function HomeTabIcon({ icon }: { icon: string }) {
+  if (icon === "flower") return <Flower seed={4} size={30} layer />;
   if (icon === "map") return <TrailMap />;
   const art = illustration(icon);
   if (!art) return null;

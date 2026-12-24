@@ -10,7 +10,7 @@ import {
   commandSchema,
   deleteBackupSchema,
 } from "../models";
-import { initial, meadows } from "../engine/domain";
+import { goals, initial, meadows } from "../engine/domain";
 import { Problem, validateSave } from "../validators/progress";
 import { apply } from "../services/actions";
 import { digest } from "../utils/credentials";
@@ -50,7 +50,7 @@ export function playerRoutes(app: FastifyInstance, db: Db) {
       hybrids: Object.entries(s.records)
         .filter(([key]) => /^(secret|weekly)\//.test(key))
         .map(([key, value]) => ({ key, ...value })),
-      discoveries: [1, 2, 3, 5, 10, 20, 30, 40, 50, 60].filter(
+      discoveries: goals.map(([count]) => count).filter(
         (n) => plants.length >= n,
       ),
       meadows: meadows.slice(0, Math.max(1, Math.ceil(plants.length / 10))),

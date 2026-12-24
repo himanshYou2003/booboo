@@ -1,6 +1,14 @@
 import type { Screen } from "../navigation/routes";
 
 export const messages: Record<Screen, string[]> = {
+  living: ["Welcome to our garden!", "A spot in the sun?"],
+  adventure: ["A twist in the trail!", "Ready for a new rule?"],
+  botany: ["Fill a page!", "A new species?"],
+  symphony: ["What a tune!", "Play me a duet!"],
+  together: ["Two seeds, one bloom!", "A flower for a friend."],
+  community: ["We grow together.", "Meet the gardeners!"],
+  season: ["Let it blossom!", "A new season awaits."],
+  fusion: ["Count the pairs!", "Five at once?"],
   home: [
     "What’s up?",
     "How’s your day?",
@@ -147,14 +155,6 @@ export const messages: Record<Screen, string[]> = {
     "Learn a trick?",
     "Practice time!",
   ],
-  backup: [
-    "Back it up?",
-    "Save a copy!",
-    "Sync check?",
-    "Keep a spare.",
-    "Protect progress.",
-    "Check your save.",
-  ],
   win: [
     "Bravo!",
     "Yay!",
@@ -204,14 +204,6 @@ export const messages: Record<Screen, string[]> = {
     "So many petals!",
     "Collect them all!",
     "Browse blooms?",
-  ],
-  files: [
-    "Export a copy?",
-    "Check the file!",
-    "Import a save?",
-    "JSON time!",
-    "Keep that file.",
-    "Save file ready?",
   ],
 };
 

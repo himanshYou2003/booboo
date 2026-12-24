@@ -1,5 +1,5 @@
 import React from "react";
-import Svg, { G, Path } from "react-native-svg";
+import { G, Path } from "react-native-svg";
 
 // Batch the illustration by pigment so individual petals never mount as views.
 function drawMeadow(seed: number) {
@@ -93,22 +93,9 @@ function drawMeadow(seed: number) {
 
 // Bounded templates stay independent of the length of the Endless trail.
 const meadows = [31, 72, 104].map(drawMeadow);
-export const Meadow = React.memo(function Meadow({
-  width,
-  height,
-  section,
-}: {
-  width: number;
-  height: number;
-  section: number;
-}) {
+export function meadowArt(width: number, height: number, section: number) {
   return (
-    <Svg
-      width={width}
-      height={height}
-      viewBox="0 0 400 900"
-      preserveAspectRatio="none"
-    >
+    <G transform={`scale(${width / 400} ${height / 900})`}>
       <G transform={section % 2 ? "translate(400 0) scale(-1 1)" : undefined}>
         <Path
           fill="#d6ee96"
@@ -116,6 +103,6 @@ export const Meadow = React.memo(function Meadow({
         />
         {meadows[section % meadows.length]}
       </G>
-    </Svg>
+    </G>
   );
-});
+}

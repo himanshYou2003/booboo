@@ -1,3 +1,4 @@
+import { released, today } from "../content/catalog";
 import type { Mode, Puzzle } from "../content/catalog";
 import { fromKey } from "./files";
 import type { RecordEntry, Save } from "./game";
@@ -15,14 +16,15 @@ type Scored = {
 // Wins replace just one record. Keep no search trees alive between calls.
 const scores = new WeakMap<RecordEntry, Scored>();
 
-export function scoredRecord(key: string, entry: RecordEntry) {
+export function scoredRecord(key: string, entry: RecordEntry, day = today()) {
+  if (!released(key, day)) return;
   if (!Number.isInteger(entry?.best) || entry.best < 1 || entry.best > 10)
     return;
   const cached = scores.get(entry);
   if (cached?.key === key && cached.moves === entry.best) return cached;
   let p;
   try {
-    p = fromKey(key);
+    p = fromKey(key, day);
   } catch {
     return;
   }
@@ -33,7 +35,13 @@ export function scoredRecord(key: string, entry: RecordEntry) {
   return result;
 }
 
-export function summarize(records: Save["records"]) {
+// Yield between puzzles so a cold save never needs every solver in one frame.
+export function* summaryBatches(
+  records: Save["records"],
+  budgetMs = 4,
+  day = today(),
+) {
+  let started = performance.now();
   const modes: Record<Mode, ModeStats> = {
     classic: { solved: 0, points: 0, best: 0 },
     daily: { solved: 0, points: 0, best: 0 },
@@ -46,7 +54,11 @@ export function summarize(records: Save["records"]) {
     solved = 0,
     perfect = 0;
   for (const [key, entry] of Object.entries(records)) {
-    const result = scoredRecord(key, entry);
+    if (performance.now() - started >= budgetMs) {
+      yield;
+      started = performance.now();
+    }
+    const result = scoredRecord(key, entry, day);
     if (!result) continue;
     const { mode, points, moves } = result;
     // score() equals the unpenalized value for moves iff moves is optimal.
@@ -61,4 +73,11 @@ export function summarize(records: Save["records"]) {
     best = Math.max(best, points);
   }
   return { classic: modes.classic.points, best, solved, perfect, modes };
+}
+
+export function summarize(records: Save["records"]) {
+  const scan = summaryBatches(records, Infinity);
+  const result = scan.next();
+  if (!result.done) throw new Error("Unexpected incomplete summary");
+  return result.value;
 }

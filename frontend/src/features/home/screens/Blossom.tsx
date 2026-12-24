@@ -1,6 +1,7 @@
 import React from "react";
 import { Pressable } from "react-native";
-import Svg, {
+import { FlatSvg } from "../../../components/FlatSvg";
+import {
   Path,
   Defs,
   LinearGradient,
@@ -102,7 +103,12 @@ export function Blossom({
       onPress={spin}
       style={{ width, height: width * 0.76, alignSelf: "center" }}
     >
-      <Svg width={width} height={width * 0.76} viewBox="-170 -145 340 258">
+      <FlatSvg
+        cacheKey={turn === 0 || turn === 1 ? "blossom-gold:" + color : ""}
+        width={width}
+        height={width * 0.76}
+        viewBox="-170 -145 340 258"
+      >
         <Defs>
           <RadialGradient
             id={id + "petal"}
@@ -121,7 +127,13 @@ export function Blossom({
             <Stop offset={0.44} stopColor="#7bc945" />
             <Stop offset={1} stopColor="#147453" />
           </LinearGradient>
-          <RadialGradient id={id + "gold"} cx="36%" cy="22%" r="80%">
+          <RadialGradient
+            id={id + "gold"}
+            cx={-8.4}
+            cy={-12.88}
+            r={44}
+            gradientUnits="userSpaceOnUse"
+          >
             <Stop offset={0} stopColor="#fff9ac" />
             <Stop offset={0.52} stopColor="#ffce35" />
             <Stop offset={1} stopColor="#ef7a0f" />
@@ -142,9 +154,12 @@ export function Blossom({
         ))}
         <Ellipse cy={59} rx={106} ry={27} fill="#123f35" opacity={0.4} />
         {[-1, 1].map((d) => (
-          <G key={d} scaleX={d}>
+          <G key={d} transform={`scale(${d} 1)`}>
             {[-33, -9, 19].map((a, i) => (
-              <G key={a} y={46} rotation={a} scale={i === 1 ? 1 : 0.83}>
+              <G
+                key={a}
+                transform={`translate(0 46) rotate(${a}) scale(${i === 1 ? 1 : 0.83})`}
+              >
                 <Path
                   d="M0 0 Q54 -68 139 -36 Q101 42 0 0Z"
                   fill={fill("leaf")}
@@ -166,7 +181,7 @@ export function Blossom({
             ))}
           </G>
         ))}
-        <G y={-3}>
+        <G transform="translate(0 -3)">
           {[0, 1].map((layer) =>
             Array.from({ length: 8 }, (_, i) => ({
               ...petal(
@@ -198,7 +213,7 @@ export function Blossom({
                 </G>
               )),
           )}
-          <G y={-24 * Math.sin(tilt)}>
+          <G transform={`translate(0 ${-24 * Math.sin(tilt)})`}>
             <Ellipse cy={4} rx={30} ry={23} fill="#ac4722" />
             <Ellipse
               rx={30}
@@ -235,7 +250,7 @@ export function Blossom({
             d="M0 -15 Q1 -1 11 0 Q1 2 0 15 Q-1 1 -11 0 Q-1 -1 0 -15"
           />
         ))}
-      </Svg>
+      </FlatSvg>
     </Pressable>
   );
 }

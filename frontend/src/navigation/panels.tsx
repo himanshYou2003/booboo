@@ -1,7 +1,12 @@
+import { Legendary } from "../features/gameplay/components/Legendary";
+import { Adventure } from "../features/adventure/Adventure";
+import { LivingGarden } from "../features/living/LivingGarden";
+import { Together } from "../features/together/Together";
+import { Community, DailyCommunity } from "../features/community/Community";
+import { Botany } from "../features/botany/Botany";
+import { Symphony } from "../features/symphony/Symphony";
 import React from "react";
 import { ScreenProps } from "../hooks/useGame";
-import { BackupPanel } from "../features/backup/components/BackupPanel";
-
 import { Discoveries } from "../features/achievements/screens/Discoveries";
 import { DailyChallenge } from "../features/dailyChallenge/screens/DailyChallenge";
 import { Explore } from "../features/explore/screens/Explore";
@@ -11,7 +16,6 @@ import { Auth } from "../features/auth/screens/AuthScreen";
 import {
   Details,
   Card,
-  Files,
   Album,
 } from "../features/collection/screens/Collection";
 
@@ -50,11 +54,20 @@ const collection =
 
 // Adding a route requires a renderer or an explicit full-screen layout.
 export const panels: Record<PanelName, Panel> = {
+  fusion: Legendary,
+  season: (props) => <Adventure {...props} seasonal />,
+  adventure: Adventure,
+  living: LivingGarden,
+  community: Community,
+  together: Together,
+  botany: Botany,
+  symphony: Symphony,
   explore: ({ save, go, start }) => <Modes {...{ save, go, start }} />,
-  daily: ({ save, start }) => (
+  daily: (props) => (
     <>
       <Heading label="Puzzle collection" title="Daily Seed" />
-      <DailyChallenge {...{ save, start }} />
+      <DailyChallenge {...props} />
+      <DailyCommunity {...props} />
     </>
   ),
   trails: collection("trails"),
@@ -65,26 +78,6 @@ export const panels: Record<PanelName, Panel> = {
   ranking: scores(false),
   history: scores(true),
   stats: Scorebook,
-  backup: ({ go, backup, user }) => (
-    <>
-      <Tile
-        title="Save files"
-        icon="share"
-        note="Export or import JSON"
-        action={() => go("files")}
-      />
-      <BackupPanel backup={backup} account={!!user} />
-    </>
-  ),
-  files: ({ save, set, go }) => (
-    <Files
-      save={save}
-      restore={(v) => {
-        set(v);
-        go("home");
-      }}
-    />
-  ),
   collection: ({ save, details, go }) => (
     <>
       <Album save={save} show={details} />
@@ -94,7 +87,7 @@ export const panels: Record<PanelName, Panel> = {
       )}
     </>
   ),
-  discoveries: ({ save }) => <Discoveries n={save.order.length} />,
+  discoveries: ({ save, start }) => <Discoveries save={save} start={start} />,
   details: ({ selection, save, start, show, go }) =>
     selection ? (
       <Details

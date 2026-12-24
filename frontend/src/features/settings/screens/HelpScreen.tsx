@@ -27,7 +27,7 @@ export function HelpScreen({
     <View style={[styles.guide, { gap: compact ? 14 : 24 }]}>
       <View style={{ gap: 5 }}>
         <Text style={ui.over}>
-          {companionFor(save.companion).name}’s field notes
+          {save.world?.nickname || companionFor(save.companion).name}’s field notes
         </Text>
         <Text accessibilityRole="header" style={[s.heading, styles.title]}>
           How to play

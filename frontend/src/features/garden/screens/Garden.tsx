@@ -32,6 +32,14 @@ export function Treasures({
   reduced: boolean;
 }) {
   const n = save.order.length;
+  const [galleryPage, showGallery] = useState(0);
+  const hybrids = React.useMemo(
+    () =>
+      Object.entries(save.records)
+        .filter(([key]) => /^(weekly|secret)\//.test(key))
+        .map(([, entry]) => entry.flowers[0].seed),
+    [save.records],
+  );
   const [page, turn] = useState(() => initialPage(save));
   const plots = gardenPlots(save, page);
   const planted = playbackSlots(save, plots);
@@ -129,6 +137,7 @@ export function Treasures({
       ...save,
       crosses: [seed, ...save.crosses.filter((v) => v !== seed)],
     });
+    showGallery(0);
     pick(-1);
   }
   const secret = secretUnlocked(page, n) ? puzzle("secret", page) : null;
@@ -347,16 +356,13 @@ export function Treasures({
         )}
       </View>
       <View style={[s.panel, { width, gap: 10 }]}>
-        <View style={s.row}>
-          {[
-            ...save.crosses,
-            ...Object.entries(save.records)
-              .filter(([key]) => /^(weekly|secret)/.test(key))
-              .map(([, v]) => v.flowers[0].seed),
-          ].map((seed, i) => (
-            <Flower key={i} seed={seed} layer />
-          ))}
-        </View>
+        <HybridGallery
+          crosses={save.crosses}
+          hybrids={hybrids}
+          night={save.night}
+          page={galleryPage}
+          turn={showGallery}
+        />
         <View style={[s.row, { gap: 6 }]}>
           {flight || finale ? (
             <Btn style={secondary} title="Stop" action={stop} />
@@ -421,3 +427,59 @@ export function Treasures({
     </>
   );
 }
+
+// The butterfly updates its caption on every move. Keep those updates out of
+// the collection and only mount flowers on the selected page.
+const HybridGallery = React.memo(function HybridGallery({
+  crosses,
+  hybrids,
+  night,
+  page,
+  turn,
+}: {
+  crosses: number[];
+  hybrids: number[];
+  night: boolean;
+  page: number;
+  turn: (page: number) => void;
+}) {
+  const count = crosses.length + hybrids.length;
+  if (!count) return null;
+  const perPage = 8;
+  const first = page * perPage;
+  return (
+    <>
+      {count > perPage && (
+        <View style={s.row}>
+          <Btn
+            icon="back"
+            access="Previous hybrids"
+            disabled={!page}
+            action={() => turn(page - 1)}
+          />
+          <Text style={[s.text, { color: night ? t.paper : t.ink }]}>
+            Hybrids {first + 1}–{Math.min(first + perPage, count)} of {count}
+          </Text>
+          <Btn
+            icon="next"
+            access="Next hybrids"
+            disabled={first + perPage >= count}
+            action={() => turn(page + 1)}
+          />
+        </View>
+      )}
+      <View style={s.row}>
+        {Array.from({ length: Math.min(perPage, count - first) }, (_, i) => {
+          const index = first + i;
+          return (
+            <Flower
+              key={index}
+              seed={crosses[index] ?? hybrids[index - crosses.length]}
+              layer
+            />
+          );
+        })}
+      </View>
+    </>
+  );
+});

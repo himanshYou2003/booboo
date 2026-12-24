@@ -4,6 +4,7 @@ import { Puzzle, trails, masterpiece } from "../../../content/catalog";
 import { playerLevel } from "../../../progress/levels";
 import { Save } from "../../../progress/game";
 import { Btn, s } from "../../../components/controls";
+import { Pager } from "../../../components/Pager";
 import { t } from "../../../components/theme";
 import { label } from "../../../engine/puzzle";
 export function Explore({
@@ -17,8 +18,10 @@ export function Explore({
 }) {
   const [page, turn] = useState(0);
   const butterfly = mode === "trails";
-  const current = playerLevel(save);
+  const current = React.useMemo(() => playerLevel(save), [save.records]);
   const list = butterfly ? trails : masterpiece;
+  const perPage = 24;
+  const pages = Math.ceil(list.length / perPage);
   return (
     <>
       <Text style={s.text}>
@@ -26,25 +29,9 @@ export function Explore({
           ? "Leave one flower on the butterfly."
           : "Find two solutions. A ring marks your first. Unlock more on the level map."}
       </Text>
+      <Pager page={page} pages={pages} turn={turn} />
       <View style={s.row}>
-        <Btn
-          title="‹"
-          access="Previous page"
-          disabled={page === 0}
-          action={() => turn(page - 1)}
-        />
-        <Text style={s.text}>
-          Page {page + 1} / {Math.ceil(list.length / 40)}
-        </Text>
-        <Btn
-          title="›"
-          access="Next page"
-          disabled={(page + 1) * 40 >= list.length}
-          action={() => turn(page + 1)}
-        />
-      </View>
-      <View style={s.row}>
-        {list.slice(page * 40, page * 40 + 40).map((p) => {
+        {list.slice(page * perPage, (page + 1) * perPage).map((p) => {
           const count = save.records[p.key]?.flowers.length ?? 0;
           const locked = !butterfly && !count && p.i + 1 > current;
           return (
@@ -65,7 +52,7 @@ export function Explore({
               }
               active={count >= (!butterfly ? 2 : 1)}
               style={{
-                width: butterfly ? 94 : 49,
+                width: butterfly ? 112 : 62,
                 paddingHorizontal: 0,
                 ...(!butterfly && count === 1
                   ? {

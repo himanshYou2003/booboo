@@ -1,4 +1,10 @@
-import { campaign, puzzle, type Puzzle } from "../content/catalog";
+import {
+  campaign,
+  puzzle,
+  type Puzzle,
+  released,
+  today,
+} from "../content/catalog";
 import type { Save } from "./game";
 
 // The map is one-based. Keep stored Classic and Endless IDs independent.
@@ -24,6 +30,8 @@ export function playerLevel({ records }: Save) {
 }
 
 export function canPlay(save: Save, p: Puzzle) {
+  if (p.mode === "daily" || p.mode === "weekly")
+    return released(p.key, today());
   if (p.mode !== "classic" && p.mode !== "endless") return true;
   return !!save.records[p.key] || levelNumber(p) === playerLevel(save);
 }

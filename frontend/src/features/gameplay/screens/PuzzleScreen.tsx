@@ -1,3 +1,6 @@
+import { recordMetric } from "../../../progress/metrics";
+import { legendaryOpening, collectSun } from "../../../engine/legendary";
+import { classic } from "../../../content/catalog";
 import { insight } from "../../../engine/insight";
 import { CompanionAction } from "../../../components/RoamingCompanion";
 import type { Cue } from "../../../content/reactions";
@@ -9,6 +12,7 @@ import {
   Text,
   Pressable,
   Vibration,
+  Platform,
   useWindowDimensions,
 } from "react-native";
 import { Board, PuzzleTip } from "../components/Board";
@@ -28,7 +32,7 @@ import {
   won,
   move,
 } from "../../../engine/puzzle";
-import { play } from "../../../platform/audio";
+import { play, prepare } from "../../../platform/audio";
 import { update, fresh, reconstruct, Run, Save } from "../../../progress/game";
 export function PuzzleScreen({
   save,
@@ -44,17 +48,27 @@ export function PuzzleScreen({
   record: (p: Save["current"], r: Run) => void;
 }) {
   const { width, height } = useWindowDimensions();
+  React.useEffect(() => {
+    if (save.sound) return prepare();
+  }, [save.sound]);
   const p = save.current;
   const reactTo = React.useContext(CompanionAction);
   const keyboardMove = React.useRef(false);
   const [reaction, setReaction] = useState<Cue>("hello");
-  const [busy, setBusy] = useState(false);
-  const [celebrate, setCelebrate] = useState(false);
   const [hint, stage] = useState(0);
   const search = useMemo(() => solver(p.target), [p.key]);
   const run = save.runs[p.key] ?? fresh(save, p);
   const { board, states } = reconstruct(p, run);
   const count = run.path.length;
+  const opening = useMemo(() => legendaryOpening(p), [p]);
+  const [skip, skipOpening] = useState(false);
+  const [gathered, markGathered] = useState(false);
+  const bonus =
+    opening && !count && !skip && !save.world?.stages?.includes(opening.id)
+      ? opening
+      : undefined;
+  const suns =
+    save.world?.stages?.filter((id) => id.startsWith("sun-")).length ?? 0;
 
   const insets = useSafeAreaInsets();
   const available =
@@ -70,18 +84,34 @@ export function PuzzleScreen({
   const panel = Math.min(width - 16, 490);
 
   function apply(r: Run) {
-    setCelebrate(false);
     stage(0);
     set((prev) => (prev.current.key === p.key ? update(prev, r) : prev));
   }
   function commit(c: number) {
-    if (save.sound) play(c, points(matches(board, c)).length >= 4);
-    if (save.vibrate) Vibration.vibrate(25);
-    apply({ ...run, path: [...run.path, c] });
-    setReaction(points(matches(board, c)).length >= 4 ? "combo" : "merge");
-    setCelebrate(!reduced);
+    const power = points(matches(bonus?.board ?? board, c)).length;
+    const combo = power >= 4;
+    if (save.sound) {
+      // Native player allocation for a chord can otherwise delay the landing.
+      // Web Audio needs the original user gesture to unlock its context.
+      if (Platform.OS === "web") play(c, combo, power >= 8, power);
+      else requestAnimationFrame(() => play(c, combo, power >= 8, power));
+    }
+    if (save.vibrate) Vibration.vibrate(Math.min(44, 8 + power * 4));
+    if (bonus) {
+      set((prev) => collectSun(prev, p, c));
+      setReaction("combo");
+      markGathered(true);
+      return;
+    }
+    const nextRun = { ...run, path: [...run.path, c] };
+    apply(nextRun);
+    setReaction(combo ? "combo" : "merge");
     if (won(move(board, c), p.target)) {
-      record(p, { ...run, path: [...run.path, c] });
+      if (p.mode === "classic" && !save.records[p.key]) {
+        if (p.i === 0) recordMetric("firstLevel");
+        if (p.i === 9) recordMetric("firstMeadow");
+      }
+      record(p, nextRun);
       if (save.pip) reactTo({ cue: "win" });
       go("win");
     }
@@ -96,29 +126,36 @@ export function PuzzleScreen({
           .reverse()
           .findIndex((b) => search(b).ways)
       : 0;
-  const tip = hint
-    ? next < 0
-      ? "Undo " +
-        undo +
-        " move" +
-        (undo === 1 ? "" : "s") +
-        " to find a winning path."
-      : hint === 1
-        ? "Look for a midpoint in row " + (y(next) + 1) + "."
-        : hint === 2
-          ? "Pair " + label(pair) + " with " + label(2 * next - pair) + "."
-          : "Tap " + label(next) + " to bring them together."
-    : stuck
-      ? points(board).length === 1
-        ? "Wrong finish. Undo and aim for " + label(p.target!) + "."
-        : "No pairs left. Undo to try a different path."
-      : p.key === "classic/0" && (!count || (count === 1 && run.path[0] === 2))
-        ? count
-          ? "Tap the center to gather all six."
-          : "Tap the gold sprout between the pink flowers."
-        : p.target !== undefined
-          ? "Finish on the butterfly at " + label(p.target) + "."
-          : "Merge opposite pairs until one flower remains.";
+  const tip = bonus
+    ? "Tap the gold sprout at " +
+      label(bonus.centre) +
+      " to fuse five pairs. This move is free."
+    : gathered && !count && !hint
+      ? "Legendary Bloom! Your garden gained a sun."
+      : hint
+        ? next < 0
+          ? "Undo " +
+            undo +
+            " move" +
+            (undo === 1 ? "" : "s") +
+            " to find a winning path."
+          : hint === 1
+            ? "Look for a midpoint in row " + (y(next) + 1) + "."
+            : hint === 2
+              ? "Pair " + label(pair) + " with " + label(2 * next - pair) + "."
+              : "Tap " + label(next) + " to bring them together."
+        : stuck
+          ? points(board).length === 1
+            ? "Wrong finish. Undo and aim for " + label(p.target!) + "."
+            : "No pairs left. Undo to try a different path."
+          : p.key === "classic/0" &&
+              (!count || (count === 1 && run.path[0] === 2))
+            ? count
+              ? "Tap the center to gather all six."
+              : "Tap the gold sprout between the pink flowers."
+            : p.target !== undefined
+              ? "Finish on the butterfly at " + label(p.target) + "."
+              : "Merge opposite pairs until one flower remains.";
   return (
     <View
       style={{
@@ -192,6 +229,19 @@ export function PuzzleScreen({
           <Text style={[s.text, { letterSpacing: 1.1, fontSize: 15 }]}>
             Moves {count}
           </Text>
+          {bonus ? (
+            <Text style={[s.text, { color: "#804302", fontSize: 14 }]}>
+              ★ Legendary Bloom
+            </Text>
+          ) : gathered && !count ? (
+            <Text style={s.text}>★ {suns} collected</Text>
+          ) : (
+            p.mode === "classic" && (
+              <Text style={[s.text, { fontSize: 14 }]}>
+                · Gold in {classic[p.i].shortest}
+              </Text>
+            )
+          )}
           <Spray flip />
         </View>
       </View>
@@ -199,17 +249,16 @@ export function PuzzleScreen({
         style={{ alignItems: "center", width: "100%", gap: compact ? 2 : 13 }}
       >
         <Board
-          key={p.key + ":" + run.path.join()}
+          key={p.key}
           {...{
-            p,
             run,
             size,
             commit,
             reduced,
-            setBusy,
-            celebrate,
             keyboardMove,
           }}
+          p={bonus ? { ...p, board: bonus.board } : p}
+          opening={bonus?.centre}
           pair={hint === 2 && next >= 0 ? [pair, 2 * next - pair] : []}
           hint={
             next < 0 ? -1 : hint === 1 ? -10 - y(next) : hint === 3 ? next : -2
@@ -218,7 +267,11 @@ export function PuzzleScreen({
         <PuzzleTip
           tip={tip}
           lastCell={run.path.at(-1)}
-          strategyTip={() => insight(states, search, p.target)}
+          strategyTip={() =>
+            bonus
+              ? { kind: "combo", tip, undo: 0 }
+              : insight(states, search, p.target)
+          }
           reduced={reduced}
           pip={save.pip}
           companion={save.companion}
@@ -229,35 +282,52 @@ export function PuzzleScreen({
       <View
         style={[s.row, { width: "78%", maxWidth: 340, flexWrap: "nowrap" }]}
       >
-        {(["undo", "hint", "restart"] as const).map((icon, i) => (
+        {bonus ? (
           <Pressable
-            key={icon}
             accessibilityRole="button"
-            disabled={busy || (i !== 1 && !count)}
-            onPress={() => {
-              if (i !== 1) setReaction(i === 0 ? "undo" : "restart");
-              if (i === 0) apply({ ...run, path: run.path.slice(0, -1) });
-              if (i === 1) {
-                stage(Math.min(hint + 1, 3));
-                set(update(save, { ...run, guided: true }));
-              }
-              if (i === 2) apply(fresh(save, p));
-            }}
+            onPress={() => skipOpening(true)}
             style={({ pressed }) => ({
-              flex: 1,
-              alignItems: "center",
-              gap: 3,
-              paddingVertical: 5,
-              transform: [{ scale: pressed ? 0.91 : 1 }],
-              opacity: i !== 1 && !count ? 0.69 : 1,
+              paddingHorizontal: 20,
+              paddingVertical: 13,
+              borderRadius: 26,
+              backgroundColor: pressed ? "#fee198" : "#fff8de",
+              borderColor: "#996428",
+              borderWidth: 1.5,
             })}
           >
-            <ActionArt icon={icon} />
-            <Text style={[s.text, { fontSize: 15 }]}>
-              {["Undo", "Hint", "Restart"][i]}
-            </Text>
+            <Text style={s.text}>Skip bonus · Play level</Text>
           </Pressable>
-        ))}
+        ) : (
+          (["undo", "hint", "restart"] as const).map((icon, i) => (
+            <Pressable
+              key={icon}
+              accessibilityRole="button"
+              disabled={i !== 1 && !count}
+              onPress={() => {
+                if (i !== 1) setReaction(i === 0 ? "undo" : "restart");
+                if (i === 0) apply({ ...run, path: run.path.slice(0, -1) });
+                if (i === 1) {
+                  stage(Math.min(hint + 1, 3));
+                  set(update(save, { ...run, guided: true }));
+                }
+                if (i === 2) apply(fresh(save, p));
+              }}
+              style={({ pressed }) => ({
+                flex: 1,
+                alignItems: "center",
+                gap: 3,
+                paddingVertical: 5,
+                transform: [{ scale: pressed ? 0.91 : 1 }],
+                opacity: i !== 1 && !count ? 0.69 : 1,
+              })}
+            >
+              <ActionArt icon={icon} />
+              <Text style={[s.text, { fontSize: 15 }]}>
+                {["Undo", "Hint", "Restart"][i]}
+              </Text>
+            </Pressable>
+          ))
+        )}
       </View>
     </View>
   );

@@ -112,6 +112,7 @@ export function GardenPager({
               accessibilityLabel="Garden level"
               keyboardType="number-pad"
               returnKeyType="go"
+              maxLength={String(lastLevel).length}
               placeholder="Level number"
               placeholderTextColor={muted}
               value={input}

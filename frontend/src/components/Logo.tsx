@@ -1,6 +1,7 @@
 import React from "react";
 import { View } from "react-native";
-import Svg, { Path, G, Defs, LinearGradient, Stop } from "react-native-svg";
+import { FlatSvg } from "./FlatSvg";
+import { Path, G, Defs, LinearGradient, Stop } from "react-native-svg";
 
 export function Logo({ width }: { width: number }) {
   const id = "logo" + React.useId().replace(/[^a-z0-9]/gi, "");
@@ -30,7 +31,13 @@ export function Logo({ width }: { width: number }) {
   ];
   return (
     <View accessible accessibilityLabel="BLOOM" accessibilityRole="header">
-      <Svg width={width} height={width * 0.33} viewBox="0 0 347 114">
+      <FlatSvg
+        sprite
+        cacheKey="logo"
+        width={width}
+        height={width * 0.33}
+        viewBox="0 0 347 114"
+      >
         <Defs>
           <LinearGradient id={id} x2="0%" y2="100%">
             <Stop offset={0} stopColor="#fffdeb" />
@@ -39,7 +46,7 @@ export function Logo({ width }: { width: number }) {
           </LinearGradient>
         </Defs>
         {[9, 5, 0].map((y) => (
-          <G y={y} key={y}>
+          <G transform={`translate(0 ${y})`} key={y}>
             {letters.map(([x, top, rotation, d]) => (
               <Path
                 key={x}
@@ -54,7 +61,7 @@ export function Logo({ width }: { width: number }) {
             ))}
           </G>
         ))}
-      </Svg>
+      </FlatSvg>
     </View>
   );
 }

@@ -1,173 +1,125 @@
-import { useEffect, useRef, useState } from "react";
-import { AppState } from "react-native";
-import { initial, Save } from "../../../progress/game";
 import {
-  Link,
-  Snapshot,
-  loadLink,
-  storeLink,
-  createBackup,
-  pushBackup,
-  readBackup,
-  Conflict,
-} from "../../../services/remote";
+  useEffect,
+  useRef,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
+import { AppState } from "react-native";
+import { revisionKey, writeLocal } from "../../../store/local";
+import { initial, type Save } from "../../../progress/game";
+import { mergeProgress } from "../../../progress/merge";
+import type { Account } from "../../auth/services/session";
+import { pushBackup, readBackup, Conflict } from "../../../services/remote";
 
 export function useBackup(
   save: Save,
   ready: boolean,
-  set: (s: Save) => void,
-  scope?: string,
+  set: Dispatch<SetStateAction<Save>>,
+  user: Account | null,
 ) {
-  const [link, attach] = useState<Link | null>(null);
-  const [status, report] = useState("Progress stays on this device.");
-  const [candidate, preview] = useState<(Snapshot & { token: string }) | null>(
-    null,
-  );
-  const [busy, working] = useState(true);
+  const [busy, working] = useState(false);
+  const [status, report] = useState("Saved on this device.");
   const [retry, tick] = useState(0);
-  const last = useRef<Save | null>(null);
-  const blocked = useRef(false);
-  const active = useRef(false);
-  const missingLocalSave = useRef(false);
-  const initialized = useRef(false);
+  const [synced, mark] = useState<Save>();
+  const revision = useRef(user?.revision);
+  const checkRemote = useRef(true);
+  const mounted = useRef(true);
+  const sending = useRef(false);
+  const latest = useRef(save);
+  latest.current = save;
+
   useEffect(() => {
-    if (ready && !initialized.current) {
-      initialized.current = true;
-      missingLocalSave.current = save === initial;
-    }
-  }, [save, ready]);
-  async function task(fn: () => Promise<void>) {
-    if (active.current) return;
-    active.current = true;
-    working(true);
-    try {
-      await fn();
-    } catch (e) {
-      blocked.current = true;
-      last.current = null;
-      report(
-        e instanceof Conflict
-          ? "A newer backup exists. Review it before restoring, or disconnect to keep playing locally."
-          : e instanceof Error && e.message.startsWith("Check your")
-            ? e.message
-            : "Backup unavailable. Local progress is safe. Check your connection and retry.",
-      );
-    } finally {
-      active.current = false;
-      working(false);
-    }
-  }
-  useEffect(() => {
-    void task(async () => {
-      const info = await loadLink(scope);
-      if (info) {
-        attach(info);
-        report("Checking backup…");
+    mounted.current = true;
+    if (!user) return;
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state === "active") {
+        checkRemote.current = true;
+        tick((n) => n + 1);
       }
     });
-    const watcher = AppState.addEventListener("change", (state) => {
-      if (state === "active") resend();
-    });
-    return () => watcher.remove();
-  }, []);
-  async function connect(info: Link, s: Save) {
-    await storeLink(info, scope);
-    missingLocalSave.current = false;
-    last.current = s;
-    blocked.current = false;
-    attach(info);
-    preview(null);
-    report("Backed up · revision " + info.revision);
-  }
-  function enable() {
-    return task(async () => {
-      const { token, revision } = await createBackup(save);
-      await connect({ token, revision }, save);
-    });
-  }
-  function inspect(token: string) {
-    return task(async () => {
-      const remote = await readBackup(token);
-      if (remote.save.version !== 1) throw Error();
-      preview({ ...remote, token });
-    });
-  }
-  function restore() {
-    return task(async () => {
-      if (!candidate) return;
-      const remote = await readBackup(candidate.token);
-      if (remote.revision !== candidate.revision) {
-        preview({ ...remote, token: candidate.token });
-        throw new Conflict();
-      }
-      await connect(
-        { token: candidate.token, revision: remote.revision },
-        remote.save,
-      );
-      set(remote.save);
-    });
-  }
-  function disconnect() {
-    return task(async () => {
-      await storeLink(null, scope);
-      attach(null);
-      preview(null);
-      blocked.current = false;
-      last.current = null;
-      report("Disconnected. Your server backup still exists.");
-    });
-  }
-  function resend() {
-    blocked.current = false;
-    tick((v) => v + 1);
-  }
-  useEffect(() => {
-    if (!link || !blocked.current || busy || candidate) return;
-    const handle = setTimeout(resend, 60000);
-    return () => clearTimeout(handle);
-  }, [link, busy, candidate, retry]);
+    return () => {
+      mounted.current = false;
+      sub.remove();
+    };
+  }, [user]);
+
   useEffect(() => {
     if (
       !ready ||
-      !link ||
+      !user ||
       busy ||
-      candidate ||
-      blocked.current ||
-      last.current === save
+      sending.current ||
+      (!checkRemote.current && synced === save)
     )
       return;
-    const timer = setTimeout(
-      () =>
-        void task(async () => {
-          // A cold launch or lost response can leave the same save on both sides.
-          if (!last.current) {
-            const remote = await readBackup(link.token);
-            if (JSON.stringify(remote.save) === JSON.stringify(save))
-              return connect(
-                { token: link.token, revision: remote.revision },
-                save,
-              );
-            if (missingLocalSave.current || remote.revision !== link.revision)
-              throw new Conflict();
+    const { token, name } = user;
+    async function remember(value: number) {
+      revision.current = value;
+      await writeLocal(revisionKey(name), value);
+      tick(0);
+    }
+    async function sync() {
+      sending.current = true;
+      working(true);
+      try {
+        if (checkRemote.current) {
+          const remote = await readBackup(token);
+          if (!mounted.current) return;
+          checkRemote.current = false;
+          tick(0);
+          const local = latest.current;
+          if (JSON.stringify(remote.save) === JSON.stringify(local)) {
+            await remember(remote.revision);
+            mark(local);
+            report("Synced with your account.");
+            return;
           }
-          const next = await pushBackup(link, save);
-          await connect({ token: link.token, revision: next.revision }, save);
-        }),
-      650,
+          const missingWins = Object.entries(remote.save.records).some(
+            ([k, r]) => !local.records[k] || local.records[k].best > r.best,
+          );
+          if (
+            remote.revision !== revision.current ||
+            local === initial ||
+            missingWins
+          ) {
+            const combined = mergeProgress(remote.save, local);
+            revision.current = remote.revision;
+            set(combined);
+            tick(0);
+            return;
+          }
+        }
+        const current = latest.current;
+        const result = await pushBackup(
+          { token, revision: revision.current! },
+          current,
+        );
+        if (!mounted.current) return;
+        await remember(result.revision);
+        mark(current);
+        report("Synced with your account.");
+      } catch (e) {
+        if (!mounted.current) return;
+        checkRemote.current = true;
+        report(
+          e instanceof Conflict
+            ? "Combining progress from another device…"
+            : e instanceof Error && e.message.startsWith("Session expired")
+              ? e.message
+              : "Saved locally. Sync will retry automatically.",
+        );
+        tick(e instanceof Conflict ? 0 : -1);
+      } finally {
+        sending.current = false;
+        if (mounted.current) working(false);
+      }
+    }
+    const timer = setTimeout(
+      () => void sync(),
+      retry < 0 ? 15000 : checkRemote.current ? 0 : 650,
     );
     return () => clearTimeout(timer);
-  }, [save, ready, link, busy, candidate, retry]);
-  return {
-    synced: last.current === save,
-    link,
-    busy,
-    status,
-    enable,
-    inspect,
-    restore,
-    candidate,
-    disconnect,
-    resend,
-    cancel: () => preview(null),
-  };
+  }, [user, save, ready, synced, retry, busy, set]);
+  return { synced: synced === save, busy, status };
 }

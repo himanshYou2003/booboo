@@ -25,5 +25,11 @@ export async function ensureIndexes(db: Db) {
   await sessions(db).createIndex({ expires: 1 }, { expireAfterSeconds: 0 });
   await wins(db).createIndex({ user: 1, id: 1 }, { unique: true });
   await wins(db).createIndex({ user: 1, at: -1 });
+  await wins(db).createIndex({ at: 1, user: 1, key: 1 });
+  await wins(db).createIndex({ key: 1, user: 1 });
+  await player.createIndex(
+    { "save.world.publicGarden": 1, "account.name": 1 },
+    { partialFilterExpression: { "save.world.publicGarden": true } },
+  );
   await levels(db).createIndex({ mode: 1, i: 1, target: 1 }, { unique: true });
 }

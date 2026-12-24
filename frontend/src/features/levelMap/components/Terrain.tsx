@@ -1,14 +1,15 @@
 import { MapInvitation } from "../../../components/RoamingCompanion";
 import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import Svg, { Circle, Path } from "react-native-svg";
+import { FlatSvg } from "../../../components/FlatSvg";
+import { Circle, G, Path } from "react-native-svg";
 import { MapCompanion } from "./MapCompanion";
-import { Meadow } from "./Meadow";
-import { Flower, Icon } from "../../../components/art";
+import { meadowArt } from "./Meadow";
+import { Flower } from "../../../components/art";
 import { s } from "../../../components/controls";
 import { t } from "../../../components/theme";
 import type { Save } from "../../../progress/game";
-import { Road } from "./Road";
+
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -102,6 +103,89 @@ function Marker({ left, reduced }: { left: boolean; reduced: boolean }) {
   );
 }
 
+const lockArt = (
+  <G>
+    <Circle
+      cx={14}
+      cy={14}
+      r={13}
+      fill="#374f60"
+      stroke={t.paper}
+      strokeWidth={2}
+    />
+    <Path
+      d="M10 13V10a4 4 0 0 1 8 0v3"
+      stroke={t.paper}
+      strokeWidth={2.5}
+      fill="none"
+    />
+    <Path
+      d="M7 14Q7 12 9 12H19Q21 12 21 14V19Q21 21 19 21H9Q7 21 7 19Z"
+      fill="#ffe279"
+    />
+    <Circle cx={14} cy={16.5} r={1.6} fill="#374f60" />
+  </G>
+);
+
+function stoneSize(step: number, i: number, highlighted: boolean) {
+  return Math.round(step * (highlighted ? 1.08 : i === 9 ? 1 : 0.9));
+}
+
+// Six repeating meadow/road combinations cover the entire trail after
+// the starting section. Only uniform locked sections bake in the markers.
+const Scenery = React.memo(function Scenery({
+  section,
+  width,
+  height,
+  step,
+  locked,
+}: {
+  section: number;
+  width: number;
+  height: number;
+  step: number;
+  locked: boolean;
+}) {
+  const d = road(section, width, step, height);
+  const stroke = width * 0.068;
+  return (
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+      <FlatSvg
+        width={width}
+        height={height}
+        cacheKey={`trail:${section === 0 ? "start" : section % 6}:${locked}`}
+      >
+        {meadowArt(width, height, section)}
+        <G fill="none" strokeLinecap="round">
+          <Path d={d} stroke="#fff8dc" strokeWidth={stroke + 5} />
+          <Path d={d} stroke="#ffe39c" strokeWidth={stroke} />
+          <Path d={d} stroke="#fff8ce" strokeWidth={4} strokeDasharray="4 12" />
+        </G>
+        {locked &&
+          positions.map((_, i) => {
+            const size = stoneSize(step, i, false);
+            const x = width * xFor(section, i);
+            const y = height - step * (i + 0.88);
+            return (
+              <G
+                key={i}
+                transform={`translate(${x} ${y}) scale(${size / 100})`}
+              >
+                <Circle
+                  r={39}
+                  fill={colors.locked}
+                  stroke="#496577"
+                  strokeWidth={3}
+                />
+                <G transform="translate(10 10) scale(1.42857143)">{lockArt}</G>
+              </G>
+            );
+          })}
+      </FlatSvg>
+    </View>
+  );
+});
+
 function Stone({
   level,
   state,
@@ -117,7 +201,13 @@ function Stone({
   const text = String(level);
   return (
     <>
-      <Svg width={size} height={size} viewBox="0 0 100 100">
+      <FlatSvg
+        sprite
+        cacheKey={"stone:" + state}
+        width={size}
+        height={size}
+        viewBox="0 0 100 100"
+      >
         {focus && (
           <Path
             fill="#ffdf65"
@@ -140,7 +230,7 @@ function Stone({
           }
           strokeWidth={3}
         />
-      </Svg>
+      </FlatSvg>
       <View
         style={[
           StyleSheet.absoluteFill,
@@ -177,32 +267,17 @@ function Stone({
           <Flower size={size * 0.39} seed={badge} layer />
         </View>
       ) : state === "locked" ? (
-        <Svg
-          width={size * 0.4}
-          height={size * 0.4}
-          viewBox="0 0 28 28"
-          style={{ position: "absolute", right: 0, bottom: 0 }}
-        >
-          <Circle
-            cx={14}
-            cy={14}
-            r={13}
-            fill="#374f60"
-            stroke={t.paper}
-            strokeWidth={2}
-          />
-          <Path
-            d="M10 13V10a4 4 0 0 1 8 0v3"
-            stroke={t.paper}
-            strokeWidth={2.5}
-            fill="none"
-          />
-          <Path
-            d="M7 14Q7 12 9 12H19Q21 12 21 14V19Q21 21 19 21H9Q7 21 7 19Z"
-            fill="#ffe279"
-          />
-          <Circle cx={14} cy={16.5} r={1.6} fill="#374f60" />
-        </Svg>
+        <View style={{ position: "absolute", right: 0, bottom: 0 }}>
+          <FlatSvg
+            sprite
+            cacheKey="lock"
+            width={size * 0.4}
+            height={size * 0.4}
+            viewBox="0 0 28 28"
+          >
+            {lockArt}
+          </FlatSvg>
+        </View>
       ) : null}
     </>
   );
@@ -231,21 +306,20 @@ export const Terrain = React.memo(function Terrain({
   reduced,
   onPlay,
 }: SectionProps) {
-  const d = road(section, width, step, height);
   const [preferRight] = React.useState(() => Math.random() < 0.5);
   const first = sectionStart(section);
 
-  const stroke = width * 0.068;
+  // Restored saves may have isolated wins beyond the current level.
+  const plainLocked =
+    first > current &&
+    first + positions.length - 1 <= lastLevel &&
+    (focus < first || focus >= first + positions.length) &&
+    positions.every((_, i) => !save.records[levelKey(first + i)]);
   return (
     <View
       style={{ width, height, overflow: "hidden", backgroundColor: "#bee88c" }}
     >
-      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-        <Meadow {...{ width, height, section }} />
-      </View>
-      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-        <Road {...{ width, height, stroke, d }} />
-      </View>
+      <Scenery {...{ section, width, height, step }} locked={plainLocked} />
       {positions.map((_, i) => {
         const level = first + i;
         if (level > lastLevel) return null;
@@ -258,10 +332,7 @@ export const Terrain = React.memo(function Terrain({
             ? "focus"
             : "played";
         const x = width * xFor(section, i);
-        const size = Math.round(
-          step *
-            (level === current || level === focus ? 1.08 : i === 9 ? 1 : 0.9),
-        );
+        const size = stoneSize(step, i, level === current || level === focus);
         const centerY = step * (i + 0.88);
         // Perch on either flank when both have space for a short invitation.
         const onRight =
@@ -303,29 +374,47 @@ export const Terrain = React.memo(function Terrain({
                   { scale: pressed ? 0.94 : 1 },
                 ],
                 alignItems: "center",
+                justifyContent: "center",
               })}
             >
-              <View
-                pointerEvents="none"
-                style={{ width: size, height: size, alignItems: "center" }}
-              >
-                {level === focus && level !== current && (
-                  <View
-                    style={[
-                      StyleSheet.absoluteFill,
-                      {
-                        borderWidth: 4,
-                        borderRadius: size / 2,
-                        borderColor: "#ffdf65",
-                      },
-                    ]}
-                  />
-                )}
-                <Stone {...{ level, state, size }} badge={flower?.seed} />
-                {level === current && level !== companionLevel && (
-                  <Marker reduced={reduced} left={onRight} />
-                )}
-              </View>
+              {plainLocked ? (
+                <Text
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  style={{
+                    fontFamily: t.title,
+                    color: t.deep,
+                    width: size * 0.68,
+                    textAlign: "center",
+                    fontSize:
+                      size * Math.min(0.38, 1.02 / String(level).length),
+                  }}
+                >
+                  {level}
+                </Text>
+              ) : (
+                <View
+                  pointerEvents="none"
+                  style={{ width: size, height: size, alignItems: "center" }}
+                >
+                  {level === focus && level !== current && (
+                    <View
+                      style={[
+                        StyleSheet.absoluteFill,
+                        {
+                          borderWidth: 4,
+                          borderRadius: size / 2,
+                          borderColor: "#ffdf65",
+                        },
+                      ]}
+                    />
+                  )}
+                  <Stone {...{ level, state, size }} badge={flower?.seed} />
+                  {level === current && level !== companionLevel && (
+                    <Marker reduced={reduced} left={onRight} />
+                  )}
+                </View>
+              )}
             </Pressable>
             {level === companionLevel && (
               <View

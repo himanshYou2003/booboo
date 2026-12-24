@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { ensureIndexes, levels, levelSchema } from "../models";
 import { MongoClient, Db } from "mongodb";
 import {
@@ -27,9 +28,23 @@ const rows = [
     pool.map((board, i) => ({ mode, i, board })),
   ),
 ];
-export async function seed(db: Db) {
+// Bump the prefix for solver or schema changes that leave layouts unchanged.
+const version = createHash("sha256")
+  .update("v1:" + JSON.stringify(rows))
+  .digest("hex");
+export async function seed(db: Db, force = true) {
   await ensureIndexes(db);
   const catalog = levels(db);
+
+  const metadata = db.collection<{ _id: string; version: string }>(
+    "catalogMetadata",
+  );
+  if (
+    !force &&
+    (await metadata.findOne({ _id: "layouts", version })) &&
+    (await catalog.countDocuments()) === rows.length
+  )
+    return rows.length;
 
   const docs = rows.map((row) => {
     const target =
@@ -49,9 +64,14 @@ export async function seed(db: Db) {
     })),
     { ordered: false },
   );
+  await metadata.updateOne(
+    { _id: "layouts" },
+    { $set: { version } },
+    { upsert: true },
+  );
   return docs.length;
 }
-export async function connect(uri: string) {
+export async function connect(uri: string, forceSeed = false) {
   const client = new MongoClient(uri, {
     serverSelectionTimeoutMS: 5000,
     ignoreUndefined: true,
@@ -59,7 +79,7 @@ export async function connect(uri: string) {
   try {
     await client.connect();
     const db = client.db();
-    await seed(db);
+    await seed(db, forceSeed);
     return { client, db };
   } catch (err) {
     await client.close();

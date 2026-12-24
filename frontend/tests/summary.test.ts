@@ -1,15 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { initial, update } from "../src/progress/game";
-import { summarize, scoredRecord } from "../src/progress/summary";
+import {
+  summarize,
+  scoredRecord,
+  summaryBatches,
+} from "../src/progress/summary";
 
 test("invalid records are excluded from totals and puzzle details", () => {
   const entry = { best: 2, flowers: [] };
   assert.equal(scoredRecord("daily/4294967295", entry), undefined);
-  assert.equal(scoredRecord("classic/999", entry), undefined);
+  assert.equal(scoredRecord("classic/1000", entry), undefined);
   const total = summarize({
     "classic/0": entry,
-    "classic/999": entry,
+    "classic/1000": entry,
     "daily/4294967295": entry,
   });
   assert.equal(total.solved, 1);
@@ -65,4 +69,26 @@ test("perfect counts optimal wins using the trail target", () => {
   assert.equal(summary.solved, 3);
   assert.equal(summary.perfect, 2);
   assert.equal(summary.modes.trail.best, 250);
+});
+
+test("resuming a score scan preserves all validated totals", () => {
+  const records = {
+    "classic/0": { best: 2, flowers: [] },
+    "classic/1000": { best: 2, flowers: [] },
+    "endless/2": { best: 7, flowers: [] },
+  };
+  const scan = summaryBatches(records, 0);
+  let step = scan.next();
+  assert.equal(step.done, false);
+  while (!step.done) step = scan.next();
+  assert.deepEqual(step.value, summarize(records));
+});
+
+test("the same saved daily result enters and leaves totals at its UTC release boundary", () => {
+  const records = { "daily/10": { best: 10, flowers: [] } };
+  for (const day of [9, 10, 9]) {
+    const scan = summaryBatches(records, Infinity, day).next();
+    assert.ok(scan.done);
+    assert.equal(scan.value.solved, Number(day === 10));
+  }
 });

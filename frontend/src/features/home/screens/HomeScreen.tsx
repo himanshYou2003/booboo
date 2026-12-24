@@ -1,3 +1,5 @@
+import { useSeedDay } from "../../../hooks/useSeedDay";
+import { ribbonScore } from "../../../progress/formatScore";
 import { RoamingCompanion } from "../../../components/RoamingCompanion";
 import {
   region,
@@ -8,7 +10,7 @@ import {
 } from "../../levelMap/utils/trail";
 import React from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { summarize } from "../../../progress/summary";
+import { useScoreSummary } from "../../../hooks/useScoreSummary";
 
 import { Text, Pressable, View, useWindowDimensions } from "react-native";
 import { Save } from "../../../progress/game";
@@ -17,7 +19,8 @@ import {
   puzzle,
   Puzzle,
   secret,
-  today,
+  trails,
+  masterpiece,
 } from "../../../content/catalog";
 import { secretUnlocked } from "../../garden/plots";
 import { Go, Heading, ui, Tile } from "../../../components/layout";
@@ -25,7 +28,8 @@ import { Btn, s } from "../../../components/controls";
 import { Butterfly, Flower, Icon } from "../../../components/art";
 import { Logo } from "../../../components/Logo";
 import { t } from "../../../components/theme";
-import { Blossom } from "./Blossom";
+import { GardenScene } from "../../living/GardenScene";
+
 import Svg, { Path } from "react-native-svg";
 import { PlayFinish, ScoreRibbon, TrailMap } from "./HomeArt";
 
@@ -45,13 +49,13 @@ export function Home({
   user?: string;
 }) {
   const n = save.order.length,
-    day = today(),
+    day = useSeedDay(),
     p = save.current;
-  const { height } = useWindowDimensions();
+  const { height, fontScale } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const available = height - insets.top - insets.bottom;
-  const small = available < 740;
-  const stats = React.useMemo(() => summarize(save.records), [save.records]);
+  const small = available < 780;
+  const stats = useScoreSummary(save.records);
   const next =
     p.mode === "classic" || p.mode === "endless"
       ? openLevel(playerLevel(save))
@@ -84,11 +88,16 @@ export function Home({
       : n
         ? "Play next"
         : "Play";
-  const totals = [
-    ["Classic pts", stats.classic.toLocaleString("en-US")],
-    ["Best score", stats.best.toLocaleString("en-US")],
-    ["Planted", n + "/" + campaign.length],
+  const progress =
+    Number(((n / campaign.length) * 100).toFixed(1)) + "% Classic";
+  const totals: [string, number | string][] = [
+    ["Classic pts", stats?.classic ?? "…"],
+    ["Best score", stats?.best ?? "…"],
+    ["Planted", n],
   ];
+  const showStatIcons =
+    width / fontScale >=
+    ((stats?.classic ?? 0) >= 1000 || n >= 100 ? 391 : n >= 10 ? 365 : 335);
   const level =
     next.mode === "endless" || next.mode === "classic"
       ? "Level " + levelNumber(next)
@@ -133,7 +142,9 @@ export function Home({
           accessibilityRole="button"
           accessibilityLabel={
             "Score details. " +
-            totals.map(([label, value]) => label + " " + value).join(", ")
+            totals.map(([label, value]) => label + " " + value).join(", ") +
+            " of " +
+            campaign.length
           }
           onPress={() => go("stats")}
           style={({ pressed }) => ({
@@ -148,7 +159,7 @@ export function Home({
               flexDirection: "row",
               alignItems: "center",
               paddingVertical: small ? 11 : 15,
-              paddingHorizontal: width < 335 ? 18 : 22,
+              paddingHorizontal: width * 0.065,
             }}
           >
             <ScoreRibbon />
@@ -163,9 +174,14 @@ export function Home({
                 }}
               >
                 <View
-                  style={{ flexDirection: "row", gap: 4, alignItems: "center" }}
+                  style={{
+                    flexDirection: "row",
+                    gap: 4,
+                    alignItems: "center",
+                    maxWidth: "100%",
+                  }}
                 >
-                  {width >= (n >= 100 ? 391 : n >= 10 ? 365 : 335) &&
+                  {showStatIcons &&
                     (i === 2 ? (
                       <Flower seed={0} size={19} />
                     ) : (
@@ -187,7 +203,7 @@ export function Home({
                       },
                     ]}
                   >
-                    {value}
+                    {typeof value === "number" ? ribbonScore(value) : value}
                   </Text>
                 </View>
                 <Text
@@ -205,14 +221,24 @@ export function Home({
         </Pressable>
       </View>
       <View style={{ width, alignItems: "center" }}>
-        <Blossom width={scale * 0.98} reduced={reduced} />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Visit my garden"
+          onPress={() => go("living")}
+          style={{ borderWidth: 3, borderColor: t.paper, borderRadius: 26 }}
+        >
+          <GardenScene
+            save={{ ...save, pip: false }}
+            width={Math.min(width - 10, scale * 1.25)}
+          />
+        </Pressable>
+
         {save.pip && (
           <View
             style={{ width: "100%", height: small ? 58 : 76, marginTop: -12 }}
           >
             <RoamingCompanion
               id={save.companion}
-
               size={small ? 43 : 54}
               reduced={reduced}
             />
@@ -334,11 +360,7 @@ export function Home({
             </View>
           </Btn>
           <Btn
-            access={
-              "Level map, " +
-              Math.round((n / campaign.length) * 100) +
-              "% Classic"
-            }
+            access={`Level map, ${n} of ${campaign.length} planted, ${progress}`}
             action={() => go("classic")}
             style={{
               backgroundColor: t.paper,
@@ -352,9 +374,7 @@ export function Home({
             <TrailMap />
             <View style={{ flexShrink: 1 }}>
               <Text style={s.text}>Level map</Text>
-              <Text style={[ui.small, { fontSize: 12 }]}>
-                {Math.round((n / campaign.length) * 100)}% Classic
-              </Text>
+              <Text style={[ui.small, { fontSize: 12 }]}>{progress}</Text>
             </View>
           </Btn>
         </View>
@@ -371,87 +391,132 @@ export function Modes({
   go: Go;
   start: (p: Puzzle) => void;
 }) {
-  const gardens = Array.from({ length: secret.length }, (_, page) => page)
-    .filter((page) => secretUnlocked(page, save.order.length))
-    .map((page) => puzzle("secret", page));
+  const day = useSeedDay();
+  const unlocked = secret.filter((_, i) =>
+    secretUnlocked(i, save.order.length),
+  ).length;
+  const perPage = 5;
+  const pages = Math.ceil(unlocked / perPage);
+  const [gardenPage, turn] = React.useState(() => Math.max(0, pages - 1));
+  const page = Math.max(0, Math.min(pages - 1, gardenPage));
+  const gardens = Array.from(
+    { length: Math.min(perPage, unlocked - page * perPage) },
+    (_, i) => puzzle("secret", page * perPage + i),
+  );
   const level = playerLevel(save);
   const endlessReady = level > campaign.length;
   return (
     <>
-      <Heading title="Explore" label="Pick a puzzle" />
+      <Heading title="Adventure" label="Pick a puzzle" />
       <Tile
-        title="Classic"
-        note={
-          "Level map · " +
-          save.order.length +
-          " / " +
-          campaign.length +
-          " planted"
-        }
+        title="Level map"
+        note={"Continue at level " + level}
         icon="garden"
         action={() => go("classic")}
       />
       <Tile
-        title="Daily Seed"
-        note="Archive & Weekly Bloom"
-        icon="calendar"
-        color={t.blush}
-        action={() => go("daily")}
+        title="Magic trails"
+        note="New rules, seasonal puzzles & guardians"
+        icon="star"
+        color={t.gold}
+        action={() => go("adventure")}
       />
+      {save.order.length > 0 && (
+        <Tile
+          title="Legendary Bloom"
+          note={
+            save.world?.peak === 10
+              ? "Golden sun earned · Play again"
+              : "Can you merge ten flowers in one tap?"
+          }
+          icon="star"
+          color={t.blush}
+          action={() => go("fusion")}
+        />
+      )}
+      <Tile
+        title="Personal quests"
+        note="Earn flowers for your field guide"
+        icon="cup"
+        action={() => go("botany")}
+      />
+      {day >= 0 && (
+        <Tile
+          title="Daily Seed"
+          note="Archive & Weekly Bloom"
+          icon="calendar"
+          color={t.blush}
+          action={() => go("daily")}
+        />
+      )}
       <Tile
         title="Butterfly trails"
-        note="194 target challenges"
+        note={trails.length.toLocaleString("en-US") + " target challenges"}
         color={t.lilac}
         art={<Butterfly seed={1} />}
         action={() => go("trails")}
       />
-      <Tile
-        title="Masterpiece"
-        note="Find another solution"
-        art={<Flower seed={4} size={38} layer />}
-        action={() => go("masterpiece")}
-      />
-      <Tile
-        title={
-          endlessReady
-            ? "Endless · Play " + (level - campaign.length)
-            : "Endless · Locked"
-        }
-        note={
-          endlessReady
-            ? "Continue the numbered series"
-            : "Finish all " + campaign.length + " Classic levels · View map"
-        }
-        icon="star"
-        color={t.lagoon}
-        action={() => (endlessReady ? start(openLevel(level)) : go("classic"))}
-      />
-      {gardens.length ? (
-        gardens.map((garden) => (
-          <Tile
-            key={garden.key}
-            title={garden.i === 0 ? "Secret Garden" : garden.title}
-            note={
-              save.runs[garden.key]?.path.length
-                ? "Continue puzzle"
-                : save.records[garden.key]
-                  ? "Play again"
-                  : "Play puzzle"
-            }
-            icon="garden"
-            color={t.lilac}
-            action={() => start(garden)}
-          />
-        ))
-      ) : (
+      {masterpiece.some((p) => p.i < level || save.records[p.key]) && (
         <Tile
-          title="Secret Garden"
-          note="Plant five Classic flowers"
-          icon="garden"
-          color={t.lilac}
-          action={() => go("classic")}
+          title="Masterpiece"
+          note={
+            masterpiece.length.toLocaleString("en-US") +
+            " puzzles with alternate solutions"
+          }
+          art={<Flower seed={4} size={38} layer />}
+          action={() => go("masterpiece")}
         />
       )}
+      {endlessReady && (
+        <Tile
+          title={"Endless · Play " + (level - campaign.length)}
+          note="Continue the numbered series"
+          icon="star"
+          color={t.lagoon}
+          action={() => start(openLevel(level))}
+        />
+      )}
+      {pages > 1 && (
+        <>
+          <Text style={ui.over}>
+            Secret gardens · {unlocked} of {secret.length}
+          </Text>
+          <View style={s.row}>
+            <Btn
+              icon="back"
+              access="Previous secret gardens"
+              disabled={!page}
+              action={() => turn(page - 1)}
+            />
+            <Text style={s.text}>
+              {page * perPage + 1}–{page * perPage + gardens.length} of{" "}
+              {unlocked}
+            </Text>
+            <Btn
+              icon="next"
+              access="Next secret gardens"
+              disabled={page + 1 >= pages}
+              action={() => turn(page + 1)}
+            />
+          </View>
+        </>
+      )}
+      {gardens.map((garden) => (
+        <Tile
+          key={garden.key}
+          title={garden.i === 0 ? "Secret Garden" : garden.title}
+          note={
+            save.runs[garden.key]?.path.length
+              ? "Continue puzzle"
+              : save.records[garden.key]
+                ? "Play again"
+                : "Play puzzle"
+          }
+          icon="garden"
+          color={t.lilac}
+          action={() => start(garden)}
+        />
+      ))}
     </>
   );
 }

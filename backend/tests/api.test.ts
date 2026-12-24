@@ -46,8 +46,10 @@ test("MongoDB catalog, players, gameplay and synchronized backups", async (t) =>
     await client.close();
   });
   await seed(db);
-  await seed(db);
-  assert.equal(await levels(db).countDocuments(), 1474);
+  assert.equal(await seed(db, false), 4351);
+  await levels(db).deleteOne({ mode: "classic", i: 0 });
+  await seed(db, false);
+  assert.equal(await levels(db).countDocuments(), 4351);
   const get = async (url: string, token = "") =>
     app.inject({
       method: "GET",
@@ -57,10 +59,10 @@ test("MongoDB catalog, players, gameplay and synchronized backups", async (t) =>
   assert.equal((await get("/health")).json().ok, true);
   assert.equal((await get("/v1/me")).statusCode, 401);
   for (const [mode, n] of Object.entries({
-    classic: 120,
-    masterpiece: 102,
-    secret: 12,
-    trail: 194,
+    classic: 1000,
+    masterpiece: 916,
+    secret: 100,
+    trail: 2103,
     daily: 1096,
     weekly: 52,
   })) {
@@ -143,7 +145,9 @@ test("MongoDB catalog, players, gameplay and synchronized backups", async (t) =>
   await act({ type: "cross", first: 0, second: 1 });
   await act({ type: "settings", values: { night: true } });
   const garden = (await get("/v1/me/garden", token)).json();
-  assert.equal(garden.plants.length, 120);
+  assert.equal(garden.plants.length, 1000);
+  assert.equal(garden.meadows.length, 100);
+  assert.equal(garden.discoveries.at(-1), 1000);
   assert.equal(garden.hybrids.length, 2);
   assert.equal(garden.crosses.length, 1);
   assert.equal((await get("/v1/me", token)).json().save.night, true);

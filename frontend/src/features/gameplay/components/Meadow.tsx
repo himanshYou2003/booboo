@@ -1,5 +1,6 @@
+import { FlatSvg } from "../../../components/FlatSvg";
 import React from "react";
-import { Svg, G, Path } from "react-native-svg";
+import { Svg, Path } from "react-native-svg";
 import { x, y } from "../../../engine/puzzle";
 
 export function Grass({
@@ -14,7 +15,13 @@ export function Grass({
   const width = size * (focused ? 0.46 : legal ? 0.36 : 0.25);
   if (!legal)
     return (
-      <Svg width={width} height={width} viewBox="0 0 32 32">
+      <FlatSvg
+        sprite
+        cacheKey="grass"
+        width={width}
+        height={width}
+        viewBox="0 0 32 32"
+      >
         <Path
           fill="#86b855"
           d="M12 24Q10 16 1 12Q10 12 14 18Q11 8 17 3Q16 13 18 19Q22 11 31 10Q22 16 21 24Z"
@@ -23,11 +30,17 @@ export function Grass({
           fill="#b0d964"
           d="M9 24L5 18Q14 20 15 25L20 15L19 23L27 18L23 25Z"
         />
-      </Svg>
+      </FlatSvg>
     );
   const dark = focused ? "#a4510c" : "#126249";
   return (
-    <Svg width={width} height={width} viewBox="0 0 40 40">
+    <FlatSvg
+      sprite
+      cacheKey={focused ? "focus" : "sprout"}
+      width={width}
+      height={width}
+      viewBox="0 0 40 40"
+    >
       <Path
         d="M20 34Q21 20 17 15"
         fill="none"
@@ -46,11 +59,11 @@ export function Grass({
         d="M17 24Q12 14 5 14Q10 20 17 24M23 17Q24 8 35 6Q30 12 23 17"
         fill={focused ? "#fff7b0" : "#c4f36b"}
       />
-    </Svg>
+    </FlatSvg>
   );
 }
 
-export function Meadow({
+export const Meadow = React.memo(function Meadow({
   size,
   hint,
   focus,
@@ -62,6 +75,24 @@ export function Meadow({
   group: number[];
 }) {
   const row = -10 - hint;
+  if (!group.length && row < 0) return null;
+  // Rotate the original local arrow coordinates into board space, so all
+  // matching pairs share one dashed stroke and one filled arrowhead path.
+  const ox = 100 * x(focus) + 50,
+    oy = 100 * y(focus) + 50;
+  let lines = "",
+    heads = "";
+  for (const c of group) {
+    const dx = x(c) - x(focus),
+      dy = y(c) - y(focus);
+    const length = Math.hypot(dx, dy);
+    const cos = dx / length,
+      sin = dy / length;
+    const point = (along: number, across = 0) =>
+      `${ox + along * cos - across * sin} ${oy + along * sin + across * cos}`;
+    lines += `M${point(37)}L${point(length * 100 - 34)}`;
+    heads += `M${point(25)}L${point(40, -8)}L${point(37)}L${point(40, 8)}Z`;
+  }
   return (
     <Svg width={size} height={size} viewBox="0 0 500 500">
       {row >= 0 && (
@@ -74,26 +105,19 @@ export function Meadow({
           strokeLinejoin="round"
         />
       )}
-      <G x={100 * x(focus) + 50} y={100 * y(focus) + 50}>
-        {group.map((c) => {
-          const dx = x(c) - x(focus),
-            dy = y(c) - y(focus);
-          return (
-            <G key={c} rotation={(Math.atan2(dy, dx) * 180) / Math.PI}>
-              <Path
-                d={`M37 0 H${Math.hypot(dx, dy) * 100 - 34}`}
-                stroke="#25695a"
-                strokeWidth={3}
-                strokeDasharray="5 5"
-              />
-              <Path d="M25 0L40 -8 37 0 40 8Z" fill="#135e58" />
-            </G>
-          );
-        })}
-      </G>
+      {!!lines && (
+        <Path
+          d={lines}
+          fill="none"
+          stroke="#25695a"
+          strokeWidth={3}
+          strokeDasharray="5 5"
+        />
+      )}
+      {!!heads && <Path d={heads} fill="#135e58" />}
     </Svg>
   );
-}
+});
 
 export function PairArrow({ size }: { size: number }) {
   return (

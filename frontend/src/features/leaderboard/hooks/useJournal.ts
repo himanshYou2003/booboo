@@ -1,9 +1,10 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { journalKey, readLocal, writeLocal } from "../../../store/local";
 import { useEffect, useState, useRef } from "react";
 import { randomUUID } from "expo-crypto";
 import { request } from "../../../services/remote";
 
-import { Puzzle } from "../../../content/catalog";
+import { useSeedDay } from "../../../hooks/useSeedDay";
+import { Puzzle, released } from "../../../content/catalog";
 import type { Save } from "../../../progress/game";
 import { Finish, Result, score } from "../../../progress/score";
 import type { Account } from "../../auth/services/session";
@@ -12,7 +13,8 @@ export function useJournal(
   synced: boolean,
   records: Save["records"],
 ) {
-  const storage = "bloom.journal." + (user?.name ?? "guest");
+  const day = useSeedDay();
+  const storage = journalKey(user?.name);
   const [items, update] = useState<Result[]>([]);
   const [loaded, ready] = useState(false);
   const [error, fail] = useState(false),
@@ -20,7 +22,7 @@ export function useJournal(
   const [revision, bump] = useState(0);
   const sending = useRef(false);
   useEffect(() => {
-    AsyncStorage.getItem(storage)
+    readLocal(storage)
       .then((raw) => {
         const old: Result[] = JSON.parse(raw ?? "[]");
         update((prev) => [...prev, ...old]);
@@ -29,10 +31,7 @@ export function useJournal(
       .catch(() => fail(true));
   }, []);
   useEffect(() => {
-    if (loaded)
-      void AsyncStorage.setItem(storage, JSON.stringify(items)).catch(() =>
-        fail(true),
-      );
+    if (loaded) void writeLocal(storage, items).catch(() => fail(true));
   }, [loaded, items]);
   useEffect(() => {
     if (!user || !loaded || !synced || !items.length || sending.current) return;
@@ -43,10 +42,14 @@ export function useJournal(
       }, 15000);
       return () => clearTimeout(id);
     }
-    // After restoring an older backup, defer missing wins without blocking
+    // Defer old wins without a corresponding record to avoid blocking
     // newer scores. They become eligible again when their record returns.
     let index = items.length - 1;
-    while (index >= 0 && !records[items[index].key]) index--;
+    while (
+      index >= 0 &&
+      (!records[items[index].key] || !released(items[index].key, day))
+    )
+      index--;
     if (index < 0) return;
     const { id, key, path, guided } = items[index];
     sending.current = true;
@@ -60,7 +63,7 @@ export function useJournal(
         sending.current = false;
         fail(true);
       });
-  }, [items, user, loaded, synced, records, error, tick]);
+  }, [items, user, loaded, synced, records, error, tick, day]);
   function record(p: Puzzle, run: Pick<Finish, "path" | "guided">) {
     const item = {
       id: randomUUID(),

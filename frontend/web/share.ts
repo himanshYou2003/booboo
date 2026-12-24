@@ -16,20 +16,3 @@ export async function postcard(view: View) {
   });
   download(url, "BLOOM.png");
 }
-export async function exportFile(text: string) {
-  const url = URL.createObjectURL(
-    new Blob([text], { type: "application/json" }),
-  );
-  download(url, "BLOOM.json");
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
-export function importFile() {
-  return new Promise<string | undefined>((resolve, reject) => {
-    const input = document.createElement("input");
-    input.type = "file";
-    input.accept = ".json,application/json";
-    input.oncancel = () => resolve(undefined);
-    input.onchange = () => input.files?.[0]?.text().then(resolve, reject);
-    input.click();
-  });
-}

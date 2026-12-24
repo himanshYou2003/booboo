@@ -1,3 +1,4 @@
+import { ScoreStats } from "../../../components/ScoreStats";
 import React, { useState } from "react";
 import {
   View,
@@ -61,9 +62,15 @@ export function Results({
   const me = board?.me;
 
   const stats = (
-    <PersonalStats
-      me={me}
-      best={items.reduce((a, b) => Math.max(a, b.score), 0)}
+    <ScoreStats
+      stats={[
+        ["Rank", me?.rank, "#"],
+        ["Classic pts", me?.total],
+        [
+          "High score",
+          me?.best ?? items.reduce((a, b) => Math.max(a, b.score), 0),
+        ],
+      ]}
     />
   );
   const sync =
@@ -82,7 +89,7 @@ export function Results({
     <Tile
       title="Sign in"
       icon="user"
-      note="Join the rankings with your next win"
+      note="Sync your wins and join the rankings"
       action={() => go("signin")}
     />
   );
@@ -119,7 +126,9 @@ export function Results({
                     {r.path.map(label).join(" → ")}
                   </Text>
                 </View>
-                <Text style={s.heading}>{r.score}</Text>
+                <Text style={[s.heading, { maxWidth: "42%", fontSize: 21 }]}>
+                  {r.score.toLocaleString("en-US")}
+                </Text>
               </View>
             ))}
             {data?.total === 0 && (
@@ -297,40 +306,6 @@ export function Results({
           />
         </>
       )}
-    </View>
-  );
-}
-
-function PersonalStats({
-  me,
-  best,
-}: {
-  me: Standing | null | undefined;
-  best: number;
-}) {
-  return (
-    <View
-      style={[
-        ui.line,
-        {
-          flexWrap: "wrap",
-          paddingVertical: 8,
-
-          justifyContent: "space-evenly",
-          gap: 0,
-        },
-      ]}
-    >
-      {[
-        ["Rank", me ? "#" + me.rank : "—"],
-        ["Classic", me?.total ?? "—"],
-        ["High score", me?.best ?? best],
-      ].map(([k, v]) => (
-        <View key={k}>
-          <Text style={[s.heading, { color: t.ink, fontSize: 24 }]}>{v}</Text>
-          <Text style={ui.small}>{k}</Text>
-        </View>
-      ))}
     </View>
   );
 }

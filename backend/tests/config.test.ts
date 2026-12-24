@@ -36,7 +36,9 @@ test("development and production binding and validation", () => {
 });
 test("only configured web origins receive CORS permission", async (t) => {
   const app = api(
-    { collection: () => ({}) } as unknown as Db,
+    {
+      collection: () => ({ createIndex: async () => "test" }),
+    } as unknown as Db,
     settings(production).origins,
   );
   t.after(() => app.close());

@@ -19,11 +19,13 @@ const glints = [
   [276, 137, 8],
 ];
 export function Prize({
+  power,
   seed,
   width,
   height,
   reduced,
 }: {
+  power?: number;
   seed: number;
   width: number;
   height: number;
@@ -102,7 +104,7 @@ export function Prize({
       {reduced ? (
         <Flower seed={seed} size={size} layer />
       ) : (
-        <Bloom seed={seed} size={size} />
+        <Bloom seed={seed} size={size} power={power} />
       )}
     </View>
   );

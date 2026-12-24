@@ -1,6 +1,7 @@
 import React from "react";
 import { Animated, Easing, Platform, View } from "react-native";
-import { Flower, flowerKind } from "../../../components/art";
+import { fusionIndex } from "../../../engine/fusion";
+import { Flower, flowerKind, Butterfly } from "../../../components/art";
 
 const speciesMotion = [
   // lateral offsets along the flight, spin in degrees, bloom overshoot, petal count
@@ -78,19 +79,33 @@ const colors = [
   "#ff8c46",
   "#8884f6",
 ];
-export function Bloom({ seed, size }: { seed: number; size: number }) {
-  const progress = React.useRef(new Animated.Value(0)).current;
+export function Bloom({
+  seed,
+  size,
+  power = 2,
+  burst,
+}: {
+  seed: number;
+  size: number;
+  power?: number;
+  burst?: number;
+}) {
+  const tier = fusionIndex(power);
+  const [progress] = React.useState(() => new Animated.Value(0));
   const { spin, peak, petals } = speciesMotion[flowerKind(seed)];
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
+    progress.setValue(0);
     const anim = Animated.timing(progress, {
       toValue: 1,
-      duration: 540,
+      delay: burst === undefined ? 0 : 84,
+      duration: 360 + tier * 45,
+      isInteraction: false,
       easing: Easing.out(Easing.quad),
       useNativeDriver: Platform.OS !== "web",
     });
     anim.start();
     return () => anim.stop();
-  }, [progress]);
+  }, [progress, tier, burst]);
   const scale = progress.interpolate({
     inputRange: [0, 0.46, 0.72, 1],
     outputRange: [0.23, peak, 0.93, 1],
@@ -103,10 +118,59 @@ export function Bloom({ seed, size }: { seed: number; size: number }) {
     inputRange: [0, 0.2, 0.65, 1],
     outputRange: [0, 1, 1, 0],
   });
+  const count = burst === undefined ? Math.min(10, petals) + tier : 8;
   return (
     <View style={{ alignItems: "center", justifyContent: "center" }}>
-      {Array.from({ length: petals }, (_, i) => {
-        const angle = (2 * Math.PI * i) / petals;
+      {tier > 0 && (
+        <Animated.View
+          style={{
+            position: "absolute",
+            width: size,
+            height: size,
+            borderRadius: size,
+            borderWidth: tier >= 3 ? 4 : 2,
+            borderColor: tier >= 3 ? "#fb7cb0" : "#ffce43",
+            opacity,
+            transform: [
+              {
+                scale: progress.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [0.3, 1.5 + tier * 0.16],
+                }),
+              },
+            ],
+          }}
+        />
+      )}
+      {tier >= 2 &&
+        [-1, 1].map((dir) => (
+          <Animated.View
+            key={"butterfly" + dir}
+            style={{
+              position: "absolute",
+              opacity,
+              transform: [
+                {
+                  translateX: progress.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [0, dir * size * 0.72],
+                  }),
+                },
+                {
+                  translateY: progress.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [0, -size * 0.68],
+                  }),
+                },
+                { rotate: dir * 22 + "deg" },
+              ],
+            }}
+          >
+            <Butterfly size={size * 0.28} seed={dir + 4} />
+          </Animated.View>
+        ))}
+      {Array.from({ length: count }, (_, i) => {
+        const angle = (2 * Math.PI * i) / count;
         const radius = size * (i % 2 ? 0.84 : 0.7);
         const drift = (v: number, arc: number) =>
           progress.interpolate({
@@ -122,7 +186,12 @@ export function Bloom({ seed, size }: { seed: number; size: number }) {
               height: size * 0.21,
               borderRadius: size,
               borderBottomRightRadius: 1,
-              backgroundColor: i % 3 === 0 ? "#ffdc55" : colors[seed % 8],
+              backgroundColor:
+                tier >= 3
+                  ? colors[i % 8]
+                  : i % 3 === 0
+                    ? "#ffdc55"
+                    : colors[seed % 8],
               opacity,
               transform: [
                 {
@@ -146,9 +215,11 @@ export function Bloom({ seed, size }: { seed: number; size: number }) {
           />
         );
       })}
-      <Animated.View style={{ transform: [{ scale }, { rotate }] }}>
-        <Flower seed={seed} size={size} layer />
-      </Animated.View>
+      {burst === undefined && (
+        <Animated.View style={{ transform: [{ scale }, { rotate }] }}>
+          <Flower seed={seed} size={size} layer />
+        </Animated.View>
+      )}
     </View>
   );
 }

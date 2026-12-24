@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import Svg, { Circle, Path } from "react-native-svg";
 import { t } from "../../../components/theme";
 import type { Standing } from "../../../progress/score";
@@ -59,6 +59,9 @@ export function Standings({
   top: Standing[];
   me: Standing | null;
 }) {
+  const { width, fontScale } = useWindowDimensions();
+  const stacked =
+    width / fontScale < 350 || top.some(({ total }) => total >= 100000);
   return (
     <View>
       {top.map(({ name, rank, levels, total }, index) => {
@@ -70,7 +73,11 @@ export function Standings({
             key={name}
             accessible
             accessibilityLabel={`Rank ${rank}, ${name}${current ? ", you" : ""}, ${planted}, ${points} points`}
-            style={[styles.row, index > 0 && styles.divider]}
+            style={[
+              styles.row,
+              stacked && styles.stacked,
+              index > 0 && styles.divider,
+            ]}
           >
             <Rank rank={rank} />
             <View style={styles.player}>
@@ -82,7 +89,7 @@ export function Standings({
               </View>
               <Text style={styles.levels}>{planted}</Text>
             </View>
-            <Text style={styles.points} numberOfLines={1} adjustsFontSizeToFit>
+            <Text style={[styles.points, stacked && styles.fullWidth]}>
               {points}
             </Text>
           </View>
@@ -100,6 +107,8 @@ const styles = StyleSheet.create({
     minHeight: 66,
     paddingVertical: 9,
   },
+  stacked: { flexWrap: "wrap", rowGap: 2 },
+  fullWidth: { width: "100%", maxWidth: "100%" },
   divider: { borderTopWidth: 1, borderTopColor: "rgba(16,69,54,0.15)" },
   medal: { width: 36, height: 42 },
   number: {

@@ -29,7 +29,10 @@ async function main() {
   // Serve the local preview in memory and isolate all requests from real accounts.
   await page.route("http://127.0.0.1:4173/**", (r) =>
     r.fulfill({
-      path: join("../frontend/dist", new URL(r.request().url()).pathname.slice(1) || "index.html"),
+      path: join(
+        "../frontend/dist",
+        new URL(r.request().url()).pathname.slice(1) || "index.html",
+      ),
     }),
   );
   page.on("pageerror", (e) => {
@@ -52,20 +55,41 @@ async function main() {
     await page.getByLabel("Email", { exact: true }).fill("test@example.org");
     await page.getByLabel("Password", { exact: true }).fill("garden days");
   }
+  const dock = (name: string) =>
+    page
+      .getByTestId("bottom-navigation")
+      .getByRole("button", { name, exact: true })
+      .tap();
+  const home = (n: number) =>
+    page
+      .getByRole("button", {
+        name: new RegExp("Level map, " + n + " of 1000 planted"),
+      })
+      .waitFor();
+  const cell = (id: string) =>
+    page.getByLabel(id + " merge", { exact: true }).tap();
+  async function levelOne() {
+    await page.getByTestId("play-puzzle").tap();
+    await cell("C1");
+    await page.getByText("Tap the center to gather all six.").waitFor();
+    await cell("C3");
+    await page.getByText("Play level 2", { exact: true }).waitFor();
+  }
+  async function guestProfile() {
+    await dock("Profile");
+    await page.getByText("Guest player", { exact: true }).waitFor();
+    assert.equal(
+      await page
+        .getByText(/Game backup|Save files|Export save|Restore save/)
+        .count(),
+      0,
+    );
+  }
   try {
     await page.goto("http://127.0.0.1:4173");
-    await page.getByLabel("Continue playing").waitFor();
+    await home(0);
     await shot("home");
-    await tap("Profile");
-    await tap("Sign up");
-    await shot("signup");
-    await credentials();
-    await tap("Sign up");
-    await page.getByLabel("Continue playing").tap();
-    await page.locator('[aria-label="C1 merge"]').tap();
-    await page.getByText("Tap the center to gather all six.").waitFor();
-    await page.locator('[aria-label="C3 merge"]').tap();
-    await page.getByText("Score recorded").waitFor();
+    await levelOne();
     await shot("win");
     await tap("Details");
     await tap("Postcard");
@@ -75,32 +99,81 @@ async function main() {
     const bytes = readFileSync((await (await dl).path())!);
     assert.equal(bytes.readUInt32BE(16), 1080);
     assert.equal(bytes.readUInt32BE(20), 1350);
-    await tap("Back");
+    await page.reload();
+    await home(1);
+    await guestProfile();
+    await tap("Sign up");
+    await shot("signup");
+    await page.getByLabel("Your name", { exact: true }).fill("Test");
+    await credentials();
+    await tap("Sign up");
+    await home(1);
+    await dock("Community");
     await tap("Top 50");
-    await page.getByText("#1", { exact: true }).waitFor();
+    await page
+      .getByLabel(/Rank 1, .*you, 1 level planted, 150 points/)
+      .waitFor();
     await shot("rank");
     await tap("My score history");
     await page.getByText("C1 → C3", { exact: true }).waitFor();
-    await tap("Profile");
+    await dock("Profile");
     await tap("Sign out");
+    await home(0);
+
+    await levelOne();
+    await tap("Play level 2");
+    await cell("A3");
+    await page.getByText("Moves 1", { exact: true }).waitFor();
+    await cell("C3");
+    await page.getByText("Play level 3", { exact: true }).waitFor();
+    await guestProfile();
+    await tap("Sign in");
+    await credentials();
+    await page.getByLabel("Password", { exact: true }).fill("wrong password");
+    await tap("Sign in");
+    await page.getByText("Email or password is incorrect.").waitFor();
+    await credentials();
+    // Simulate a failed account write after ownership has committed. Reload
+    // must resume the pending transfer before mounting either player.
+    await page.evaluate(() => {
+      const original = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key, value) {
+        if (key.startsWith("bloom.save."))
+          throw new Error("Simulated write failure");
+        original.call(this, key, value);
+      };
+    });
+    await tap("Sign in");
+    await page
+      .getByText("Reopen BLOOM to finish connecting your saved garden.")
+      .waitFor();
+    await page.reload();
+    await home(2);
+    await dock("Community");
+    await tap("Top 50");
+    await page
+      .getByLabel(/Rank 1, .*you, 2 levels planted, 300 points/)
+      .waitFor();
+    await tap("My score history");
+    await page.getByText("A3 → C3", { exact: true }).waitFor();
+    assert.equal(await page.getByText("C1 → C3", { exact: true }).count(), 2);
+    await page.reload();
+    await home(2);
+    await dock("Profile");
+    await tap("Sign out");
+    await home(0);
+    await guestProfile();
     await tap("Sign in");
     await credentials();
     await tap("Sign in");
-    await page.getByText("1 of 120 Classic flowers planted").waitFor();
-    await tap("Profile");
-    await tap("Game backup");
-    await tap("Save files");
-    const file = page.waitForEvent("download");
-    await tap("Export save");
-    const saved = await (await file).path();
-    const pick = page.waitForEvent("filechooser");
-    await tap("Restore save");
-    await (await pick).setFiles(saved!);
-    await tap("Confirm restore");
-    await page.getByText("1 of 120 Classic flowers planted").waitFor();
+    await home(2);
+    assert.equal(
+      await client.db("browser").collection("wins").countDocuments(),
+      3,
+    );
     assert.deepEqual(errors, []);
     console.log(
-      "Account, win sync, rank, history, postcard, sign-in and JSON restore passed.",
+      "Guest reload, signup, account merge, isolation, verified history, rank and postcard passed.",
     );
   } catch (e) {
     await shot("failure");

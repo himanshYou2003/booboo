@@ -1,6 +1,13 @@
 import { normalizePlayerName } from "../../../content/playerName";
 import React, { useState } from "react";
-import { View, Text, TextInput, Pressable } from "react-native";
+import {
+  Modal,
+  ActivityIndicator,
+  View,
+  Text,
+  TextInput,
+  Pressable,
+} from "react-native";
 import { Heading, ui, Go } from "../../../components/layout";
 import { Btn, s } from "../../../components/controls";
 import { t } from "../../../components/theme";
@@ -47,6 +54,30 @@ export function Auth({
   }
   return (
     <>
+      {busy && (
+        <Modal visible transparent onRequestClose={() => {}}>
+          <View
+            style={{
+              flex: 1,
+              backgroundColor: "#103c3266",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <View
+              style={{
+                padding: 24,
+                gap: 12,
+                borderRadius: 20,
+                backgroundColor: t.paper,
+              }}
+            >
+              <ActivityIndicator color={t.ink} />
+              <Text style={s.text}>Connecting your garden…</Text>
+            </View>
+          </View>
+        </Modal>
+      )}
       <Flower seed={signup ? 56 : 3} size={72} layer />
       <Heading
         label="BLOOM  /  ACCOUNT"
@@ -54,8 +85,8 @@ export function Auth({
       />
       <Text style={ui.small}>
         {signup
-          ? "Your companion uses this name in private. A separate garden name appears in the Top 50."
-          : "Sign in to restore your garden, scores and history. Your guest game stays separate."}
+          ? "Your guest progress moves to your new account. Your companion uses this name privately. A garden name appears in the Top 50."
+          : "Your guest progress will be combined with this account’s garden. Signing out starts a fresh guest game."}
       </Text>
       <View style={{ width: "100%", gap: 7 }}>
         {signup && (

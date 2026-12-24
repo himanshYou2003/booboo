@@ -67,7 +67,7 @@ const path = require("node:path");
   }
   try {
     await page.goto("http://localhost/");
-    await tap("Explore");
+    await tap("Adventure");
     for (const [title, hint] of [
       ["Daily Seed", "Complete seven days to grow a Weekly Bloom."],
       ["Butterfly trails", "Leave one flower on the butterfly."],
@@ -111,15 +111,28 @@ const path = require("node:path");
     await expectVisible(12);
     await tap("Jump to level");
     await shot("index");
+    await tap("Next meadows");
+    await page.getByText("Meadows 11–20", { exact: true }).waitFor();
+    await tap("Previous meadows");
+    await page.getByText("Meadows 1–10", { exact: true }).waitFor();
     await page.getByTestId("top-bar").getByLabel("Back").tap();
     await tap("Jump to level");
     await tap("Close map index");
     await jump(120);
-    await shot("last");
+    await shot("classic-120");
     await button("Level 121").scrollIntoViewIfNeeded();
     await wait(800);
     await expectVisible(121);
     await expectLocked(121, 2);
+    await jump(1000);
+    await shot("last");
+    await tap("Jump to level");
+    await page.getByText("Meadows 91–100", { exact: true }).waitFor();
+    await page.getByText("Levels 991–1000", { exact: true }).waitFor();
+    await tap("Endless");
+    await wait(650);
+    await expectVisible(1001);
+    await expectLocked(1001, 2);
     await tap("Go to 2");
     await wait(750);
     await expectVisible(2);
@@ -134,6 +147,10 @@ const path = require("node:path");
     await shot("far");
     assert((await page.locator('[aria-label^="Level "]').count()) < 130);
     await expectLocked(12345, 2);
+    await jump(4294968296);
+    await shot("last-endless");
+    assert.equal(await button("Level 4294968297").count(), 0);
+    await expectLocked(4294968296, 2);
     await wait(650);
     await page.reload();
     await tap("Level map");

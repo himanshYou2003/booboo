@@ -1,6 +1,7 @@
 import React from "react";
 import { View, useWindowDimensions } from "react-native";
-import Svg, {
+import { FlatSvg } from "../../../components/FlatSvg";
+import {
   Circle,
   Defs,
   G,
@@ -10,7 +11,7 @@ import Svg, {
   Stop,
 } from "react-native-svg";
 
-function Wildflowers({ right = false }: { right?: boolean }) {
+function wildflowers(right = false) {
   return (
     <G
       transform={right ? "translate(400 382) scale(-1 1)" : "translate(0 390)"}
@@ -63,7 +64,8 @@ export const Daybreak = React.memo(function Daybreak({
       pointerEvents="none"
       style={{ position: "absolute", width, height }}
     >
-      <Svg
+      <FlatSvg
+        cacheKey={`daybreak:${quiet}`}
         width={width}
         height={height}
         viewBox="0 0 400 800"
@@ -103,8 +105,8 @@ export const Daybreak = React.memo(function Daybreak({
             fill={"url(#" + id + "hills)"}
             d="M0 353C96 359 148 431 260 443H0ZM400 344C319 348 266 423 117 444H400Z"
           />
-          <Wildflowers />
-          <Wildflowers right />
+          {wildflowers()}
+          {wildflowers(true)}
           <Path
             fill={"url(#" + id + "meadow)"}
             d="M0 396C118 426 239 446 400 388V800H0Z"
@@ -119,7 +121,7 @@ export const Daybreak = React.memo(function Daybreak({
             d="M0 672Q67 736 249 800H0ZM400 646Q326 746 104 800H400Z"
           />
         </G>
-      </Svg>
+      </FlatSvg>
     </View>
   );
 });

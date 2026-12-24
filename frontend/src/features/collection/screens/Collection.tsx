@@ -1,106 +1,40 @@
+import { useSeedDay } from "../../../hooks/useSeedDay";
+import { released } from "../../../content/catalog";
+import { Pager } from "../../../components/Pager";
 import React, { useState, useRef } from "react";
 import {
   Text,
   View,
-  Platform,
   StyleSheet,
   Pressable,
   useWindowDimensions,
 } from "react-native";
 import Svg, { G, Path, Circle } from "react-native-svg";
-import * as Clipboard from "expo-clipboard";
+import { ShareButton } from "../../together/ShareButton";
+import { challenge } from "../../together/invite";
 import { Puzzle } from "../../../content/catalog";
 import { Save, Bloom } from "../../../progress/game";
-import { parseSave, fromKey } from "../../../progress/files";
-import { postcard, exportFile, importFile } from "../../../platform/share";
+import { fromKey } from "../../../progress/files";
+import { postcard } from "../../../platform/share";
 import { Heading, ui } from "../../../components/layout";
 import { s, Btn } from "../../../components/controls";
 import { name, Flower } from "../../../components/art";
 import { t } from "../../../components/theme";
 import { label } from "../../../engine/puzzle";
 export type Selection = { p: Puzzle; b: Bloom };
-export function Files({
-  save,
-  restore,
-}: {
-  save: Save;
-  restore: (s: Save) => void;
-}) {
-  const [pending, review] = useState<Save>(),
-    [message, say] = useState("");
-  async function read() {
-    try {
-      const text = await importFile();
-      if (!text) return;
-      const data = parseSave(text);
-      review(data);
-      say(
-        JSON.parse(text).records
-          ? ""
-          : "Legacy import restores Classic progress. Missing routes are reconstructed. Original designs and other modes may differ.",
-      );
-    } catch {
-      say("Could not read this backup. Your garden is unchanged.");
-    }
-  }
-  return (
-    <>
-      <Heading label="Local storage" title="Save files" />
-      <Text style={s.text}>
-        Keep a copy of your puzzles, flowers and settings. Account keys,
-        rankings and score history stay separate.
-      </Text>
-      <Btn
-        title="Export save"
-        icon="share"
-        active
-        action={() =>
-          exportFile(JSON.stringify(save)).catch(() =>
-            say("Export unavailable."),
-          )
-        }
-      />
-      {pending ? (
-        <>
-          <Text style={s.text}>
-            Replace this game with {pending.order.length} planted flowers and{" "}
-            {Object.keys(pending.runs).length} unfinished puzzles? Linked
-            backups will update too.
-          </Text>
-          <Btn title="Confirm restore" active action={() => restore(pending)} />
-          <Btn
-            title="Cancel"
-            action={() => {
-              review(undefined);
-              say("");
-            }}
-          />
-        </>
-      ) : (
-        <Btn title="Restore save" action={read} />
-      )}
-      {!!message && <Text style={ui.small}>{message}</Text>}
-    </>
-  );
-}
-export function Challenge({ p }: { p: Puzzle }) {
-  const [caption, set] = useState("Copy challenge link");
+export function Challenge({ p, b }: Selection) {
   if (!["classic", "trail", "daily"].includes(p.mode)) return null;
-  const url =
-    (Platform.OS === "web"
-      ? window.location.origin + window.location.pathname
-      : process.env.EXPO_PUBLIC_SHARE_URL || "bloom://play") +
-    "?puzzle=" +
-    encodeURIComponent(p.key);
   return (
-    <Btn
-      title={caption}
-      icon="share"
-      action={() =>
-        Clipboard.setStringAsync(url)
-          .then((ok) => set(ok ? "Link copied" : "Clipboard unavailable"))
-          .catch(() => set("Clipboard unavailable"))
+    <ShareButton
+      title="Grow together"
+      caption={
+        "I grew " +
+        name(b.seed) +
+        " in " +
+        b.path.length +
+        " moves. Grow a flower with me!"
       }
+      query={challenge(p, b)}
     />
   );
 }
@@ -220,7 +154,7 @@ export function Details({
         ))}
       </View>
       <Btn title="Postcard" active action={card} />
-      <Challenge p={p} />
+      <Challenge p={p} b={b} />
       <Btn title="Replay level" action={() => start(p)} />
     </>
   );
@@ -233,7 +167,14 @@ export function Album({
   show: (s: Selection) => void;
 }) {
   const [page, turn] = useState(0);
-  const entries = Object.entries(save.records).reverse();
+  const day = useSeedDay();
+  const entries = React.useMemo(
+    () =>
+      Object.entries(save.records)
+        .filter(([key]) => released(key, day))
+        .reverse(),
+    [save.records, day],
+  );
   return (
     <>
       <Heading label="Flower library" title="My collection" />
@@ -266,18 +207,7 @@ export function Album({
         })}
       </View>
       {entries.length > 20 && (
-        <View style={s.row}>
-          <Btn
-            title="Previous"
-            disabled={!page}
-            action={() => turn(page - 1)}
-          />
-          <Btn
-            title="Next"
-            disabled={(page + 1) * 20 >= entries.length}
-            action={() => turn(page + 1)}
-          />
-        </View>
+        <Pager page={page} pages={Math.ceil(entries.length / 20)} turn={turn} />
       )}
     </>
   );

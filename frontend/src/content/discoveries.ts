@@ -1,0 +1,17 @@
+export const goals = [
+  [1, "Butterfly melodies"],
+  [2, "Cross two plants"],
+  [3, "Moonlight & visitors"],
+  [5, "Secret Garden & Play garden"],
+  [10, "Fireflies"],
+  [20, "Shooting stars"],
+  [30, "Lower octave"],
+  [40, "Drifting petals"],
+  [50, "Aurora"],
+  [60, "Meadow finale"],
+  [100, "Centennial bloom"],
+  [250, "Orchard keeper"],
+  [500, "Valley keeper"],
+  [750, "Summit keeper"],
+  [1000, "Master gardener"],
+] as const;

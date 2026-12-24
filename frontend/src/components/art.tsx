@@ -1,3 +1,4 @@
+import { FlatSvg } from "./FlatSvg";
 import { t } from "./theme";
 import React from "react";
 import Svg, {
@@ -66,7 +67,7 @@ export function Flower({
   ][kind];
   const petals = (inner = false) =>
     Array.from({ length: count }, (_, i) => (
-      <G key={i} rotation={(360 * i) / count}>
+      <G key={i} transform={`rotate(${(360 * i) / count})`}>
         <Path
           d={petal}
           fill={"url(#" + id + (inner ? "inner" : "") + ")"}
@@ -78,7 +79,13 @@ export function Flower({
       </G>
     ));
   return (
-    <Svg width={size} height={size} viewBox="-52 -52 104 104">
+    <FlatSvg
+      sprite
+      cacheKey={"flower:" + seed + ":" + layer}
+      width={size}
+      height={size}
+      viewBox="-52 -52 104 104"
+    >
       <Defs>
         <LinearGradient id={id} x1="0%" y1="0%" x2="0%" y2="100%">
           <Stop offset="0" stopColor={tip} />
@@ -92,10 +99,12 @@ export function Flower({
         </LinearGradient>
       </Defs>
       <Ellipse cy={6} rx={43} ry={44} fill="#743517" opacity={0.1} />
-      <G rotation={seed % 39}>
+      <G transform={`rotate(${seed % 39})`}>
         {petals()}
         {layer && (
-          <G rotation={180 / count} scale={0.58 + ((seed >>> 16) % 15) / 100}>
+          <G
+            transform={`rotate(${180 / count}) scale(${0.58 + ((seed >>> 16) % 15) / 100})`}
+          >
             {petals(true)}
           </G>
         )}
@@ -116,7 +125,7 @@ export function Flower({
           fill="#fff6b4"
         />
       ))}
-    </Svg>
+    </FlatSvg>
   );
 }
 export function Butterfly({

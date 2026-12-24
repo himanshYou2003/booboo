@@ -1,12 +1,9 @@
 import { createStore, useStore } from "zustand";
 import type { Dispatch, SetStateAction } from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { localKey, readLocal, writeLocal } from "./local";
 import { useState, useEffect } from "react";
 import { resumeUnlocked } from "../progress/levels";
 import { initial, Save } from "../progress/game";
-export const localKey = (name?: string) =>
-  name ? "bloom.save." + name : "bloom.native.1";
-let writes = Promise.resolve();
 export function useProgress(name?: string) {
   const key = localKey(name);
   // Each mounted player owns an isolated store, including during account switches.
@@ -27,8 +24,7 @@ export function useProgress(name?: string) {
   const [ready, loaded] = useState(false),
     [error, fail] = useState(false);
   useEffect(() => {
-    writes
-      .then(() => AsyncStorage.getItem(key))
+    readLocal(key)
       .then((raw) => {
         if (raw) {
           const data = JSON.parse(raw);
@@ -40,10 +36,7 @@ export function useProgress(name?: string) {
       .catch(() => fail(true));
   }, [key, set]);
   useEffect(() => {
-    if (ready)
-      writes = writes
-        .then(() => AsyncStorage.setItem(key, JSON.stringify(save)))
-        .catch(() => fail(true));
+    if (ready) void writeLocal(key, save).catch(() => fail(true));
   }, [save, ready]);
   return { save, set, ready, error };
 }

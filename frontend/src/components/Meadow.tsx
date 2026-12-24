@@ -1,6 +1,7 @@
 import React from "react";
 import { View, useWindowDimensions } from "react-native";
-import Svg, {
+import { FlatSvg } from "./FlatSvg";
+import {
   Defs,
   LinearGradient,
   Stop,
@@ -15,7 +16,7 @@ export function Meadow({ night }: { night: boolean }) {
   const id = "sky" + React.useId().replace(/[^a-z0-9]/gi, "");
   return (
     <View pointerEvents="none" style={{ position: "absolute", inset: 0 }}>
-      <Svg width={w} height={h}>
+      <FlatSvg cacheKey={`meadow:${night}`} width={w} height={h}>
         <Defs>
           <LinearGradient id={id} x2="0%" y2="100%">
             <Stop offset={0} stopColor={night ? "#142449" : "#c6ede2"} />
@@ -35,12 +36,11 @@ export function Meadow({ night }: { night: boolean }) {
           opacity={0.12}
         />
         {[0, w].map((x) => (
-          <G key={x} x={x} scaleX={x ? -1 : 1}>
+          <G key={x} transform={`translate(${x} 0) scale(${x ? -1 : 1} 1)`}>
             {Array.from({ length: 12 }, (_, i) => (
               <G
                 key={i}
-                x={(i * 59) % Math.max(18, (w - 470) / 2)}
-                y={(h * (i + 0.4)) / 13}
+                transform={`translate(${(i * 59) % Math.max(18, (w - 470) / 2)} ${(h * (i + 0.4)) / 13})`}
                 opacity={0.44}
               >
                 {i % 3 === 1 ? (
@@ -61,7 +61,7 @@ export function Meadow({ night }: { night: boolean }) {
             ))}
           </G>
         ))}
-      </Svg>
+      </FlatSvg>
     </View>
   );
 }

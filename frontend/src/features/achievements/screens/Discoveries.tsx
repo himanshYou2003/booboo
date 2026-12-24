@@ -1,29 +1,69 @@
+import { Pager } from "../../../components/Pager";
 import React from "react";
 import { View, Text } from "react-native";
 import { campaign, meadow } from "../../../content/catalog";
 import { Heading, ui } from "../../../components/layout";
-import { s } from "../../../components/controls";
+import { Btn, s } from "../../../components/controls";
 import { Flower } from "../../../components/art";
 import { t } from "../../../components/theme";
-export const goals = [
-  [1, "Butterfly melodies"],
-  [2, "Cross two plants"],
-  [3, "Moonlight & visitors"],
-  [5, "Secret Garden & Play garden"],
-  [10, "Fireflies"],
-  [20, "Shooting stars"],
-  [30, "Lower octave"],
-  [40, "Drifting petals"],
-  [50, "Aurora"],
-  [60, "Meadow finale"],
-] as const;
-export function Discoveries({ n }: { n: number }) {
+import { goals } from "../../../content/discoveries";
+import type { ScreenProps } from "../../../hooks/useGame";
+import { meadowMastery } from "../../../progress/mastery";
+export function Discoveries({
+  save,
+  start,
+}: Pick<ScreenProps, "save" | "start">) {
+  const n = save.order.length;
+  const current =
+    save.current.mode === "classic" ? save.current.i : (save.order[n - 1] ?? 0);
+  const [section, select] = React.useState(Math.floor(current / 10));
+  const { levels, gold, replay } = meadowMastery(save.records, section);
+  const next = levels.at(-1)!.p.i + 1;
+  const last = Math.floor(Math.max(current, ...save.order) / 10);
   return (
     <>
       <Heading
         title="Discoveries"
         label={n + " / " + campaign.length + " planted"}
       />
+      <View style={s.panel}>
+        <Text style={ui.lead}>Meadow mastery · {gold}/10 gold</Text>
+        <Text style={s.text}>{meadow(section)}</Text>
+        {last > 0 && <Pager page={section} pages={last + 1} turn={select} />}
+        <View style={[s.row, { gap: 4 }]}>
+          {levels.map(({ p, best, gold }) => (
+            <View
+              key={p.key}
+              accessible
+              accessibilityLabel={
+                p.title + (gold ? ", gold" : best ? ", planted" : ", unplayed")
+              }
+              style={{
+                width: 19,
+                height: 23,
+                borderTopLeftRadius: 17,
+                borderBottomRightRadius: 17,
+                borderWidth: 1,
+                borderColor: t.ink,
+                backgroundColor: gold ? t.gold : best ? "#67bd91" : t.paper,
+              }}
+            />
+          ))}
+        </View>
+        <Text style={ui.small}>
+          Levels {next - 9}–{next} ·{" "}
+          {gold === levels.length
+            ? "Meadow mastered!"
+            : "Earn a gold petal for each shortest route."}
+        </Text>
+        {replay && (
+          <Btn
+            icon="restart"
+            title={"Replay " + replay.p.title + " · Gold in " + replay.par}
+            action={() => start(replay.p)}
+          />
+        )}
+      </View>
       {goals.map(([count, title]) => (
         <View
           key={count}

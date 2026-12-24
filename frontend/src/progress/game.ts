@@ -1,3 +1,5 @@
+import type { World } from "./world";
+import { peakMerge, variety } from "../engine/fusion";
 import type { CompanionId } from "../content/companions";
 import { matches, move, points, won } from "../engine/puzzle";
 import { campaign, Puzzle, weekDays } from "../content/catalog";
@@ -6,6 +8,7 @@ export type Bloom = Run & { seed: number };
 export type RecordEntry = { best: number; flowers: Bloom[] };
 export type Save = {
   version: 1;
+  world?: World;
   current: Puzzle;
   order: number[];
   records: Record<string, RecordEntry>;
@@ -87,6 +90,14 @@ export function update(save: Save, run: Run): Save {
     runs,
     order: p.mode === "classic" && !old ? [...save.order, p.i] : save.order,
     records: { ...save.records, [p.key]: entry },
+    world: {
+      ...save.world,
+      peak: Math.max(save.world?.peak ?? 0, peakMerge(p.board, run.path)),
+      species: [
+        ...new Set([...(save.world?.species ?? []), variety(bloom.seed)]),
+      ],
+      ...(entry.flowers.length > 1 ? { alternate: true } : {}),
+    },
   };
 }
 export function nextClassic(save: Save) {

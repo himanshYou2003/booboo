@@ -4,10 +4,10 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { Save } from "../progress/game";
 import { endpoint } from "../config/environment";
 export { endpoint };
-const guestKey = "bloom.backup.v1";
+
 export type Link = { token: string; revision: number };
 export type Snapshot = { save: Save; revision: number; updatedAt: string };
-export async function loadLink(key = guestKey): Promise<Link | null> {
+export async function loadLink(key: string): Promise<Link | null> {
   const raw =
     Platform.OS === "web"
       ? await AsyncStorage.getItem(key)
@@ -18,7 +18,7 @@ export async function loadLink(key = guestKey): Promise<Link | null> {
     ? { token: data.token, revision: data.revision }
     : null;
 }
-export async function storeLink(link: Link | null, key = guestKey) {
+export async function storeLink(link: Link | null, key: string) {
   const data = JSON.stringify({ ...link, endpoint });
   if (Platform.OS === "web")
     return link
@@ -54,18 +54,16 @@ export async function request<T>(
     if (!response.ok)
       throw new Error(
         response.status === 401
-          ? "Check your backup key."
+          ? "Session expired. Sign out and sign in again to sync."
           : response.status === 413
-            ? "Backup size limit reached."
-            : "Backup unavailable. Check the API and retry.",
+            ? "Account storage limit reached."
+            : "Saved locally. Sync will retry automatically.",
       );
     return await response.json();
   } finally {
     clearTimeout(timeout);
   }
 }
-export const createBackup = (save: Save) =>
-  request<Snapshot & { token: string }>("players", "POST", undefined, { save });
 export const readBackup = (token: string) =>
   request<Snapshot>("me", "GET", token);
 export const pushBackup = (link: Link, save: Save) =>

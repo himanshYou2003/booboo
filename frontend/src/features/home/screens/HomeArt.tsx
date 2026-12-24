@@ -10,40 +10,41 @@ import Svg, {
 
 export function ScoreRibbon() {
   return (
-    <Svg
-      width="100%"
-      height="100%"
-      style={StyleSheet.absoluteFill}
-      viewBox="0 0 360 70"
-      preserveAspectRatio="none"
-    >
-      <Defs>
-        <LinearGradient id="gardenRibbon" x2="0%" y2="100%">
-          <Stop stopColor="#207460" />
-          <Stop offset=".52" stopColor="#125542" />
-          <Stop offset="1" stopColor="#093b32" />
-        </LinearGradient>
-      </Defs>
-      <Path
-        d="M26 16L1 12L10 38L1 61L31 68H329L359 61L350 38L359 12L334 16Z"
-        stroke="#114637"
-        strokeWidth="2"
-        fill="#1f7961"
-      />
-      <Path d="M15 58L31 68V50H329V68L345 58" fill="#082f27" />
-      <Path
-        d="M15 6Q180 -3 345 6V61Q180 70 15 61Z"
-        stroke="#133d2b"
-        strokeWidth="4"
-        fill="url(#gardenRibbon)"
-      />
-      <Path
-        d="M16 6Q180 -3 344 6V60Q180 69 16 60Z"
-        stroke="#ffe19a"
-        strokeWidth="1.6"
-        fill="none"
-      />
-    </Svg>
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+      <Svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 360 70"
+        preserveAspectRatio="none"
+      >
+        <Defs>
+          <LinearGradient id="gardenRibbon" x2="0%" y2="100%">
+            <Stop stopColor="#207460" />
+            <Stop offset={0.52} stopColor="#125542" />
+            <Stop offset="1" stopColor="#093b32" />
+          </LinearGradient>
+        </Defs>
+        <Path
+          d="M26 16L1 12L10 38L1 61L31 68H329L359 61L350 38L359 12L334 16Z"
+          stroke="#114637"
+          strokeWidth="2"
+          fill="#1f7961"
+        />
+        <Path d="M15 58L31 68V50H329V68L345 58" fill="#082f27" />
+        <Path
+          d="M15 6Q180 -3 345 6V61Q180 70 15 61Z"
+          stroke="#133d2b"
+          strokeWidth="4"
+          fill="url(#gardenRibbon)"
+        />
+        <Path
+          d="M16 6Q180 -3 344 6V60Q180 69 16 60Z"
+          stroke="#ffe19a"
+          strokeWidth="1.6"
+          fill="none"
+        />
+      </Svg>
+    </View>
   );
 }
 
@@ -65,7 +66,7 @@ export function PlayFinish() {
         <Defs>
           <LinearGradient id="playGold" x2="0%" y2="100%">
             <Stop stopColor="#fff7a8" />
-            <Stop offset=".42" stopColor="#ffda56" />
+            <Stop offset={0.42} stopColor="#ffda56" />
             <Stop offset="1" stopColor="#ffa72d" />
           </LinearGradient>
         </Defs>
@@ -73,7 +74,7 @@ export function PlayFinish() {
         <Path
           d="M10 18Q20 3 40 4H260Q280 4 290 18Q260 8 150 10Q40 8 10 18"
           fill="#fffcec"
-          opacity=".75"
+          opacity={0.75}
         />
         <Ellipse
           cx="20"

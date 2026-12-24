@@ -13,6 +13,7 @@ import {
   Linking,
   Platform,
 } from "react-native";
+import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Daybreak } from "../features/gameplay/components/Daybreak";
 import { Valley } from "../features/gameplay/components/Valley";
@@ -28,11 +29,16 @@ import { s } from "../components/controls";
 import { Screen, Dock } from "../components/layout";
 import { t } from "../components/theme";
 import { Puzzle } from "../content/catalog";
-import { fromKey } from "../progress/files";
+import { TogetherInbox } from "../features/together/Together";
+import { recordMetric } from "../progress/metrics";
+import { invitation } from "../features/together/invite";
 import {
   NavigationContainer,
   useNavigationContainerRef,
-  useIsFocused,
+  StackRouter,
+  StackActions,
+  type NavigationAction,
+  useNavigationBuilder,
   CommonActions,
 } from "@react-navigation/native";
 import {
@@ -49,32 +55,40 @@ const Context = React.createContext<GameState | null>(null);
 export function GameNavigator(props: PlayerProps) {
   const state = useGame(props);
   const nav = useNavigationContainerRef<Routes>();
-  const { ready, set } = state;
-  const latestSave = React.useRef(state.save);
-  latestSave.current = state.save;
+  const { ready } = state;
+  const { receive } = state;
+  const planted = React.useRef(state.save.order.length);
+  planted.current = state.save.order.length;
   useEffect(() => {
     if (!ready) return;
+    let alive = true;
     function handle(url: string | null) {
-      try {
-        if (!url) return;
-        const key = new URL(url).searchParams.get("puzzle");
-        if (key && /^(classic|daily|trail)\//.test(key)) {
-          if (!nav.isReady()) return;
-          const current = fromKey(key);
-          const allowed = canPlay(latestSave.current, current);
-          if (allowed) set((prev) => ({ ...prev, current }));
-          nav.resetRoot({
-            index: 1,
-            routes: [{ name: "home" }, { name: allowed ? "game" : "classic" }],
-          });
-        }
-      } catch {}
+      if (!url || !alive || !nav.isReady()) return;
+      const data = invitation(url);
+      if (!data) return;
+      if (data.kind === "puzzle") {
+        recordMetric("challengeOpen");
+        if (!planted.current) recordMetric("invitedStart");
+      }
+      receive(data);
+      nav.resetRoot({
+        index: 1,
+        routes: [
+          { name: "home" },
+          { name: data.kind === "music" ? "symphony" : "together" },
+        ],
+      });
+      if (Platform.OS === "web")
+        window.history.replaceState(null, "", window.location.pathname);
     }
     if (Platform.OS === "web") handle(window.location.href);
     else Linking.getInitialURL().then(handle);
     const sub = Linking.addEventListener("url", (e) => handle(e.url));
-    return () => sub.remove();
-  }, [ready, nav, set]);
+    return () => {
+      alive = false;
+      sub.remove();
+    };
+  }, [ready, nav, receive]);
   if (!state.ready)
     return state.error ? (
       <Text>Local game unavailable. Save left untouched.</Text>
@@ -88,58 +102,106 @@ export function GameNavigator(props: PlayerProps) {
         id={state.save.companion}
       >
         <NavigationContainer ref={nav}>
-          <Stack.Navigator
-            initialRouteName="home"
-            screenOptions={{ headerShown: false, animation: "none" }}
-          >
-            {screens.map((name) => (
-              <Stack.Screen key={name} name={name} component={Scene} />
-            ))}
-          </Stack.Navigator>
+          <TogetherInbox save={state.save} set={state.set}>
+            <GameStack />
+          </TogetherInbox>
         </NavigationContainer>
       </CompanionSession>
     </Context.Provider>
   );
 }
+// Keep React Navigation's history and hardware back handling. Render the
+// active route in one persistent host so blur and focus cannot leave an
+// empty native screen between them, even during a multi-route reset.
+const GameStack = React.memo(function GameStack() {
+  const { state, descriptors, render, navigation } = useNavigationBuilder(
+    StackRouter,
+    {
+      initialRouteName: "home",
+      children: screens.map((name) => (
+        <Stack.Screen key={name} name={name} component={Scene} />
+      )),
+    },
+  );
+  const current = state.routes[state.index];
+  const screen = current.name as Screen;
+  const { width } = useWindowDimensions();
+  const w = Math.min(width - 2 * t.spacing.gutter, t.spacing.panel);
+  return render(
+    <View style={{ flex: 1 }}>
+      <View style={{ flex: 1 }}>{descriptors[current.key].render()}</View>
+      <Dock
+        width={w}
+        screen={screen}
+        go={(q) =>
+          switchScreen(
+            screen,
+            q,
+            navigation.dispatch,
+            state.routes.map((r) => r.name),
+          )
+        }
+      />
+    </View>,
+  );
+});
+
+function switchScreen(
+  screen: Screen,
+  q: Screen,
+  dispatch: (action: NavigationAction) => void,
+  names: string[],
+) {
+  if (q === screen) return;
+  if (q === "home") {
+    dispatch(CommonActions.reset({ index: 0, routes: [{ name: "home" }] }));
+  } else if (q === "game") {
+    // A new puzzle supersedes previous boards, but keeps its launch screen.
+
+    const latestMap = names.lastIndexOf("classic");
+    const history = names.filter(
+      (name, i) =>
+        name !== "game" &&
+        name !== "win" &&
+        (name !== "classic" || i === latestMap),
+    );
+    dispatch(
+      CommonActions.reset({
+        index: history.length,
+        routes: [...history.map((name) => ({ name })), { name: "game" }],
+      }),
+    );
+  } else if (q === "help" || q === "win" || q === "classic") {
+    dispatch(StackActions.push(q));
+  } else dispatch(CommonActions.navigate(q, undefined, { pop: true }));
+}
+
 type RouteProps = NativeStackScreenProps<Routes, Screen>;
 function Scene(props: RouteProps) {
-  const focused = useIsFocused();
   const { save } = React.useContext(Context)!;
-  return focused ? (
+  return (
     <ScreenDialogue screen={props.route.name} save={save}>
       <ActiveScreen {...props} />
     </ScreenDialogue>
-  ) : null;
+  );
 }
 function ActiveScreen({ navigation, route }: RouteProps) {
   const state = React.useContext(Context)!;
   const { save, set, error, user, show, journal, reduced } = state;
   const { width, height } = useWindowDimensions();
   const screen = route.name;
+  useEffect(() => {
+    if (screen === "living") recordMetric("garden");
+  }, [screen]);
   const scroll = React.useRef<ScrollView>(null);
   const [directory, toggleDirectory] = React.useState(false);
   function go(q: Screen) {
-    if (q === screen) return;
-    if (q === "home") {
-      navigation.reset({ index: 0, routes: [{ name: "home" }] });
-    } else if (q === "game") {
-      // A new puzzle supersedes previous boards, but keeps its launch screen.
-      const names = navigation.getState().routes.map((r) => r.name);
-      const latestMap = names.lastIndexOf("classic");
-      const history = names.filter(
-        (name, i) =>
-          name !== "game" &&
-          name !== "win" &&
-          (name !== "classic" || i === latestMap),
-      );
-      navigation.reset({
-        index: history.length,
-        routes: [...history.map((name) => ({ name })), { name: "game" }],
-      });
-    } else if (q === "help" || q === "win" || q === "classic") {
-      navigation.push(q);
-    } else
-      navigation.dispatch(CommonActions.navigate(q, undefined, { pop: true }));
+    switchScreen(
+      screen,
+      q,
+      navigation.dispatch,
+      navigation.getState().routes.map((r) => r.name),
+    );
   }
   const back = () =>
     directory
@@ -148,6 +210,8 @@ function ActiveScreen({ navigation, route }: RouteProps) {
         ? navigation.goBack()
         : go("home");
   function start(q: Puzzle) {
+    if (save.records[q.key]) recordMetric("replay");
+    state.receive(undefined);
     if (!canPlay(save, q)) return go("classic");
     set((prev) =>
       prev.current.key === q.key ? prev : { ...prev, current: q },
@@ -166,11 +230,18 @@ function ActiveScreen({ navigation, route }: RouteProps) {
     home = screen === "home";
   const w = Math.min(width - 2 * t.spacing.gutter, t.spacing.panel);
   const gap = height < 740 ? t.spacing.compact : t.spacing.regular;
-  const roaming = save.pip && !home && !game && !win && screen !== "classic";
+  const roaming =
+    save.pip &&
+    !home &&
+    !game &&
+    !win &&
+    screen !== "classic" &&
+    screen !== "living";
   const Panel =
     screen === "classic" || home || game || treasures ? null : panels[screen];
-  return (
+  const content = (
     <View
+      testID="active-screen"
       style={{
         flex: 1,
         backgroundColor: screen === "classic" ? t.paper : "#e7f6d3",
@@ -269,7 +340,19 @@ function ActiveScreen({ navigation, route }: RouteProps) {
           )}
         </SafeAreaView>
       )}
-      <Dock width={w} screen={screen} go={go} />
     </View>
   );
+  if (Platform.OS !== "ios") return content;
+
+  const edgeBack = Gesture.Pan()
+    .enabled(directory || navigation.canGoBack())
+    .hitSlop({ left: 0, width: 20 })
+    .activeOffsetX(12)
+    .failOffsetY([-15, 15])
+    .runOnJS(true)
+    .onEnd(({ translationX, velocityX }) => {
+      if (navigation.isFocused() && (translationX > 75 || velocityX > 550))
+        back();
+    });
+  return <GestureDetector gesture={edgeBack}>{content}</GestureDetector>;
 }

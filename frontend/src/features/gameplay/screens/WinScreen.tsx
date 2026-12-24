@@ -18,17 +18,25 @@ import { DOCK_HEIGHT } from "../../../components/layout";
 import { TOP_BAR_HEIGHT } from "../../../components/TopBar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
-import { label, solver } from "../../../engine/puzzle";
-import { trails } from "../../../content/catalog";
+
+import { usePlayer } from "../../symphony/Symphony";
+import { DailyCommunity } from "../../community/Community";
+import { mix } from "../../../progress/game";
+import { milestones } from "../../living/landscape";
+import { useSeedDay } from "../../../hooks/useSeedDay";
+import { trails, meadow, weekDays } from "../../../content/catalog";
 import {
   levelNumber,
   playerLevel,
   openLevel,
 } from "../../levelMap/utils/trail";
-import { score } from "../../../progress/score";
+import { fusionIndex, fusions, peakMerge } from "../../../engine/fusion";
+import { meadowMastery } from "../../../progress/mastery";
+import { score, shortestMoves } from "../../../progress/score";
 import type { ScreenProps } from "../../../hooks/useGame";
 export function WinScreen({
   save,
+  set,
   user,
   go,
   start,
@@ -37,7 +45,7 @@ export function WinScreen({
   reduced,
 }: Pick<
   ScreenProps,
-  "save" | "user" | "go" | "start" | "details" | "journal" | "reduced"
+  "save" | "set" | "user" | "go" | "start" | "details" | "journal" | "reduced"
 >) {
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -46,15 +54,41 @@ export function WinScreen({
   const compact = available < 686;
   const w = Math.min(width - 28, 470);
   const p = save.current;
+  const day = useSeedDay();
+  const player = usePlayer();
   const b = save.records[p.key]?.flowers[0];
   if (!b) return <Btn title="Back to puzzle" action={() => start(p)} />;
-  const shortest = solver(p.target)(p.board).cost;
+  const pitch = (path: number[]) =>
+    path.map((c) => (c % 5) + (c < 10 ? 5 : 0)).join("");
+  const other = save.records[p.key].flowers.find(
+    (f) => pitch(f.path) !== pitch(b.path),
+  );
+  const milestone =
+    p.mode === "classic" && save.order.length === p.i + 1
+      ? milestones.find(([n]) => n === save.order.length)
+      : undefined;
+  const shortest = shortestMoves(p);
+  const power = peakMerge(p.board, b.path);
+  const canShare = ["classic", "daily", "trail"].includes(p.mode);
+  const section = Math.floor(p.i / 10);
+  const mastery =
+    p.mode === "classic" ? meadowMastery(save.records, section) : undefined;
+  const daily = p.mode === "daily" || p.mode === "weekly";
+  const planted =
+    p.mode === "daily"
+      ? weekDays(Math.floor(p.i / 7)).filter(
+          (q) => q.i <= day && save.records[q.key],
+        ).length
+      : 0;
+  const unlock = section === 0 ? 5 : (section + 1) * 10;
   const numbered = p.mode === "classic" || p.mode === "endless";
   const nextTitle = numbered
     ? "Play level " + playerLevel(save)
     : p.mode === "trail"
       ? "Next trail"
-      : "Explore";
+      : daily
+        ? "Daily Seed"
+        : "Adventure";
   const advance = () =>
     numbered
       ? start(openLevel(playerLevel(save)))
@@ -64,7 +98,7 @@ export function WinScreen({
               (trails.findIndex((v) => v.key === p.key) + 1) % trails.length
             ],
           )
-        : go("explore");
+        : go(daily ? "daily" : "explore");
   const level =
     p.mode === "endless"
       ? "Level " + levelNumber(p) + " · " + p.title
@@ -75,11 +109,25 @@ export function WinScreen({
   ];
   actions.push(
     ["restart", "Play again", () => start(p)],
-    ["cup", "Top 50", () => go("ranking")],
+    ["sound", "Melody", () => go("symphony")],
+    canShare
+      ? ["share", "Together", () => go("together")]
+      : ["garden", "Garden", () => go("living")],
   );
+  const firstCross =
+    p.mode === "classic" &&
+    save.order.length === 2 &&
+    !save.crosses.length &&
+    !!save.records["classic/0"] &&
+    !!save.records["classic/1"];
+  const extra = Number(!!other) + Number(!!milestone) + Number(firstCross);
   const awardHeight = Math.max(
     125,
-    Math.min(available - 436 - (save.pip ? 38 : 0), 260, w * 0.63),
+    Math.min(
+      available - extra * 66 - (mastery ? 462 : 436) - (save.pip ? 38 : 0),
+      260,
+      w * 0.63,
+    ),
   );
   return (
     <View
@@ -144,7 +192,13 @@ export function WinScreen({
         </Text>
       </View>
       <View style={{ width: w }}>
-        <Prize seed={b.seed} width={w} height={awardHeight} reduced={reduced} />
+        <Prize
+          power={power}
+          seed={b.seed}
+          width={w}
+          height={awardHeight}
+          reduced={reduced}
+        />
         {save.pip && (
           <View
             style={{
@@ -189,23 +243,42 @@ export function WinScreen({
           {b.guided ? " · Guided" : ""}
         </Text>
         <Text style={[styles.note, { letterSpacing: 1.1 }]}>
-          {b.path.map(label).join(" → ")}
+          {fusions[fusionIndex(power)]} · {power} flowers
         </Text>
       </View>
       <View
         style={{ width: "100%", alignItems: "center", gap: compact ? 8 : 14 }}
       >
-        <Text style={[styles.note, { color: "#17603d", fontSize: 15 }]}>
-          {p.mode === "classic"
-            ? save.order.length +
-              " planted · " +
-              (save.order.length < 5
-                ? 5 - save.order.length + " more to Secret Garden"
-                : "Secret Garden unlocked")
-            : p.mode === "secret" || p.mode === "weekly"
-              ? "Hybrid added to Treasures"
-              : p.title + " saved"}
-        </Text>
+        {mastery ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityHint="View meadow mastery and discoveries"
+            onPress={() => go("discoveries")}
+            style={{ minHeight: 44, justifyContent: "center" }}
+          >
+            <Text style={[styles.copy, { fontSize: 15 }]}>
+              {meadow(section)} · {mastery.gold}/10 gold ›
+            </Text>
+            <Text style={styles.note}>
+              {save.order.length < unlock
+                ? unlock -
+                  save.order.length +
+                  " more to Secret Garden " +
+                  (section + 1)
+                : "Secret Garden " + (section + 1) + " unlocked"}
+            </Text>
+          </Pressable>
+        ) : (
+          <Text style={styles.note}>
+            {p.mode === "daily"
+              ? planted === 7
+                ? "Weekly Bloom unlocked"
+                : planted + "/7 planted · Weekly Bloom"
+              : p.mode === "secret" || p.mode === "weekly"
+                ? "Hybrid added to Treasures"
+                : p.title + " saved"}
+          </Text>
+        )}
         {user && (
           <Text style={styles.note}>
             {journal.error
@@ -260,13 +333,82 @@ export function WinScreen({
           >
             <Icon icon={icon} color={ink} size={23} />
             <Text
-              style={[styles.note, { color: ink, fontSize: w < 340 ? 11 : 13 }]}
+              style={[styles.note, { color: ink, fontSize: w < 350 ? 10 : 12 }]}
             >
               {title}
             </Text>
           </Pressable>
         ))}
       </View>
+      {other && (
+        <Btn
+          title={
+            player.step >= 0
+              ? "Stop duet"
+              : "Second melody discovered · Play duet"
+          }
+          icon="sound"
+          action={() =>
+            player.step >= 0
+              ? player.stop()
+              : player.perform([b.path, other.path], true)
+          }
+        />
+      )}
+      {milestone && (
+        <Btn
+          title={milestone[1] + " · Visit my garden"}
+          icon="garden"
+          action={() => go("living")}
+        />
+      )}
+      {firstCross && (
+        <Btn
+          title="Cross your first two flowers"
+          icon="garden"
+          action={() => {
+            set((prev) => {
+              if (
+                prev.crosses.length ||
+                !prev.records["classic/0"] ||
+                !prev.records["classic/1"]
+              )
+                return prev;
+              const seed = mix(
+                prev.records["classic/0"].flowers[0].seed,
+                prev.records["classic/1"].flowers[0].seed,
+              );
+              return {
+                ...prev,
+                crosses: [seed],
+                world: {
+                  ...prev.world,
+                  slots: [
+                    seed,
+                    ...(prev.world?.slots ?? []).filter((x) => x !== seed),
+                  ].slice(0, 5),
+                },
+              };
+            });
+            go("living");
+          }}
+        />
+      )}
+      {p.mode === "classic" && p.i === 4 && save.order.length === 5 && (
+        <Btn
+          title="Grow a flower with a friend"
+          icon="share"
+          action={() => go("together")}
+        />
+      )}
+      {p.mode === "daily" && p.i === day && (
+        <>
+          <Text style={styles.note}>
+            Today’s Bloom · {save.records[p.key].flowers.length} saved solutions
+          </Text>
+          <DailyCommunity save={save} journal={journal} />
+        </>
+      )}
     </View>
   );
 }

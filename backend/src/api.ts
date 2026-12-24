@@ -1,3 +1,6 @@
+import { playtestRoutes } from "./routes/playtests";
+import { togetherRoutes } from "./routes/together";
+import { communityRoutes } from "./routes/community";
 import fastify from "fastify";
 import type { Db } from "mongodb";
 import { bodyLimit } from "./config/environment";
@@ -10,9 +13,15 @@ import { scoreRoutes } from "./controllers/scores";
 export function api(db: Db, origins: string[] = []) {
   const app = fastify({ bodyLimit, logger: false });
   registerHttp(app, origins);
-  accounts(app, db);
-  catalogRoutes(app, db);
-  scoreRoutes(app, db);
-  playerRoutes(app, db);
+  // Register endpoints only after CORS and the rate limiter have installed their hooks.
+  app.register(async (routes) => {
+    accounts(routes, db);
+    catalogRoutes(routes, db);
+    scoreRoutes(routes, db);
+    playerRoutes(routes, db);
+    communityRoutes(routes, db);
+    togetherRoutes(routes, db);
+    playtestRoutes(routes, db);
+  });
   return app;
 }

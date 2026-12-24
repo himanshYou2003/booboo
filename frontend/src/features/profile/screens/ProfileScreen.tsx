@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import {
+  Alert,
   View,
   Text,
   Pressable,
   StyleSheet,
   useWindowDimensions,
 } from "react-native";
+import { Playtest } from "../Playtest";
 import { logout } from "../../auth/services/session";
 import { Btn, s } from "../../../components/controls";
 import Svg, { Path, Circle } from "react-native-svg";
@@ -16,8 +18,8 @@ import { t } from "../../../components/theme";
 import type { ScreenProps } from "../../../hooks/useGame";
 const links = [
   ["history", "Score history"],
+  ["discoveries", "Achievements"],
   ["collection", "My collection"],
-  ["backup", "Game backup"],
   ["settings", "Settings"],
 ] as const;
 
@@ -38,14 +40,6 @@ function MenuIcon({ route }: { route: (typeof links)[number][0] }) {
         <>
           <Path fill="#ffd660" d="M6 3H18V9A6 6 0 0 1 6 9Z" />
           <Path d="M6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 15V20M7 21H17" />
-        </>
-      ) : route === "backup" ? (
-        <>
-          <Path
-            d="M6 19A5 5 0 0 1 5 9A7 7 0 0 1 18.5 10A4.5 4.5 0 0 1 18 19Z"
-            fill="#aadeff"
-          />
-          <Path d="M12 16V9M9 12L12 9L15 12" />
         </>
       ) : (
         <>
@@ -95,19 +89,25 @@ export function ProfileScreen({
           </Text>
         </View>
       ) : (
-        <View style={[s.row, { gap: 12 }]}>
-          <Btn
-            title="Sign in"
-            active
-            style={styles.auth}
-            action={() => go("signin")}
-          />
-          <Btn
-            title="Sign up"
-            style={{ ...styles.auth, backgroundColor: t.paper }}
-            action={() => go("signup")}
-          />
-        </View>
+        <>
+          <Text style={ui.small}>
+            Guest progress is saved on this device. Sign in to add it to your
+            account.
+          </Text>
+          <View style={[s.row, { gap: 12 }]}>
+            <Btn
+              title="Sign in"
+              active
+              style={styles.auth}
+              action={() => go("signin")}
+            />
+            <Btn
+              title="Sign up"
+              style={{ ...styles.auth, backgroundColor: t.paper }}
+              action={() => go("signup")}
+            />
+          </View>
+        </>
       )}
       <View style={[styles.menu, { marginTop: compact ? 4 : 16 }]}>
         {links.map(([route, title], i) => (
@@ -142,11 +142,13 @@ export function ProfileScreen({
           </Pressable>
         ))}
       </View>
+      <Playtest />
       {user && (
         <>
           {(!backup.synced || journal.items.length > 0) && (
             <Text style={ui.small}>
-              Pending changes may be lost if you sign out before syncing.
+              Pending changes stay on this device and sync when you sign back
+              in.
             </Text>
           )}
           <Btn
@@ -157,6 +159,11 @@ export function ProfileScreen({
               try {
                 await logout(user);
                 setUser(null);
+              } catch {
+                Alert.alert(
+                  "Sign out incomplete",
+                  "Reopen BLOOM to check your account.",
+                );
               } finally {
                 signingOut(false);
               }
