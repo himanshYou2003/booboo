@@ -1,3 +1,7 @@
+import { TrophyRoom } from "../../trophies/TrophyRoom";
+import { TrophyReveal } from "../../trophies/TrophyFlower";
+import { trophyTitle,goalsFor } from "../../trophies/collections";
+import { goalMatches, trophyFor } from "../../../engine/trophies";
 import {
   RoamingCompanion,
   VictoryMessage,
@@ -33,6 +37,13 @@ import {
 import { fusionIndex, fusions, peakMerge } from "../../../engine/fusion";
 import { meadowMastery } from "../../../progress/mastery";
 import { score, shortestMoves } from "../../../progress/score";
+import {
+  coinBalance,
+  formatCoins,
+  puzzleCoinBreakdown,
+} from "../../../progress/coins";
+import { isItemUnlocked, marketCatalog } from "../../../content/market";
+import { CoinIcon } from "../../../components/CoinBadge";
 import type { ScreenProps } from "../../../hooks/useGame";
 export function WinScreen({
   save,
@@ -56,7 +67,11 @@ export function WinScreen({
   const p = save.current;
   const day = useSeedDay();
   const player = usePlayer();
+  const [room,inspect]=React.useState(false);
   const b = save.records[p.key]?.flowers[0];
+  const trophy = b&&p.mode==="classic"?trophyFor(p.i+1,b.path):undefined;
+  const goal = trophy && save.world?.trophyGoals?.find(g=>g.level===trophy.level);
+  const discoveries = trophy ? goalsFor(trophy.level) : [];
   if (!b) return <Btn title="Back to puzzle" action={() => start(p)} />;
   const pitch = (path: number[]) =>
     path.map((c) => (c % 5) + (c < 10 ? 5 : 0)).join("");
@@ -69,6 +84,11 @@ export function WinScreen({
       : undefined;
   const shortest = shortestMoves(p);
   const power = peakMerge(p.board, b.path);
+  const coinReward = puzzleCoinBreakdown(p, save.records[p.key], save);
+  const balance = coinBalance(save);
+  const nextUnlock = marketCatalog.find(
+    (item) => !isItemUnlocked(save, item.id) && balance >= item.price,
+  );
   const canShare = ["classic", "daily", "trail"].includes(p.mode);
   const section = Math.floor(p.i / 10);
   const mastery =
@@ -122,11 +142,15 @@ export function WinScreen({
     !!save.records["classic/1"];
   const extra = Number(!!other) + Number(!!milestone) + Number(firstCross);
   const awardHeight = Math.max(
-    125,
+    112,
     Math.min(
-      available - extra * 66 - (mastery ? 462 : 436) - (save.pip ? 38 : 0),
-      260,
-      w * 0.63,
+      available -
+        extra * 54 -
+        (mastery ? 495 : 465) -
+        (nextUnlock ? 26 : 0) -
+        (save.pip ? 28 : 0),
+      compact ? 148 : 178,
+      w * 0.48,
     ),
   );
   return (
@@ -135,20 +159,20 @@ export function WinScreen({
         width: w,
         flexGrow: 1,
         alignItems: "center",
-        justifyContent: "space-evenly",
-        gap: compact ? 6 : 12,
-        paddingBottom: compact ? 3 : 14,
+        justifyContent: "space-between",
+        gap: compact ? 4 : 6,
+        paddingBottom: compact ? 2 : 6,
       }}
     >
-      <View style={{ alignItems: "center", gap: compact ? 4 : 9 }}>
+      <View style={{ alignItems: "center", gap: 2 }}>
         <View
           style={{
             alignItems: "center",
             justifyContent: "center",
-            minHeight: 40,
+            minHeight: 34,
             maxWidth: w,
-            paddingHorizontal: 45,
-            paddingVertical: 7,
+            paddingHorizontal: 40,
+            paddingVertical: 5,
           }}
         >
           <Svg
@@ -170,11 +194,11 @@ export function WinScreen({
             style={[
               s.text,
               {
-                fontSize: 12,
-                letterSpacing: 1.7,
+                fontSize: 11.5,
+                letterSpacing: 1.6,
                 textTransform: "uppercase",
                 color: "#673626",
-                paddingBottom: 9,
+                paddingBottom: 7,
               },
             ]}
           >
@@ -185,20 +209,24 @@ export function WinScreen({
           accessibilityRole="header"
           style={[
             styles.display,
-            { fontSize: Math.min(w * 0.102, compact ? 33 : 42) },
+            { fontSize: Math.min(w * 0.092, compact ? 29 : 35) },
           ]}
         >
           {name(b.seed)}
         </Text>
       </View>
       <View style={{ width: w }}>
-        <Prize
+        {trophy ? (
+          <View style={{alignItems:"center"}}>
+            <TrophyReveal trophy={trophy} size={awardHeight} reduced={reduced}/>
+          </View>
+        ) : <Prize
           power={power}
           seed={b.seed}
           width={w}
           height={awardHeight}
           reduced={reduced}
-        />
+        />}
         {save.pip && (
           <View
             style={{
@@ -212,64 +240,126 @@ export function WinScreen({
             <RoamingCompanion
               id={save.companion}
               reduced={reduced}
-
               vertical
-
-              size={Math.min(65, w * 0.155)}
+              size={Math.min(58, w * 0.145)}
             />
           </View>
         )}
       </View>
-      <View style={{ alignItems: "center", gap: compact ? 3 : 6 }}>
+      <View style={{ alignItems: "center", gap: compact ? 3 : 5, width: "100%" }}>
+        {trophy && (
+          <>
+            <Text style={[styles.copy,{fontSize:15,color:"#154937"}]} accessibilityLiveRegion="polite">
+             {goal ? (goalMatches(goal,trophy)?"Goal achieved · ":"Different pattern · ") : ""}
+             {trophyTitle(trophy)} · {trophy.counts.join(" → ")}
+            </Text>
+            <Btn active icon="garden" title="Plant this flower" action={()=>inspect(true)}/>
+            {discoveries.length>1&&<Text style={styles.note}>{discoveries.length} {trophy.level===1?"final shapes":"shortest patterns"} to collect on this level</Text>}
+            {room&&<TrophyRoom {...{save,set,start,reduced}} initial={trophy} close={()=>inspect(false)}/>}
+          </>
+        )}
         {save.pip && <VictoryMessage />}
-        <View style={[s.row, { gap: 12, flexWrap: "nowrap" }]}>
+        <View style={[s.row, { gap: 10, flexWrap: "nowrap" }]}>
           <Laurel />
           <Text
             accessibilityLiveRegion="polite"
             style={[
               styles.display,
-              { fontSize: compact ? 29 : 36, color: ink, flexShrink: 1 },
+              { fontSize: compact ? 27 : 32, color: ink, flexShrink: 1 },
             ]}
           >
             {score(p, b.path.length)} points
           </Text>
           <Laurel right />
         </View>
-        <Text style={styles.copy}>
+        <Text numberOfLines={1} adjustsFontSizeToFit style={[styles.copy, { fontSize: 14 }]}>
           {b.path.length} {b.path.length === 1 ? "move" : "moves"} ·{" "}
           {b.path.length === shortest
             ? "Shortest route"
             : "Shortest " + shortest}
-          {b.guided ? " · Guided" : ""}
+          {b.guided ? " · Guided" : ""} · {fusions[fusionIndex(power)]} ({power})
         </Text>
-        <Text style={[styles.note, { letterSpacing: 1.1 }]}>
-          {fusions[fusionIndex(power)]} · {power} flowers
-        </Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Puzzle worth ${coinReward.total} Bloom Coins. Balance ${balance.toLocaleString("en-US")}. Open Garden Market`}
+          onPress={() => go("market")}
+          style={({ pressed }) => ({
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 6,
+            backgroundColor: "#fff8db",
+            borderColor: "#c88625",
+            borderWidth: 1.4,
+            borderRadius: 18,
+            paddingHorizontal: 11,
+            paddingVertical: 4,
+            boxShadow: "0 2px 0 #b87a2444",
+            opacity: pressed ? 0.78 : 1,
+          })}
+        >
+          <CoinIcon size={16} />
+          <Text
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            style={[styles.note, { color: "#6c3f0d", fontSize: 12.5, flexShrink: 1 }]}
+          >
+            +{formatCoins(coinReward.total)} coins
+            {coinReward.perfect ? ` · Perfect +${coinReward.perfect}` : ""}
+            {coinReward.companionBonus
+              ? ` · Buddy +${formatCoins(coinReward.companionBonus)}`
+              : ""}
+            {` · Bank ${formatCoins(balance)}`}
+          </Text>
+        </Pressable>
+        {nextUnlock && (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => go("market")}
+            style={({ pressed }) => ({
+              backgroundColor: "#dff3e2",
+              borderRadius: 99,
+              borderWidth: 1,
+              borderColor: "#2a7d5244",
+              paddingHorizontal: 11,
+              paddingVertical: 2.5,
+              opacity: pressed ? 0.72 : 1,
+            })}
+          >
+            <Text style={[styles.note, { color: "#14573b", fontSize: 12, fontWeight: "700" }]}>
+              Market · Ready to unlock {nextUnlock.title} ›
+            </Text>
+          </Pressable>
+        )}
       </View>
       <View
-        style={{ width: "100%", alignItems: "center", gap: compact ? 8 : 14 }}
+        style={{ width: "100%", alignItems: "center", gap: compact ? 6 : 8 }}
       >
         {mastery ? (
           <Pressable
             accessibilityRole="button"
             accessibilityHint="View meadow mastery and discoveries"
             onPress={() => go("discoveries")}
-            style={{ minHeight: 44, justifyContent: "center" }}
+            style={({ pressed }) => ({
+              backgroundColor: "#ffffff88",
+              borderRadius: 14,
+              borderWidth: 1,
+              borderColor: "#21644226",
+              paddingHorizontal: 12,
+              paddingVertical: 5,
+              alignItems: "center",
+              opacity: pressed ? 0.72 : 1,
+            })}
           >
-            <Text style={[styles.copy, { fontSize: 15 }]}>
-              {meadow(section)} · {mastery.gold}/10 gold ›
-            </Text>
-            <Text style={styles.note}>
+            <Text numberOfLines={1} adjustsFontSizeToFit style={[styles.copy, { fontSize: 13.5 }]}>
+              {meadow(section)} · {mastery.gold}/10 gold ·{" "}
               {save.order.length < unlock
-                ? unlock -
-                  save.order.length +
-                  " more to Secret Garden " +
-                  (section + 1)
-                : "Secret Garden " + (section + 1) + " unlocked"}
+                ? unlock - save.order.length + " to Secret " + (section + 1)
+                : "Secret " + (section + 1) + " open"}{" "}
+              ›
             </Text>
           </Pressable>
         ) : (
-          <Text style={styles.note}>
+          <Text style={[styles.note, { fontSize: 13 }]}>
             {p.mode === "daily"
               ? planted === 7
                 ? "Weekly Bloom unlocked"
@@ -280,7 +370,7 @@ export function WinScreen({
           </Text>
         )}
         {user && (
-          <Text style={styles.note}>
+          <Text style={[styles.note, { fontSize: 12 }]}>
             {journal.error
               ? "Score pending. Retrying…"
               : journal.items.length
@@ -294,19 +384,19 @@ export function WinScreen({
           onPress={advance}
           style={({ pressed }) => [
             styles.advance,
-            { minHeight: compact ? 50 : 59 },
-            pressed && { transform: [{ translateY: 4 }], boxShadow: "none" },
+            { minHeight: compact ? 48 : 54 },
+            pressed && { transform: [{ translateY: 3 }], boxShadow: "none" },
           ]}
         >
           <Text
             style={[
               s.heading,
-              { fontSize: 22, flexShrink: 1, fontFamily: "BloomDisplay" },
+              { fontSize: compact ? 20 : 22, flexShrink: 1, fontFamily: "BloomDisplay" },
             ]}
           >
             {nextTitle}
           </Text>
-          <Icon icon="next" size={20} />
+          <Icon icon="next" size={19} />
         </Pressable>
       </View>
       <View
@@ -314,7 +404,7 @@ export function WinScreen({
           flexDirection: "row",
           alignItems: "flex-start",
           width: "100%",
-          paddingTop: 9,
+          paddingTop: 2,
         }}
       >
         {actions.map(([icon, title, action]) => (
@@ -325,15 +415,32 @@ export function WinScreen({
             onPress={action}
             style={({ pressed }) => ({
               flex: 1,
-              gap: 6,
+              gap: 4,
               minHeight: 50,
               alignItems: "center",
-              opacity: pressed ? 0.6 : 1,
+              opacity: pressed ? 0.72 : 1,
+              transform: [{ translateY: pressed ? 2 : 0 }],
             })}
           >
-            <Icon icon={icon} color={ink} size={23} />
+            <View
+              style={{
+                width: 38,
+                height: 38,
+                borderRadius: 19,
+                backgroundColor: "#fffdf4",
+                borderWidth: 1.6,
+                borderColor: "#74472466",
+                alignItems: "center",
+                justifyContent: "center",
+                boxShadow:
+                  "0 3px 0 #56321833, inset 0 2px 0 #ffffff, inset 0 -2px 0 #f3dfad",
+              }}
+            >
+              <Icon icon={icon} color={ink} size={19} />
+            </View>
             <Text
-              style={[styles.note, { color: ink, fontSize: w < 350 ? 10 : 12 }]}
+              numberOfLines={1}
+              style={[styles.note, { color: ink, fontSize: w < 350 ? 10 : 11 }]}
             >
               {title}
             </Text>

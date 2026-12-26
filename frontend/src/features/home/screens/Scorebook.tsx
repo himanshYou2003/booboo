@@ -5,6 +5,8 @@ import React, { useMemo, useState } from "react";
 import { Text, Pressable, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { Heading, Tile, ui } from "../../../components/layout";
+import { SegmentedTabs } from "../../../components/SegmentedTabs";
+import { useScreenTab } from "../../../navigation/tabState";
 import { Btn, s } from "../../../components/controls";
 import { Flower, Icon } from "../../../components/art";
 import { Mode, campaign, weekDays } from "../../../content/catalog";
@@ -27,6 +29,10 @@ const names: Record<Mode, string> = {
 const format = (v: number) => v.toLocaleString("en-US");
 export function Scorebook({ save, user, journal, go, start }: ScreenProps) {
   const [mode, select] = useState<Mode | null>(null);
+  const [tab, setTab] = useScreenTab<"overview" | "modes">(
+    "scorebook",
+    "overview",
+  );
   const [page, setPage] = useState(0);
   const totals = useScoreSummary(save.records);
   const rankings = useQuery({
@@ -132,108 +138,134 @@ export function Scorebook({ save, user, journal, go, start }: ScreenProps) {
           ["Shortest wins", totals.perfect],
         ]}
       />
-      <Text style={ui.small}>
-        {format(
-          Object.values(totals.modes).reduce((sum, m) => sum + m.points, 0),
-        )}{" "}
-        points across {totals.solved}{" "}
-        {totals.solved === 1 ? "puzzle" : "puzzles"}. Each puzzle counts once,
-        using your best finish.
-      </Text>
-      <Tile
-        describe
-        icon="history"
-        title="My score history"
-        note={
-          user && queued
-            ? queued + " pending sync"
-            : "Recent finishes, moves and hints"
-        }
-        action={() => go("history")}
+      <SegmentedTabs
+        active={tab}
+        onSelect={setTab}
+        items={[
+          { key: "overview", label: "Overview", icon: "cup" },
+          { key: "modes", label: "By Mode", icon: "star", badge: 6 },
+        ]}
       />
-      <Tile
-        describe
-        icon="cup"
-        title="Leaderboard"
-        note={rankNote}
-        action={() => go("ranking")}
-      />
-      <Text style={ui.over}>Personal bests by mode</Text>
-      <View style={{ width: "100%" }}>
-        {(Object.keys(names) as Mode[]).map((key, i) => {
-          const { points, solved, best } = totals.modes[key];
-          return (
-            <Pressable
-              key={key}
-              accessibilityRole="button"
-              disabled={!solved}
-              accessibilityState={{ disabled: !solved }}
-              style={[ui.tile, { gap: 9 }]}
-              onPress={() => {
-                setPage(0);
-                select(key);
-              }}
-            >
-              <Flower seed={i} size={31} />
-              <View style={{ flex: 1 }}>
-                <Text style={ui.lead}>{names[key]}</Text>
-                <Text style={[ui.small, { textAlign: "left" }]}>
-                  {solved
-                    ? solved + " solved · Best " + format(best)
-                    : "No finishes yet"}
-                </Text>
-                {solved > 0 && (
-                  <Text
-                    style={[
-                      s.heading,
-                      {
-                        fontSize: 18,
-                        textAlign: "left",
-                        fontVariant: ["tabular-nums"],
-                      },
-                    ]}
-                  >
-                    {format(points)} pts
+      {tab === "overview" && (
+        <View style={{ width: "100%", gap: 9 }}>
+          <Text style={ui.small}>
+            {format(
+              Object.values(totals.modes).reduce((sum, m) => sum + m.points, 0),
+            )}{" "}
+            points across {totals.solved}{" "}
+            {totals.solved === 1 ? "puzzle" : "puzzles"}. Each puzzle counts
+            once, using your best finish.
+          </Text>
+          <Tile
+            describe
+            icon="history"
+            title="My score history"
+            note={
+              user && queued
+                ? queued + " pending sync"
+                : "Recent finishes, moves and hints"
+            }
+            action={() => go("history")}
+          />
+          <Tile
+            describe
+            icon="cup"
+            title="Leaderboard"
+            note={rankNote}
+            action={() => go("ranking")}
+          />
+          <Tile
+            describe
+            icon="garden"
+            title={planted + " / " + campaign.length + " Classic flowers"}
+            note={
+              goal
+                ? "Next at " + goal[0] + " planted · " + goal[1]
+                : "All discoveries unlocked"
+            }
+            action={() => go("discoveries")}
+          />
+          {day >= 0 && (
+            <Tile
+              describe
+              icon="calendar"
+              title={"Weekly Bloom · " + week + " / 7"}
+              note={
+                save.records["daily/" + day]
+                  ? "Today’s seed solved"
+                  : "Today’s seed is ready"
+              }
+              action={() => go("daily")}
+            />
+          )}
+        </View>
+      )}
+      {tab === "modes" && (
+        <View style={{ width: "100%", gap: 8 }}>
+          {(Object.keys(names) as Mode[]).map((key, i) => {
+            const { points, solved, best } = totals.modes[key];
+            return (
+              <Pressable
+                key={key}
+                accessibilityRole="button"
+                disabled={!solved}
+                accessibilityState={{ disabled: !solved }}
+                style={({ pressed }) => [
+                  ui.tile,
+                  { gap: 10, opacity: !solved ? 0.65 : pressed ? 0.9 : 1 },
+                ]}
+                onPress={() => {
+                  setPage(0);
+                  select(key);
+                }}
+              >
+                <View style={[ui.badge, { backgroundColor: "#eef6e8" }]}>
+                  <Flower seed={i} size={30} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={ui.lead}>{names[key]}</Text>
+                  <Text style={[ui.small, { textAlign: "left" }]}>
+                    {solved
+                      ? solved + " solved · Best " + format(best)
+                      : "No finishes yet"}
                   </Text>
+                </View>
+                {solved > 0 ? (
+                  <View style={{ alignItems: "flex-end", gap: 2 }}>
+                    <View
+                      style={{
+                        backgroundColor: "#125542",
+                        borderRadius: 99,
+                        paddingHorizontal: 9,
+                        paddingVertical: 3,
+                      }}
+                    >
+                      <Text
+                        style={[
+                          s.text,
+                          {
+                            fontSize: 12.5,
+                            color: "#ffe58f",
+                            fontVariant: ["tabular-nums"],
+                          },
+                        ]}
+                      >
+                        {format(points)} pts
+                      </Text>
+                    </View>
+                  </View>
+                ) : (
+                  <View style={{ width: 14 }} />
                 )}
-              </View>
-              {solved > 0 ? (
-                <Icon icon="next" size={14} />
-              ) : (
-                <View style={{ width: 14 }} />
-              )}
-            </Pressable>
-          );
-        })}
-      </View>
-      <Text style={ui.small}>
-        Only Classic points count toward your rank. A shortest solution earns
-        100 points plus 25 per move. Extra moves cost 10 points each. Hints are
-        free.
-      </Text>
-      <Tile
-        describe
-        icon="garden"
-        title={planted + " / " + campaign.length + " Classic flowers"}
-        note={
-          goal
-            ? "Next at " + goal[0] + " planted · " + goal[1]
-            : "All discoveries unlocked"
-        }
-        action={() => go("discoveries")}
-      />
-      {day >= 0 && (
-        <Tile
-          describe
-          icon="calendar"
-          title={"Weekly Bloom · " + week + " / 7"}
-          note={
-            save.records["daily/" + day]
-              ? "Today’s seed solved"
-              : "Today’s seed is ready"
-          }
-          action={() => go("daily")}
-        />
+              </Pressable>
+            );
+          })}
+          <Text style={ui.small}>
+            Only Classic points count toward your rank. A shortest solution
+            earns 100 points plus 25 per move. Extra moves cost 10 points each.
+            Hints are free.
+          </Text>
+        </View>
       )}
     </>
   );

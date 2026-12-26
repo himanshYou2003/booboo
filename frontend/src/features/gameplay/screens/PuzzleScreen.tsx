@@ -1,3 +1,4 @@
+import { goalText } from "../../trophies/collections";
 import { recordMetric } from "../../../progress/metrics";
 import { legendaryOpening, collectSun } from "../../../engine/legendary";
 import { classic } from "../../../content/catalog";
@@ -60,6 +61,8 @@ export function PuzzleScreen({
   const run = save.runs[p.key] ?? fresh(save, p);
   const { board, states } = reconstruct(p, run);
   const count = run.path.length;
+  const goal = p.mode==="classic" ? save.world?.trophyGoals?.find(g=>g.level===p.i+1) : undefined;
+  const offPattern = goal && !goal.mask && run.path.some((cell,i)=>points(matches(states[i],cell)).length!==goal.counts[i]);
   const opening = useMemo(() => legendaryOpening(p), [p]);
   const [skip, skipOpening] = useState(false);
   const [gathered, markGathered] = useState(false);
@@ -78,7 +81,7 @@ export function PuzzleScreen({
     Math.min(
       width - 32,
       464,
-      Math.max(234, available - (compact ? 238 : 301) - (save.pip ? 30 : 0)),
+      Math.max(234, available - (goal ? 38 : 0) - (compact ? 238 : 301) - (save.pip ? 30 : 0)),
     ),
   );
   const panel = Math.min(width - 16, 490);
@@ -148,6 +151,7 @@ export function PuzzleScreen({
           ? points(board).length === 1
             ? "Wrong finish. Undo and aim for " + label(p.target!) + "."
             : "No pairs left. Undo to try a different path."
+          : goal ? (offPattern ? "Different pattern. Undo to try again or finish your own way." : goal.mask ? "Bring these flowers together on your final move." : "Match the merge counts in order, then land on the goal.")
           : p.key === "classic/0" &&
               (!count || (count === 1 && run.path[0] === 2))
             ? count
@@ -248,6 +252,12 @@ export function PuzzleScreen({
       <View
         style={{ alignItems: "center", width: "100%", gap: compact ? 2 : 13 }}
       >
+        {goal && !bonus && (
+          <Text accessibilityLiveRegion="polite" style={[s.text,{color:offPattern?"#872c23":"#174d34",backgroundColor:"#fff6cf",borderRadius:12,paddingHorizontal:10,paddingVertical:4,fontSize:14}]}>
+            {goal.mask?"Final shape":"Target"} · {goalText(goal)}
+            {offPattern?" · Off pattern":""}
+          </Text>
+        )}
         <Board
           key={p.key}
           {...{

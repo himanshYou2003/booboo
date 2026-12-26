@@ -60,7 +60,7 @@ export function playerRoutes(app: FastifyInstance, db: Db) {
     const p = await read(req);
     const body = replaceBackupSchema.parse(req.body);
     check(p, body.revision);
-    return write(p, validateSave(body.save));
+    return write(p, validateSave(body.save, p.save));
   });
   app.post("/v1/me/actions", async (req) => {
     const p = await read(req);

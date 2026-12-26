@@ -1,5 +1,5 @@
 import React from "react";
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 import Svg, {
   Circle,
   Defs,
@@ -14,9 +14,19 @@ import { FlatSvg } from "../../components/FlatSvg";
 import { Butterfly, Flower } from "../../components/art";
 import { seasonalVisitors } from "../../content/season";
 import { gardenName, GardenFlower, SeasonVisitor } from "./SeasonArt";
-import { Evolution, Wander, Resident, Relic } from "./GardenLife";
+import {
+  Evolution,
+  Wander,
+  Resident,
+  Relic,
+  MidgroundMarketProps,
+  ForegroundMarketProps,
+} from "./GardenLife";
 import { selectedGuardian, guardianPairs, pairIndex } from "./landscape";
 import { Companion } from "../../components/Companion";
+import type { Trophy } from "../../engine/trophies";
+import { TrophyFlower, trophyLabel } from "../trophies/TrophyFlower";
+import { TrophyCanopy } from "../trophies/TrophyArtCanopy";
 import type { Save } from "../../progress/game";
 import { features, planting, weather, worlds } from "./landscape";
 
@@ -120,25 +130,59 @@ function motif(id: number) {
   }
 }
 
+const propLabels: Record<string, string> = {
+  wind_chimes: "Wind Chimes",
+  glow_mushrooms: "Glow Mushrooms",
+  koi_pond: "Koi Pond",
+  stone_bridge: "Stone Bridge",
+  tea_pavilion: "Tea Pavilion",
+  crystal_fountain: "Crystal Fountain",
+};
+
+const spotNames = ["Centre", "Left", "Right", "Far left", "Far right"] as const;
+
 export function GardenScene({
   save,
   width,
   hidden,
   reduced = true,
+  selectedSlot,
+  onSelectSlot,
+  maxSlot = 5,
+  trophies = [],
+  onInspectTrophy,
+  trophySet,
 }: {
   save: Save;
   width: number;
   hidden?: number;
   reduced?: boolean;
+  selectedSlot?: number;
+  onSelectSlot?: (index: number) => void;
+  maxSlot?: number;
+  trophies?: Trophy[];
+  onInspectTrophy?: (trophy: Trophy) => void;
+  trophySet?: string;
 }) {
   const { n, stage, tier, season, sky, claimed, decor, accessory } =
     features(save);
   const [title, top, base, leaves, grass, shade] = worlds[season];
   const earned = !!save.world?.stages?.includes("season-" + season);
   const slots = planting(save);
+  const awards = slots.map((seed) => trophies.find((t) => t.seed === seed));
+  const trophyPlots = plots.filter((_, i) => {
+    const award = awards[i];
+    return (
+      award &&
+      (trophySet !== "Three Ways Home" ||
+        (award.level === 42 && award.finish === 12 && award.perfect))
+    );
+  });
   const guest = selectedGuardian(save);
   const moon = sky === 3;
   const rewards = save.world?.rewards ?? [];
+  const props = save.world?.props ?? [];
+  const marketAccessory = save.world?.marketAccessory;
   const dusk = !!save.world?.dusk && rewards.includes("mastery");
   const golden = rewards.includes("combo");
   const windchime = rewards.includes("swift");
@@ -153,11 +197,13 @@ export function GardenScene({
   const size = 39 + 4 * tier;
   return (
     <View
-      accessible
+      accessible={!onSelectSlot && !(onInspectTrophy && awards.some(Boolean))}
       accessibilityLabel={[
         title,
         weather[sky],
+        ...(trophySet ? [trophySet] : []),
         ...slots.map(gardenName),
+        ...props.map((p) => propLabels[p] ?? p),
         ...(earned ? [seasonalVisitors[season]] : []),
         ...(guest
           ? [guest.title, ...guardianPairs[pairIndex(guest.level)]]
@@ -173,7 +219,7 @@ export function GardenScene({
     >
       <FlatSvg
         cacheKey={[
-          "garden3",
+          "garden4",
           Number(dusk),
           Number(golden),
           Number(windchime),
@@ -182,6 +228,7 @@ export function GardenScene({
           sky,
           Number(earned),
           ...decor.map(Number),
+          ...props.slice().sort(),
           slots.length,
         ].join("-")}
         width={width}
@@ -306,6 +353,11 @@ export function GardenScene({
             />
           </G>
         )}
+        <MidgroundMarketProps
+          props={props}
+          night={moon || dusk}
+          hasPond={n >= 10}
+        />
         <G fill={leaves}>
           <G transform="translate(26 138) scale(1.35)">{tree}</G>
           <G transform="translate(341 129) scale(1.15)">{tree}</G>
@@ -320,6 +372,7 @@ export function GardenScene({
         {moon && (
           <Rect y={83} width={360} height={171} opacity={0.28} fill="#34335c" />
         )}
+        <ForegroundMarketProps props={props} night={moon || dusk} />
         {decor[0] && (
           <G stroke="#714f45" strokeWidth={3}>
             <Path d="M45 159V121" />
@@ -470,11 +523,88 @@ export function GardenScene({
           </Svg>
         </View>
       )}
-      {slots.map((seed, i) => (
-        <View key={i} style={at(plots[i][0], plots[i][1], 58)}>
-          <GardenFlower size={58 * scale} seed={seed} />
-        </View>
-      ))}
+      {trophySet && trophyPlots.length >= 2 && (
+        <TrophyCanopy
+          key={trophySet}
+          width={width}
+          plots={trophyPlots}
+          reduced={reduced}
+        />
+      )}
+      {slots.map((seed, i) => {
+        const [x, y] = plots[i];
+        const trophy = awards[i];
+        if (!trophy)
+          return (
+            <View key={i} style={at(x, y, 58)}>
+              <GardenFlower size={58 * scale} seed={seed} />
+            </View>
+          );
+        const inspect = !onSelectSlot && onInspectTrophy;
+        return (
+          <View key={i} style={at(x, y - 5, 70)}>
+            <View
+              pointerEvents="none"
+              accessibilityElementsHidden={!!inspect}
+              importantForAccessibility={
+                inspect ? "no-hide-descendants" : "auto"
+              }
+            >
+              <TrophyFlower trophy={trophy} size={70 * scale} />
+            </View>
+            {inspect && (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`Inspect ${spotNames[i].toLowerCase()} flower. ${trophyLabel(trophy)}`}
+                onPress={() => inspect(trophy)}
+                style={({ pressed }) => ({
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  borderRadius: 35 * scale,
+                  backgroundColor: pressed ? "#fff7bd55" : "transparent",
+                })}
+              />
+            )}
+          </View>
+        );
+      })}
+      {onSelectSlot &&
+        plots.map(([x, y], i) => {
+          const enabled = i < maxSlot;
+          if (!enabled) return null;
+          const active = i === selectedSlot;
+          const hit = 64 * scale;
+          return (
+            <Pressable
+              key={`spot-${i}`}
+              accessibilityRole="button"
+              accessibilityLabel={`${spotNames[i]} spot${slots[i] !== undefined ? `, ${gardenName(slots[i])}` : ", empty"}`}
+              accessibilityState={{ selected: active }}
+              onPress={() => onSelectSlot(i)}
+              style={({ pressed }) => ({
+                position: "absolute",
+                left: x * scale - hit / 2,
+                top: y * scale - hit / 2 + 4 * scale,
+                width: hit,
+                height: hit,
+                borderRadius: hit / 2,
+                borderWidth: active ? 2.5 : 1.5,
+                borderStyle: active ? "solid" : "dashed",
+                borderColor: active ? "#ffd24c" : "#ffffff99",
+                backgroundColor: active
+                  ? "#ffe58f2e"
+                  : pressed
+                    ? "#ffffff26"
+                    : "transparent",
+                boxShadow: active ? "0 0 12px #ffd24c99" : undefined,
+                zIndex: 10,
+              })}
+            />
+          );
+        })}
       {earned && (
         <View style={at(277, 143, 40)}>
           <SeasonVisitor season={season} size={40 * scale} />
@@ -531,31 +661,43 @@ export function GardenScene({
               </Svg>
             )}
             <Evolution tier={tier} size={size * scale} />
-            <Companion id={save.companion} size={size * scale} happy />
-            <View style={at(size / 2, 3, 25)}>
-              {accessory === 2 ? (
-                <Flower seed={2} size={25 * scale} />
-              ) : (
-                <Svg width={25 * scale} height={25 * scale} viewBox="0 0 25 25">
-                  {accessory === 1 && (
-                    <Path
-                      d="M12 12Q-6 -3 3 21L12 15Q32 28 22 6Z"
-                      fill="#fa6580"
-                      stroke="#892d50"
-                      strokeWidth={2}
-                    />
+            <Companion
+              id={save.companion}
+              size={size * scale}
+              happy
+              marketAccessory={marketAccessory}
+            />
+            {marketAccessory !== "leaf_hat" &&
+              marketAccessory !== "star_halo" && (
+                <View style={at(size / 2, 3, 25)}>
+                  {accessory === 2 ? (
+                    <Flower seed={2} size={25 * scale} />
+                  ) : (
+                    <Svg
+                      width={25 * scale}
+                      height={25 * scale}
+                      viewBox="0 0 25 25"
+                    >
+                      {accessory === 1 && (
+                        <Path
+                          d="M12 12Q-6 -3 3 21L12 15Q32 28 22 6Z"
+                          fill="#fa6580"
+                          stroke="#892d50"
+                          strokeWidth={2}
+                        />
+                      )}
+                      {accessory === 3 && (
+                        <Path
+                          d="M2 4L8 10L13 2L18 10L23 4L20 20H5Z"
+                          fill="#ffe45c"
+                          stroke="#915426"
+                          strokeWidth={2}
+                        />
+                      )}
+                    </Svg>
                   )}
-                  {accessory === 3 && (
-                    <Path
-                      d="M2 4L8 10L13 2L18 10L23 4L20 20H5Z"
-                      fill="#ffe45c"
-                      stroke="#915426"
-                      strokeWidth={2}
-                    />
-                  )}
-                </Svg>
+                </View>
               )}
-            </View>
           </Wander>
         </View>
       )}

@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>BLOOM · Three ways home</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #efeeda;
+      color: #143e32;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+    }
+    main {
+      width: min(96%, 850px);
+      margin: auto;
+      padding: 18px 6px 40px;
+    }
+    header,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    header {
+      margin-bottom: 16px;
+      font: bold 23px Georgia;
+      letter-spacing: 0.12em;
+    }
+    small,
+    .over {
+      font: 700 11px/1.5 system-ui;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    article {
+      background: #fffdf2;
+      box-shadow: 0 12px 38px #27442b14;
+      border-radius: 26px;
+      overflow: hidden;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1,
+    h2 {
+      font: 500 clamp(28px, 5vw, 42px)/1.09 Georgia;
+    }
+    h2 {
+      font-size: 29px;
+    }
+    button {
+      cursor: pointer;
+      background: none;
+      border: 0;
+      font: inherit;
+      color: inherit;
+      padding: 0;
+      min-height: 44px;
+    }
+    button:focus-visible {
+      outline: 3px solid #ce5519;
+      outline-offset: 2px;
+    }
+    button:disabled {
+      cursor: auto;
+    }
+    .pond {
+      padding: 26px 12px 0;
+      text-align: center;
+      color: #fffbea;
+      background:
+        radial-gradient(ellipse at center bottom, #638669, transparent 60%),
+        linear-gradient(#0d3536, #22564a);
+      position: relative;
+    }
+    .pond small {
+      color: #ffe39b;
+    }
+    .pond h1 {
+      margin: 6px auto 0;
+    }
+    .flowers {
+      margin: auto;
+      display: flex;
+      max-width: 660px;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 22px 0 25px;
+      position: relative;
+    }
+    .flowers button {
+      flex: 1;
+      min-width: 0;
+      color: #ddedcf;
+    }
+    .flowers svg {
+      width: 100%;
+      max-width: 175px;
+      display: block;
+      margin: auto;
+      transition: transform 0.25s;
+    }
+    .flowers button[aria-pressed="true"] svg {
+      transform: translateY(-6%) scale(1.07);
+      filter: drop-shadow(0 0 13px #fff6a750);
+    }
+    .flowers button[aria-pressed="true"] b {
+      border-color: #ffe697;
+      color: #ffe697;
+    }
+    .flowers b {
+      font: 700 14px system-ui;
+      display: inline-block;
+      padding: 4px 10px;
+      border-bottom: 2px solid transparent;
+    }
+    .info {
+      padding: clamp(18px, 4vw, 32px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .stack {
+      display: grid;
+      gap: 13px;
+    }
+    .primary,
+    .ghost {
+      padding: 12px 16px;
+      background: #184f3e;
+      color: white;
+      font-weight: 700;
+      border-radius: 14px;
+    }
+    .ghost {
+      background: #e4eedf;
+      color: #174635;
+    }
+    .map {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      aspect-ratio: 1;
+      padding: 10px;
+      background: #f6f4df;
+      border: 1px solid #d6dbbb;
+      border-radius: 22px;
+      position: relative;
+      isolation: isolate;
+    }
+    .map button {
+      position: relative;
+      aspect-ratio: 1;
+      min-height: 0;
+      width: 100%;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+    }
+    .map button:before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: #9cbba8;
+      border-radius: 50%;
+      position: absolute;
+      z-index: -1;
+    }
+    .map svg {
+      display: block;
+      width: 100%;
+    }
+    .map .legal:before {
+      width: 38%;
+      height: 38%;
+      background: #d5efce;
+      border: 2px solid #357659;
+    }
+    .legal:hover {
+      background: #cee7b7;
+    }
+    .goal {
+      background: #f5eccf;
+      border-radius: 14px;
+      padding: 13px;
+    }
+    .goal b {
+      font: 600 23px Georgia;
+    }
+    .note {
+      font-size: 13px;
+      color: #466858;
+    }
+    .sheet {
+      padding: 17px 0;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .medal {
+      width: 19%;
+      max-width: 90px;
+      flex-shrink: 0;
+      border: 1px dashed #76947b;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: #204d40;
+      color: #fff7b4;
+      padding: 4px;
+      font: bold 11px system-ui;
+    }
+    .medal span {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 0.8;
+      width: 100%;
+      font-size: 22px;
+    }
+    .medal svg {
+      width: 100%;
+    }
+    #lines {
+      position: absolute;
+      inset: 10px;
+      width: calc(100% - 20px);
+      pointer-events: none;
+      z-index: -1;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      margin: 18px;
+    }
+    @media (max-width: 610px) {
+      .info {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+      .map {
+        width: min(100%, 330px);
+        margin: auto;
+      }
+      .pond {
+        padding-top: 17px;
+      }
+      .flowers {
+        padding: 13px 0;
+      }
+      .flowers b {
+        font-size: 12px;
+      }
+      .stack {
+        gap: 9px;
+      }
+      header {
+        font-size: 18px;
+      }
+      .play .flowers,
+      .play .pond h1 {
+        display: none;
+      }
+      .play .pond {
+        padding: 10px;
+      }
+      .play .map {
+        grid-row: 2;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flowers svg {
+        transition: none;
+      }
+    }
+  </style>
+  <main>
+    <header>BLOOM <small>Garden visit · design demo</small></header>
+    <article>
+      <section class="pond">
+        <small>Fern’s garden &nbsp; / &nbsp; Classic 42</small>
+        <h1>Three ways home</h1>
+        <div id="flowers" class="flowers"></div>
+      </section>
+      <section class="info">
+        <div class="stack">
+          <div id="over" class="over"></div>
+          <h2 id="title"></h2>
+          <p id="desc"></p>
+          <div class="goal" id="goal"></div>
+          <div id="message" role="status"></div>
+          <button id="try" class="primary">Grow this pattern</button>
+          <div class="row" id="controls" hidden>
+            <button class="ghost" id="undo">Undo</button
+            ><button class="ghost" id="retry">Reset</button
+            ><button id="leave">Back to garden</button>
+          </div>
+          <details id="help" hidden>
+            <summary>Reveal a possible route</summary>
+            <p id="solution"></p>
+          </details>
+        </div>
+        <div>
+          <div class="map" id="board"></div>
+          <p class="note" id="tip"></p>
+        </div>
+      </section>
+    </article>
+    <div class="sheet" id="shelf"></div>
+    <footer>
+      Sample garden · Real Level 42 layout · Nothing is saved to your game
+    </footer>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const original = {
+      0: 1048265035,
+      2: 1081820273,
+      9: 897266464,
+      10: 947599321,
+      14: 1014709797,
+      17: 1299929320,
+      20: 1383817415,
+      22: 1417372653,
+    };
+    const designs = [
+      {
+        name: "The late burst",
+        path: [7, 15, 12],
+        detail:
+          "Two small merges leave six flowers for the last tap. Each gold tip marks a flower. Two tips on one ray mean a near and a far flower.",
+      },
+      {
+        name: "Double tide",
+        path: [11, 13, 12],
+        detail:
+          "Four flowers merge at the start and four at the end. The final four come in along one horizontal line.",
+      },
+      {
+        name: "The rising pair",
+        path: [13, 11, 12],
+        detail:
+          "A two-flower opening sets up two four-flower merges. The final shape matches Double tide. The stem tells their stories apart.",
+      },
+    ];
+    const mix = (a, b) => Math.imul(a ^ b, 16777619) >>> 0;
+    function pairs(b, c) {
+      if (c in b) return [];
+      return Object.keys(b)
+        .map(Number)
+        .filter((p) => {
+          const x = 2 * (c % 5) - (p % 5),
+            y = 2 * Math.floor(c / 5) - Math.floor(p / 5);
+          return x >= 0 && x < 5 && y >= 0 && y < 5 && x + y * 5 in b;
+        });
+    }
+    function replay(path) {
+      const b = { ...original },
+        seq = [];
+      let h = Array.from("classic/41").reduce(
+          (a, c) => mix(a, c.charCodeAt(0)),
+          7,
+        ),
+        last = [];
+      for (const c of path) {
+        last = pairs(b, c);
+        seq.push(last.length);
+        h = mix(h, c);
+        b[c] = last.reduce((a, p) => mix(a, b[p]), h);
+        last.forEach((p) => delete b[p]);
+      }
+      return { b, seq, last };
+    }
+    const colors = [
+      "#f95e68",
+      "#9961df",
+      "#ffb433",
+      "#2998d7",
+      "#fb659c",
+      "#28be97",
+      "#ff8840",
+      "#6665d7",
+    ];
+    let uid = 0;
+    function bloom(seed, rays = [], seq = []) {
+      const k = (seed >>> 5) % 8,
+        n = [8, 9, 7, 6, 12, 5, 6, 15][k],
+        key = "p" + uid++;
+      const petals = (n, r, a, color) =>
+        Array.from(
+          { length: n },
+          (_, i) =>
+            '<ellipse cy="-20" rx="' +
+            r +
+            '" ry="22" transform="rotate(' +
+            ((i * 360) / n + a) +
+            ')" fill="url(#' +
+            key +
+            color +
+            ')" stroke="#ffffffaf" stroke-width=".85"/>',
+        ).join("");
+      const grad = (id, color) =>
+        '<linearGradient id="' +
+        key +
+        id +
+        '" x2="0" y2="1"><stop stop-color="#fff6ca"/><stop offset=".36" stop-color="' +
+        color +
+        '"/><stop offset="1" stop-color="#45224f"/></linearGradient>';
+      const gold = rays
+        .map((p) => {
+          const angle =
+            (Math.atan2((p % 5) - 2, 2 - Math.floor(p / 5)) * 180) / Math.PI;
+          const distance = Math.max(
+            Math.abs((p % 5) - 2),
+            Math.abs(2 - Math.floor(p / 5)),
+          );
+          return (
+            '<g transform="rotate(' +
+            angle +
+            ')"><path d="M0 -43V-' +
+            (distance === 1 ? 49 : 61) +
+            '" stroke="#ffe49a" stroke-width="1.5"/><path transform="translate(0 -' +
+            (distance === 1 ? 49 : 61) +
+            ')" d="M0 -5L3 0L0 5L-3 0Z" fill="#ffe49a" stroke="#926130" stroke-width=".6"/></g>'
+          );
+        })
+        .join("");
+      const stem = seq
+        .map(
+          (v, i) =>
+            '<g transform="translate(0 ' +
+            (72 + i * 10) +
+            ')">' +
+            Array.from(
+              { length: v / 2 },
+              (_, j) =>
+                '<path d="M0 0q-7 -7 -12 -3Q-7 4 0 0q7 -7 12 -3Q7 4 0 0" transform="translate(' +
+                (j - (v / 2 - 1) / 2) * 20 +
+                ' 0) scale(.8)" fill="#ffe598"/>',
+            ).join("") +
+            "</g>",
+        )
+        .join("");
+      return (
+        '<svg aria-hidden="true" viewBox="' +
+        (seq.length ? "-67 -67 134 168" : "-50 -50 100 100") +
+        '"><defs>' +
+        grad(0, colors[seed % 8]) +
+        grad(1, colors[(seed >>> 12) % 8]) +
+        "</defs>" +
+        (seq.length
+          ? '<path stroke="#cae8a3" stroke-width="2" d="M0 20V97"/><circle r="47" stroke="#fbe7a0" fill="none" stroke-width="1.2" stroke-dasharray="2 2"/>'
+          : "") +
+        gold +
+        '<g transform="rotate(' +
+        (seed % 39) +
+        ')">' +
+        petals(n, Math.min(15, 92 / n), 0, 0) +
+        '<g transform="scale(.65)">' +
+        petals(n, Math.min(14, 88 / n), 180 / n, 1) +
+        '</g></g><circle r="14" fill="#793b24" stroke="#ffe696" stroke-width="2"/><circle r="10" stroke="#fff6bd" stroke-width="3" stroke-dasharray="3 3.28" fill="#ffbd31"/>' +
+        stem +
+        "</svg>"
+      );
+    }
+    const label = (p) => "ABCDE"[p % 5] + (1 + Math.floor(p / 5));
+    let pick = 0,
+      playing = false,
+      historyMoves = [],
+      won = {};
+    function show() {
+      const d = designs[pick],
+        target = replay(d.path),
+        state = playing ? replay(historyMoves) : replay(d.path.slice(0, -1));
+      const end = playing && Object.keys(state.b).length === 1;
+      const earned =
+        end &&
+        state.b[12] !== undefined &&
+        String(state.seq) === String(target.seq);
+
+      document.body.classList.toggle("play", playing);
+      $("flowers").innerHTML = designs
+        .map((x, i) => {
+          const r = replay(x.path);
+          return (
+            '<button aria-pressed="' +
+            (i === pick) +
+            '">' +
+            bloom(r.b[12], r.last, r.seq) +
+            "<b>" +
+            r.seq.join(" · ") +
+            "</b></button>"
+          );
+        })
+        .join("");
+      Array.from($("flowers").children).forEach(
+        (el, i) =>
+          (el.onclick = () => {
+            pick = i;
+            playing = false;
+            show();
+          }),
+      );
+      $("over").textContent = playing
+        ? "Your attempt · Classic 42"
+        : "Select a flower to inspect";
+      $("title").textContent = earned ? "You grew it!" : d.name;
+      $("desc").textContent = playing
+        ? "Tap a ring to merge opposite pairs. Match the number of flowers on each move and finish at C3."
+        : d.detail;
+      $("goal").innerHTML =
+        "<small>Target · three moves · C3</small><br><b>" +
+        target.seq.join(" → ") +
+        "</b>" +
+        (playing
+          ? "<br>Your merges &nbsp; " + (state.seq.join(" → ") || "—")
+          : "");
+      $("try").hidden = playing && !earned;
+      $("try").textContent = earned
+        ? "Plant in my display"
+        : won[pick]
+          ? "Grow again"
+          : "Grow this pattern";
+      $("try").onclick = () => {
+        if (earned) won[pick] = state;
+        playing = !playing;
+        historyMoves = [];
+        $("help").open = false;
+        show();
+      };
+      $("controls").hidden = !playing;
+      $("undo").disabled = !historyMoves.length;
+      $("help").hidden = !playing || earned;
+      $("solution").textContent = d.path.map(label).join(" → ");
+      $("board").innerHTML = "";
+      let legal = 0;
+      for (let i = 0; i < 25; i++) {
+        const cell = document.createElement("button"),
+          taken = pairs(state.b, i);
+        if (i in state.b) cell.innerHTML = bloom(state.b[i]);
+        cell.disabled = !playing || !taken.length;
+        if (taken.length) {
+          legal++;
+          if (playing || i === 12) cell.className = "legal";
+        }
+        cell.setAttribute(
+          "aria-label",
+          label(i) + (taken.length ? " merge " + taken.length : ""),
+        );
+        cell.onclick = () => {
+          historyMoves.push(i);
+          show();
+        };
+        $("board").append(cell);
+      }
+      if (!playing)
+        $("board").insertAdjacentHTML(
+          "beforeend",
+          '<svg id="lines" viewBox="0 0 100 100">' +
+            target.last
+              .map(
+                (c) =>
+                  '<path stroke="#25714e" stroke-width=".8" stroke-dasharray="2 2" d="M50 50L' +
+                  (10 + (c % 5) * 20) +
+                  " " +
+                  (10 + Math.floor(c / 5) * 20) +
+                  '"/>',
+              )
+              .join("") +
+            "</svg>",
+        );
+      $("message").textContent = !playing
+        ? ""
+        : earned
+          ? "Your flower keeps the colors of your own route."
+          : end
+            ? "Solved! A different pattern. Try another route."
+            : !legal
+              ? "No moves left. Undo and try another pair."
+              : state.seq.some((n, i) => n !== target.seq[i])
+                ? "Different pattern. Undo to try again."
+                : "";
+      $("tip").textContent = playing
+        ? "Rows run 1–5 from top to bottom. C3 is the center."
+        : "Fern’s final merge. Earlier moves stay hidden.";
+      $("shelf").innerHTML =
+        designs
+          .map(
+            (_, i) =>
+              '<div class="medal">' +
+              (won[i]
+                ? bloom(won[i].b[12], won[i].last, won[i].seq)
+                : "<span>·</span>") +
+              replay(designs[i].path).seq.join("·") +
+              "</div>",
+          )
+          .join("") +
+        "<div><b>Your display · " +
+        Object.keys(won).length +
+        '/3</b><div class="note">' +
+        (Object.keys(won).length === 3
+          ? "Three ways home complete"
+          : "Find all three shortest patterns") +
+        "</div></div>";
+    }
+    $("leave").onclick = () => {
+      playing = false;
+      show();
+    };
+    $("undo").onclick = () => {
+      historyMoves.pop();
+      show();
+    };
+    $("retry").onclick = () => {
+      historyMoves = [];
+      show();
+    };
+    show();
+  </script>
+</html>

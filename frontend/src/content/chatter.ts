@@ -2,11 +2,27 @@ import type { Screen } from "../navigation/routes";
 
 export const messages: Record<Screen, string[]> = {
   living: ["Welcome to our garden!", "A spot in the sun?"],
+  market: [
+    "Shiny Bloom Coins!",
+    "Pick a new buddy?",
+    "Fresh garden treasures!",
+    "What shall we unlock?",
+    "Ooh, look at that!",
+    "Treat our garden!",
+  ],
   adventure: ["A twist in the trail!", "Ready for a new rule?"],
   botany: ["Fill a page!", "A new species?"],
   symphony: ["What a tune!", "Play me a duet!"],
   together: ["Two seeds, one bloom!", "A flower for a friend."],
   community: ["We grow together.", "Meet the gardeners!"],
+  social: [
+    "Visit a neighbor!",
+    "So many gardens!",
+    "Search a friend?",
+    "Play together soon!",
+    "Say hi to the meadow!",
+    "Whose garden next?",
+  ],
   season: ["Let it blossom!", "A new season awaits."],
   fusion: ["Count the pairs!", "Five at once?"],
   home: [

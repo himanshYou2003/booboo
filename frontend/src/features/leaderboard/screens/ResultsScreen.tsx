@@ -9,31 +9,41 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { Heading, ui, Go, Tile } from "../../../components/layout";
+import { Pager } from "../../../components/Pager";
 import { Btn, s } from "../../../components/controls";
 import { GardenCup } from "../components/GardenCup";
 import { Standings } from "../components/Standings";
 import { Icon } from "../../../components/art";
 import { t } from "../../../components/theme";
 import { Standing, Result } from "../../../progress/score";
+import type { Save } from "../../../progress/game";
+import { useScoreSummary } from "../../../hooks/useScoreSummary";
 import { request } from "../../../services/remote";
 import { Account } from "../../auth/services/session";
 import { label } from "../../../engine/puzzle";
 import { useQuery } from "@tanstack/react-query";
 type Rankings = { top: Standing[]; me: Standing | null };
+const RECENT_HISTORY_LIMIT = 50;
+
 export function Results({
   user,
+  save,
   history,
   go,
   items,
   revision,
 }: {
   user: Account | null;
+  save: Save;
   history: boolean;
   go: Go;
   items: Result[];
   revision: number;
 }) {
   const { width, height } = useWindowDimensions();
+  const [page, setPage] = useState(0);
+  const pageSize = 20;
+  const summary = useScoreSummary(save.records);
   const ranks = useQuery({
     queryKey: ["rankings", user?.name, revision],
     enabled: !history || !!user,
@@ -41,17 +51,28 @@ export function Results({
     queryFn: () => request<Rankings>("leaderboard", "GET", user?.token),
   });
   const scores = useQuery({
-    queryKey: ["history", user?.name, revision],
+    queryKey: ["history", user?.name, revision, page],
     enabled: history && !!user,
     queryFn: () =>
       request<{ items: Result[]; total: number }>(
-        "me/history",
+        "me/history?page=" + page,
         "GET",
         user!.token,
       ),
   });
   const board = history && !user ? { top: [], me: null } : ranks.data;
-  const data = user ? scores.data : { items, total: items.length };
+  const recentItems = items.slice(0, RECENT_HISTORY_LIMIT);
+  const data = user
+    ? scores.data
+      ? {
+          items: scores.data.items,
+          total: Math.min(RECENT_HISTORY_LIMIT, scores.data.total),
+        }
+      : undefined
+    : {
+        items: recentItems.slice(page * pageSize, (page + 1) * pageSize),
+        total: recentItems.length,
+      };
   const error = history
     ? !!user && (ranks.isError || scores.isError)
     : ranks.isError;
@@ -60,16 +81,17 @@ export function Results({
     if (history && user) void scores.refetch();
   }
   const me = board?.me;
+  const localBest = Math.max(
+    summary?.best ?? 0,
+    items.reduce((a, b) => Math.max(a, b.score), 0),
+  );
 
   const stats = (
     <ScoreStats
       stats={[
         ["Rank", me?.rank, "#"],
-        ["Classic pts", me?.total],
-        [
-          "High score",
-          me?.best ?? items.reduce((a, b) => Math.max(a, b.score), 0),
-        ],
+        ["Classic pts", me?.total ?? summary?.classic],
+        ["High score", me?.best ?? localBest],
       ]}
     />
   );
@@ -93,10 +115,18 @@ export function Results({
       action={() => go("signin")}
     />
   );
-  if (history)
+  if (history) {
+    const pages = Math.max(1, Math.ceil((data?.total ?? 0) / pageSize));
     return (
       <>
-        <Heading title="Score history" label="Top 10 finishes" />
+        <Heading
+          title="Score history"
+          label={
+            data?.total
+              ? `Recent ${data.total} ${data.total === 1 ? "finish" : "finishes"}`
+              : "Recent finishes"
+          }
+        />
         {sync}
         {error ? (
           <>
@@ -111,7 +141,8 @@ export function Results({
           <>
             {stats}
             {signin}
-            {data?.items.slice(0, 10).map((r) => (
+            {pages > 1 && <Pager page={page} pages={pages} turn={setPage} />}
+            {data.items.map((r) => (
               <View key={r.id} style={ui.tile}>
                 <View style={{ flex: 1 }}>
                   <Text style={ui.lead}>
@@ -131,7 +162,8 @@ export function Results({
                 </Text>
               </View>
             ))}
-            {data?.total === 0 && (
+            {pages > 1 && <Pager page={page} pages={pages} turn={setPage} />}
+            {data.total === 0 && (
               <Text style={s.text}>
                 Complete a puzzle to record your first score.
               </Text>
@@ -142,6 +174,7 @@ export function Results({
         )}
       </>
     );
+  }
   const populated = !!board?.top.length;
   const compact = height < 740;
   const paused = ranks.fetchStatus === "paused";

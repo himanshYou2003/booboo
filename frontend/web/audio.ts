@@ -1,7 +1,14 @@
+import { soundPacks, type SoundPackId } from "../src/content/market";
+
 // One context allows overlapping tones without an HTML media load per merge.
 let context: AudioContext | undefined;
+let activePack: SoundPackId = "marimba";
 // Keep the most recent four maximum-power chords when inputs overlap.
 const voices = new Set<OscillatorNode>();
+export function setSoundPack(pack?: string) {
+  activePack =
+    pack && pack in soundPacks ? (pack as SoundPackId) : "marimba";
+}
 export function prepare() {
   return () => {};
 }
@@ -42,15 +49,18 @@ function sound(
           oldest.stop(now);
         }
       }
+      const preset = soundPacks[activePack];
       const voice = ctx.createOscillator();
       const gain = ctx.createGain();
+      voice.type = preset.wave;
+      voice.detune.value = preset.detune;
       voice.frequency.value = 261.63 * 2 ** (semitones / 12) * ratio;
       gain.gain.setValueAtTime(0, now);
       gain.gain.linearRampToValueAtTime(
         (chord ? 0.09 : 0.17) * ratio,
-        now + 0.018,
+        now + preset.attack,
       );
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + preset.decay);
       voice.connect(gain).connect(ctx.destination);
       voice.onended = () => {
         voices.delete(voice);
@@ -59,7 +69,7 @@ function sound(
       };
       voice.start(now);
       voices.add(voice);
-      voice.stop(now + 1);
+      voice.stop(now + preset.decay);
     }
   }
 }

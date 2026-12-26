@@ -10,8 +10,16 @@ import { playerRoutes } from "./routes/players";
 import { catalogRoutes } from "./routes/catalog";
 import { scoreRoutes } from "./controllers/scores";
 
-export function api(db: Db, origins: string[] = []) {
-  const app = fastify({ bodyLimit, logger: false });
+export function api(
+  db: Db,
+  origins: string[] = [],
+  options: { trustProxy?: boolean } = {},
+) {
+  const app = fastify({
+    bodyLimit,
+    logger: false,
+    trustProxy: options.trustProxy ?? false,
+  });
   registerHttp(app, origins);
   // Register endpoints only after CORS and the rate limiter have installed their hooks.
   app.register(async (routes) => {

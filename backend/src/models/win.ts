@@ -21,3 +21,12 @@ export const historyQuery = z.object({
 });
 export type Win = z.infer<typeof winSchema>;
 export const wins = (db: Db) => db.collection<Win>("wins");
+
+export type BestScore = {
+  _id: string;
+  user: string;
+  key: string;
+  classic: boolean;
+  score: number;
+};
+export const bestScores = (db: Db) => db.collection<BestScore>("bestScores");

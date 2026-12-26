@@ -1,8 +1,10 @@
 import { Legendary } from "../features/gameplay/components/Legendary";
 import { Adventure } from "../features/adventure/Adventure";
 import { LivingGarden } from "../features/living/LivingGarden";
+import { MarketScreen } from "../features/market/MarketScreen";
 import { Together } from "../features/together/Together";
 import { Community, DailyCommunity } from "../features/community/Community";
+import { SocialHub } from "../features/social/SocialHub";
 import { Botany } from "../features/botany/Botany";
 import { Symphony } from "../features/symphony/Symphony";
 import React from "react";
@@ -30,9 +32,9 @@ type PanelName = Exclude<Screen, "home" | "game" | "classic" | "treasures">;
 type Panel = React.ComponentType<ScreenProps>;
 const scores =
   (history: boolean): Panel =>
-  ({ user, go, journal }) => (
+  ({ user, save, go, journal }) => (
     <Results
-      {...{ user, go, history }}
+      {...{ user, save, go, history }}
       revision={journal.revision}
       items={journal.items}
     />
@@ -58,7 +60,9 @@ export const panels: Record<PanelName, Panel> = {
   season: (props) => <Adventure {...props} seasonal />,
   adventure: Adventure,
   living: LivingGarden,
+  market: MarketScreen,
   community: Community,
+  social: SocialHub,
   together: Together,
   botany: Botany,
   symphony: Symphony,

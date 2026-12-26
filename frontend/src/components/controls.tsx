@@ -19,17 +19,17 @@ export const s = StyleSheet.create({
   },
   panel: {
     paddingHorizontal: 8,
-    gap: 14,
+    gap: 12,
     alignItems: "center",
   },
   button: {
     backgroundColor: t.sage,
-    paddingHorizontal: 15,
+    paddingHorizontal: 16,
     minHeight: 45,
-    borderRadius: 26,
-    borderWidth: 1.5,
-    borderColor: "#25573655",
-    boxShadow: "0 3px 0 #305f40, inset 0 2px 0 #ffffff75",
+    borderRadius: 24,
+    borderWidth: 1.6,
+    borderColor: "#25573666",
+    boxShadow: "0 3px 0 #265439, inset 0 2px 0 #ffffff85",
     flexDirection: "row",
     gap: 7,
     alignItems: "center",
@@ -70,16 +70,20 @@ export function Btn({
       onPress={action}
       style={({ pressed }) => [
         s.button,
-        active && { backgroundColor: ink },
+        active && {
+          backgroundColor: "#125542",
+          borderColor: "#0c382c",
+          boxShadow: "0 3px 0 #092c22, inset 0 2px 0 #4ab89255",
+        },
         style,
         { opacity: disabled ? 0.48 : 1 },
         pressed && {
           transform: [
-            { translateY: 3 },
+            { translateY: 2.5 },
             { perspective: 480 },
-            { rotateX: "8deg" },
+            { rotateX: "6deg" },
           ],
-          boxShadow: "0 1px 0 #305f40",
+          boxShadow: active ? "0 1px 0 #092c22" : "0 1px 0 #265439",
         },
       ]}
     >
@@ -103,8 +107,8 @@ export const nav = (
       paddingHorizontal: 24,
       minHeight: 49,
       boxShadow: "0 3px 10px #0d352f50",
-      borderColor: "#ffffff66",
-      borderWidth: 1,
+      borderColor: "#ffe19a66",
+      borderWidth: 1.5,
     }}
     action={action}
   />

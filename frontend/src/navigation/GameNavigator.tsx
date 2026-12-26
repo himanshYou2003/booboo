@@ -46,9 +46,12 @@ import {
   NativeStackScreenProps,
 } from "@react-navigation/native-stack";
 import { screens, Routes } from "./routes";
+import { nextStack } from "./stack";
+import { clearScreenTabs } from "./tabState";
 import { useGame, GameState, PlayerProps } from "../hooks/useGame";
 import { panels } from "./panels";
 import { Meadow } from "../components/Meadow";
+import { setSoundPack } from "../platform/audio";
 const Stack = createNativeStackNavigator<Routes>();
 const Context = React.createContext<GameState | null>(null);
 
@@ -89,6 +92,9 @@ export function GameNavigator(props: PlayerProps) {
       sub.remove();
     };
   }, [ready, nav, receive]);
+  useEffect(() => {
+    setSoundPack(state.save.world?.soundPack);
+  }, [state.save.world?.soundPack]);
   if (!state.ready)
     return state.error ? (
       <Text>Local game unavailable. Save left untouched.</Text>
@@ -153,27 +159,26 @@ function switchScreen(
   names: string[],
 ) {
   if (q === screen) return;
-  if (q === "home") {
-    dispatch(CommonActions.reset({ index: 0, routes: [{ name: "home" }] }));
-  } else if (q === "game") {
-    // A new puzzle supersedes previous boards, but keeps its launch screen.
+  if (q === "home") clearScreenTabs();
+  const current = names as Screen[];
+  const next = nextStack(current, q);
 
-    const latestMap = names.lastIndexOf("classic");
-    const history = names.filter(
-      (name, i) =>
-        name !== "game" &&
-        name !== "win" &&
-        (name !== "classic" || i === latestMap),
-    );
-    dispatch(
-      CommonActions.reset({
-        index: history.length,
-        routes: [...history.map((name) => ({ name })), { name: "game" }],
-      }),
-    );
-  } else if (q === "help" || q === "win" || q === "classic") {
+  // Fast path: pure single push onto the existing stack preserves route keys
+  // and native stack history without resetting.
+  if (
+    next.length === current.length + 1 &&
+    current.every((name, i) => name === next[i])
+  ) {
     dispatch(StackActions.push(q));
-  } else dispatch(CommonActions.navigate(q, undefined, { pop: true }));
+    return;
+  }
+
+  dispatch(
+    CommonActions.reset({
+      index: next.length - 1,
+      routes: next.map((name) => ({ name })),
+    }),
+  );
 }
 
 type RouteProps = NativeStackScreenProps<Routes, Screen>;
@@ -252,7 +257,10 @@ function ActiveScreen({ navigation, route }: RouteProps) {
       ) : win || ranking ? (
         <Daybreak quiet={ranking} />
       ) : game ? (
-        <Valley secret={save.current.mode === "secret"} />
+        <Valley
+          secret={save.current.mode === "secret"}
+          theme={save.world?.boardTheme}
+        />
       ) : (
         screen !== "classic" && <Meadow night={treasures && save.night} />
       )}
@@ -284,45 +292,60 @@ function ActiveScreen({ navigation, route }: RouteProps) {
             backgroundColor: home ? "#fffae610" : undefined,
           }}
         >
-          <ScrollView
-            ref={scroll}
-            key={screen}
-            keyboardShouldPersistTaps="handled"
-            contentContainerStyle={{
-              flexGrow: 1,
-              justifyContent: ranking ? "flex-start" : "center",
-              alignItems: "center",
-              paddingVertical: game || win || ranking ? 6 : gap,
-              gap: game || win || ranking ? 0 : gap,
-            }}
-            bounces={false}
-          >
-            {error && <Text style={s.text}>Progress could not be saved.</Text>}
-            {home ? (
+          {home ? (
+            <View
+              style={{
+                flex: 1,
+                alignItems: "center",
+                paddingVertical: Math.min(gap, 10),
+                overflow: "hidden",
+              }}
+            >
+              {error && <Text style={s.text}>Progress could not be saved.</Text>}
               <Home
                 {...{ save, start, go, reduced }}
                 user={user?.name}
                 width={w}
               />
-            ) : game ? (
-              <PuzzleScreen
-                {...{ save, set, reduced, go }}
-                record={journal.record}
-              />
-            ) : treasures ? (
-              <Treasures {...{ save, set, start, reduced }} width={w} />
-            ) : Panel ? (
-              <View
-                style={
-                  win || ranking
-                    ? { width: w, flexGrow: 1 }
-                    : [s.panel, { width: w, paddingVertical: 23, gap: 13 }]
-                }
-              >
-                <Panel {...state} {...{ go, start, details }} />
-              </View>
-            ) : null}
-          </ScrollView>
+            </View>
+          ) : (
+            <ScrollView
+              ref={scroll}
+              key={screen}
+              keyboardShouldPersistTaps="handled"
+              contentContainerStyle={{
+                flexGrow: 1,
+                justifyContent:
+                  game || win || screen === "signin" || screen === "signup"
+                    ? "center"
+                    : "flex-start",
+                alignItems: "center",
+                paddingVertical: game || win || ranking ? 6 : 8,
+                gap: game || win || ranking ? 0 : gap,
+              }}
+              bounces={false}
+            >
+              {error && <Text style={s.text}>Progress could not be saved.</Text>}
+              {game ? (
+                <PuzzleScreen
+                  {...{ save, set, reduced, go }}
+                  record={journal.record}
+                />
+              ) : treasures ? (
+                <Treasures {...{ save, set, start, reduced }} width={w} />
+              ) : Panel ? (
+                <View
+                  style={
+                    win || ranking
+                      ? { width: w, flexGrow: 1 }
+                      : [s.panel, { width: w, paddingVertical: 10, gap: 12 }]
+                  }
+                >
+                  <Panel {...state} {...{ go, start, details }} />
+                </View>
+              ) : null}
+            </ScrollView>
+          )}
           {roaming && (
             <View
               style={{

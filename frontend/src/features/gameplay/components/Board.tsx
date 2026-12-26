@@ -126,6 +126,18 @@ export function Board({
     }
     previousCount.current = run.path.length;
   }, [run.path.length, reduced]);
+  // The final touch replaces this board with the win screen. Suppress the
+  // browser's follow-up mouse click so it cannot press a newly mounted button.
+  const surface = useRef<View>(null);
+  React.useEffect(() => {
+    if (Platform.OS !== "web") return;
+    const node = surface.current as unknown as HTMLElement | null;
+    const preventClick = (e: TouchEvent) => {
+      if (e.cancelable) e.preventDefault();
+    };
+    node?.addEventListener("touchend", preventClick, { passive: false });
+    return () => node?.removeEventListener("touchend", preventClick);
+  }, []);
   const origin = useRef({ x: 0, y: 0 });
   function hit(e: GestureResponderEvent) {
     const a = Math.floor((e.nativeEvent.pageX - origin.current.x) / unit),
@@ -134,6 +146,7 @@ export function Board({
   }
   return (
     <View
+      ref={surface}
       style={{
         width: size,
         height: size,

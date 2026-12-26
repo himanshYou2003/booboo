@@ -1,65 +1,159 @@
 import { Db } from "mongodb";
 
-import { players, wins } from "../models";
+import { bestScores, players, wins } from "../models";
 
 import { Standing } from "../engine/domain";
 
-export async function leaderboard(db: Db, own: string | null) {
-  // Reduce each puzzle to its highest verified finish before summing campaign points.
-  const rows = await players(db)
-    .aggregate<Standing & { mine: boolean }>([
-      { $match: { "account.name": { $exists: true } } },
-      { $project: { name: "$account.name" } },
+export async function recordVerifiedWinScore(
+  db: Db,
+  userId: string,
+  key: string,
+  score: number,
+) {
+  const classic = key.startsWith("classic/");
+  const id = userId + ":" + key;
+  const previous = await bestScores(db).findOneAndUpdate(
+    { _id: id },
+    {
+      $setOnInsert: { user: userId, key, classic },
+      $max: { score },
+    },
+    { upsert: true, returnDocument: "before" },
+  );
+  const delta = classic ? (previous ? Math.max(0, score - previous.score) : score) : 0;
+  const levelsDelta = classic && !previous ? 1 : 0;
+  if (!previous || score > previous.score) {
+    await players(db).updateOne(
+      { _id: userId },
       {
-        $lookup: {
-          from: wins(db).collectionName,
-          localField: "_id",
-          foreignField: "user",
-          pipeline: [
-            { $group: { _id: "$key", points: { $max: "$score" } } },
-            {
-              $project: {
-                points: 1,
-                classic: {
-                  $regexMatch: { input: "$_id", regex: "^classic/" },
+        $inc: {
+          "leaderboard.total": delta,
+          "leaderboard.levels": levelsDelta,
+        },
+        $max: { "leaderboard.best": score },
+      },
+    );
+  }
+}
+
+export async function backfillMissingLeaderboard(db: Db) {
+  const col = players(db);
+  for (;;) {
+    const missing = await col
+      .find(
+        { "account.name": { $exists: true }, leaderboard: { $exists: false } },
+        { projection: { _id: 1 } },
+      )
+      .limit(500)
+      .toArray();
+    if (!missing.length) return;
+    const ids = missing.map((doc) => doc._id);
+    const stats = await wins(db)
+      .aggregate<{
+        _id: string;
+        best: number;
+        total: number;
+        levels: number;
+      }>([
+        { $match: { user: { $in: ids } } },
+        {
+          $group: {
+            _id: { user: "$user", key: "$key" },
+            points: { $max: "$score" },
+          },
+        },
+        {
+          $project: {
+            user: "$_id.user",
+            points: 1,
+            classic: {
+              $regexMatch: { input: "$_id.key", regex: "^classic/" },
+            },
+          },
+        },
+        {
+          $group: {
+            _id: "$user",
+            best: { $max: "$points" },
+            total: { $sum: { $cond: ["$classic", "$points", 0] } },
+            levels: { $sum: { $cond: ["$classic", 1, 0] } },
+          },
+        },
+      ])
+      .toArray();
+    const byUser = new Map(stats.map((row) => [row._id, row]));
+    await col.bulkWrite(
+      ids.map((_id) => {
+        const row = byUser.get(_id);
+        return {
+          updateOne: {
+            filter: { _id, leaderboard: { $exists: false } },
+            update: {
+              $set: {
+                leaderboard: {
+                  total: row?.total ?? 0,
+                  best: row?.best ?? 0,
+                  levels: row?.levels ?? 0,
                 },
               },
             },
-            {
-              $group: {
-                _id: null,
-                best: { $max: "$points" },
-                total: { $sum: { $cond: ["$classic", "$points", 0] } },
-                levels: { $sum: { $cond: ["$classic", 1, 0] } },
-              },
-            },
-          ],
-          as: "stats",
-        },
-      },
-      {
-        $set: {
-          best: { $ifNull: [{ $first: "$stats.best" }, 0] },
-          total: { $ifNull: [{ $first: "$stats.total" }, 0] },
-          levels: { $ifNull: [{ $first: "$stats.levels" }, 0] },
-          mine: { $eq: ["$_id", own] },
-        },
-      },
-      {
-        $set: {
-          sortKey: { negative: { $multiply: ["$total", -1] }, name: "$name" },
-        },
-      },
-      {
-        $setWindowFields: {
-          sortBy: { sortKey: 1 },
-          output: { rank: { $documentNumber: {} } },
-        },
-      },
-      { $match: { $or: [{ rank: { $lte: 50 } }, { mine: true }] } },
-      { $sort: { rank: 1 } },
-      { $project: { _id: 0, stats: 0, sortKey: 0 } },
-    ])
+          },
+        };
+      }),
+      { ordered: false },
+    );
+    if (missing.length < 500) return;
+  }
+}
+
+export async function leaderboard(db: Db, own: string | null) {
+  await backfillMissingLeaderboard(db);
+  const col = players(db);
+  const topDocs = await col
+    .find(
+      { "account.name": { $exists: true } },
+      { projection: { _id: 1, "account.name": 1, leaderboard: 1 } },
+    )
+    .sort({ "leaderboard.total": -1, "account.name": 1 })
+    .limit(50)
     .toArray();
-  return { top: rows.slice(0, 50), me: rows.find((r) => r.mine) ?? null };
+  const top: (Standing & { mine: boolean })[] = topDocs.map((doc, index) => {
+    const account = "account" in doc ? doc.account : undefined;
+    const stats = "leaderboard" in doc ? doc.leaderboard : undefined;
+    return {
+      name: account?.name ?? "",
+      total: stats?.total ?? 0,
+      best: stats?.best ?? 0,
+      levels: stats?.levels ?? 0,
+      rank: index + 1,
+      mine: doc._id === own,
+    };
+  });
+  let me = top.find((r) => r.mine) ?? null;
+  if (own && !me) {
+    const doc = await col.findOne(
+      { _id: own, "account.name": { $exists: true } },
+      { projection: { _id: 1, "account.name": 1, leaderboard: 1 } },
+    );
+    if (doc && "account" in doc) {
+      const total = doc.leaderboard?.total ?? 0;
+      const name = doc.account.name;
+      const ahead = await col.countDocuments({
+        "account.name": { $exists: true },
+        $or: [
+          { "leaderboard.total": { $gt: total } },
+          { "leaderboard.total": total, "account.name": { $lt: name } },
+        ],
+      });
+      me = {
+        name,
+        total,
+        best: doc.leaderboard?.best ?? 0,
+        levels: doc.leaderboard?.levels ?? 0,
+        rank: ahead + 1,
+        mine: true,
+      };
+    }
+  }
+  return { top, me };
 }

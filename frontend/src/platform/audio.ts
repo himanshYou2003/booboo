@@ -15,6 +15,17 @@ const notes = [
 // between moves and spread preparation over frames outside the collision.
 type Voice = ReturnType<typeof createAudioPlayer>;
 const pool = new Map<number, Voice>();
+let packRate = 1;
+export function setSoundPack(pack?: string) {
+  packRate =
+    pack === "music_box"
+      ? 1.12
+      : pack === "harp"
+        ? 0.94
+        : pack === "crystal_bells"
+          ? 1.25
+          : 1;
+}
 function voice(index: number, low = false) {
   const id = index + (low ? 10 : 0);
   let player = pool.get(id);
@@ -47,6 +58,7 @@ export function prepare() {
 function strike(index: number, volume: number, low = false) {
   try {
     const player = voice(index, low);
+    player.setPlaybackRate((low ? 0.5 : 1) * packRate);
     player.volume = volume;
     if (player.currentTime > 0 || player.playing)
       void player

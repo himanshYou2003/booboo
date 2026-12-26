@@ -35,9 +35,15 @@ const base = z.strictObject({
 export const guestSchema = base.extend({
   _id: z.string().regex(/^[a-f0-9]{64}$/),
 });
+export const leaderboardStatsSchema = z.strictObject({
+  total: z.int().nonnegative(),
+  best: z.int().nonnegative(),
+  levels: z.int().nonnegative(),
+});
 export const userSchema = base.extend({
   _id: z.string().regex(/^user:[A-Za-z0-9_-]{43}$/),
   account: accountSchema,
+  leaderboard: leaderboardStatsSchema.optional(),
 });
 export type User = z.infer<typeof userSchema>;
 export type Player = User | z.infer<typeof guestSchema>;

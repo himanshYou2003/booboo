@@ -109,8 +109,8 @@ export function ProfileScreen({
           </View>
         </>
       )}
-      <View style={[styles.menu, { marginTop: compact ? 4 : 16 }]}>
-        {links.map(([route, title], i) => (
+      <View style={[styles.menu, { marginTop: compact ? 4 : 8 }]}>
+        {links.map(([route, title]) => (
           <Pressable
             key={route}
             accessibilityRole="button"
@@ -123,9 +123,9 @@ export function ProfileScreen({
             style={({ pressed }) => [
               styles.link,
               {
-                minHeight: compact ? 54 : 64,
-                borderTopWidth: i ? 1 : 0,
-                opacity: pressed ? 0.56 : 1,
+                minHeight: compact ? 54 : 60,
+                transform: [{ translateY: pressed ? 2 : 0 }],
+                opacity: pressed ? 0.9 : 1,
               },
             ]}
           >
@@ -134,11 +134,15 @@ export function ProfileScreen({
             </View>
             <Text style={[s.text, styles.linkTitle]}>{title}</Text>
             {route === "collection" && (
-              <Text style={ui.small}>
-                {records.length.toLocaleString("en-US")}
-              </Text>
+              <View style={styles.countPill}>
+                <Text style={styles.countText}>
+                  {records.length.toLocaleString("en-US")}
+                </Text>
+              </View>
             )}
-            <Icon icon="next" size={17} color={t.muted} />
+            <View style={styles.chev}>
+              <Icon icon="next" size={13} color="#5c4020" />
+            </View>
           </Pressable>
         ))}
       </View>
@@ -176,19 +180,64 @@ export function ProfileScreen({
 }
 
 const styles = StyleSheet.create({
-  identity: { alignItems: "center", gap: 8, width: "100%" },
+  identity: {
+    alignItems: "center",
+    gap: 6,
+    width: "100%",
+    backgroundColor: "#fffdf5",
+    borderRadius: 24,
+    borderWidth: 1.8,
+    borderColor: "#7c4f2a44",
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    boxShadow: "0 4px 0 #5c3a1d24, inset 0 2px 0 #ffffff",
+  },
   bouquet: { flexDirection: "row", alignItems: "flex-end" },
-  name: { fontFamily: "BloomDisplay", fontSize: 30 },
+  name: { fontFamily: "BloomDisplay", fontSize: 28 },
   auth: { minWidth: 112, minHeight: 46 },
-  menu: { width: "100%", maxWidth: 360 },
+  menu: { width: "100%", maxWidth: 360, gap: 9 },
   link: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 13,
-    paddingHorizontal: 5,
+    gap: 12,
+    paddingHorizontal: 12,
     paddingVertical: 10,
-    borderTopColor: "#32644029",
+    backgroundColor: "#fffdf5",
+    borderRadius: 20,
+    borderWidth: 1.6,
+    borderColor: "#7c4f2a42",
+    boxShadow:
+      "0 3px 0 #5c3a1d24, inset 0 2px 0 #ffffff, inset 0 -3px 0 #f4e3b866",
   },
-  glyph: { width: 32, alignItems: "center" },
-  linkTitle: { flex: 1, textAlign: "left", fontSize: 17 },
+  glyph: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: "#eef6e8",
+    borderWidth: 1.2,
+    borderColor: "#25573626",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  linkTitle: { flex: 1, textAlign: "left", fontSize: 16.5 },
+  countPill: {
+    backgroundColor: "#e4f4e6",
+    borderRadius: 99,
+    paddingHorizontal: 9,
+    paddingVertical: 2,
+  },
+  countText: {
+    fontFamily: t.body,
+    fontSize: 12,
+    fontWeight: "700",
+    color: "#125542",
+  },
+  chev: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: "#f3ebd2",
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });

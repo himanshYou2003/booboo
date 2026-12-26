@@ -88,7 +88,18 @@ export function Auth({
           ? "Your guest progress moves to your new account. Your companion uses this name privately. A garden name appears in the Top 50."
           : "Your guest progress will be combined with this account’s garden. Signing out starts a fresh guest game."}
       </Text>
-      <View style={{ width: "100%", gap: 7 }}>
+      <View
+        style={{
+          width: "100%",
+          backgroundColor: "#fffdf5",
+          borderRadius: 22,
+          borderWidth: 1.6,
+          borderColor: "#7c4f2a42",
+          padding: 16,
+          gap: 8,
+          boxShadow: "0 4px 0 #5c3a1d24, inset 0 2px 0 #ffffff",
+        }}
+      >
         {signup && (
           <>
             <Text style={ui.lead}>What should your companion call you?</Text>
@@ -120,11 +131,13 @@ export function Auth({
           onChangeText={address}
         />
         <View
-          style={[ui.line, { justifyContent: "space-between", marginTop: 8 }]}
+          style={[ui.line, { justifyContent: "space-between", marginTop: 6 }]}
         >
           <Text style={ui.lead}>Password</Text>
           <Pressable accessibilityRole="button" onPress={() => reveal(!show)}>
-            <Text style={ui.small}>{show ? "Hide" : "Show"}</Text>
+            <Text style={[ui.small, { color: "#125542", fontWeight: "700" }]}>
+              {show ? "Hide" : "Show"}
+            </Text>
           </Pressable>
         </View>
         <TextInput

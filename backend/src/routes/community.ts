@@ -1,8 +1,8 @@
 import type { FastifyInstance } from "fastify";
 import type { Db } from "mongodb";
 import { z } from "zod";
-import { points, reconstruct } from "../engine/domain";
-import { players, wins } from "../models";
+import { points, reconstruct, trophyFor, type Trophy } from "../engine/domain";
+import { communityCache, players, wins } from "../models";
 import { member } from "../middleware/identity";
 import { resolve } from "../validators/progress";
 
@@ -100,25 +100,62 @@ async function dailySummary(db: Db, day: number) {
   };
 }
 
-// Share in-flight queries and short-lived anonymous totals across requests.
+// Share in-flight queries in memory AND share short-lived anonymous totals
+// across horizontally scaled API instances via MongoDB TTL cache.
 // No personal contribution or public visibility decision is cached here.
-function memo<T>(read: (key: number) => Promise<T>) {
+function sharedMemo<T>(
+  db: Db,
+  prefix: string,
+  ttlMs: number,
+  read: (key: number) => Promise<T>,
+  shouldShare: (value: T) => boolean = () => true,
+) {
   const entries = new Map<number, { until: number; result: Promise<T> }>();
+  const cache = communityCache(db);
   return (key: number) => {
     const old = entries.get(key);
     if (old && old.until > Date.now()) return old.result;
-    if (entries.size >= 8) entries.delete(entries.keys().next().value!);
-    const result = read(key).catch((error) => {
+    if (entries.size >= 32) entries.delete(entries.keys().next().value!);
+    const cacheId = prefix + ":" + key;
+    const result = (async () => {
+      const stored = await cache.findOne({
+        _id: cacheId,
+        expires: { $gt: new Date() },
+      });
+      if (stored) return stored.value as T;
+      const computed = await read(key);
+      if (shouldShare(computed)) {
+        await cache
+          .updateOne(
+            { _id: cacheId },
+            {
+              $set: {
+                value: computed,
+                expires: new Date(Date.now() + ttlMs),
+              },
+            },
+            { upsert: true },
+          )
+          .catch(() => undefined);
+      }
+      return computed;
+    })().catch((error) => {
       entries.delete(key);
       throw error;
     });
-    entries.set(key, { until: Date.now() + 15000, result });
+    entries.set(key, { until: Date.now() + ttlMs, result });
     return result;
   };
 }
 export function communityRoutes(app: FastifyInstance, db: Db) {
-  const totals = memo((start) => forest(db, start));
-  const daily = memo((day) => dailySummary(db, day));
+  const totals = sharedMemo(db, "forest", 15000, (start) => forest(db, start));
+  const daily = sharedMemo(
+    db,
+    "daily",
+    15000,
+    (day) => dailySummary(db, day),
+    (value) => !("waiting" in value && value.waiting),
+  );
   app.get("/v1/community", async (req) => {
     const account = req.headers.authorization ? await member(db, req) : null;
     const start = eventStart(Date.now());
@@ -151,19 +188,31 @@ export function communityRoutes(app: FastifyInstance, db: Db) {
     return daily(day);
   });
   app.get("/v1/community/gardens", async (req) => {
-    const { after, name } = z
+    const { after, name, q } = z
       .strictObject({
         after: z.string().trim().min(1).max(50).optional(),
         name: z.string().trim().min(1).max(50).optional(),
+        q: z.string().trim().min(1).max(50).optional(),
       })
       .parse(req.query);
+    const escaped = q ? q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") : undefined;
+    const nameFilter = name
+      ? name
+      : escaped
+        ? {
+            $regex: escaped,
+            $options: "i",
+            ...(after ? { $gt: after } : {}),
+          }
+        : after
+          ? { $gt: after }
+          : { $exists: true };
     const rows = await players(db)
       .aggregate([
         {
           $match: {
             "save.world.publicGarden": true,
-            "account.name":
-              name ?? (after ? { $gt: after } : { $exists: true }),
+            "account.name": nameFilter,
           },
         },
         { $sort: { "account.name": 1 } },
@@ -176,16 +225,96 @@ export function communityRoutes(app: FastifyInstance, db: Db) {
             season: "$save.world.season",
             weather: "$save.world.weather",
             slots: { $slice: [{ $ifNull: ["$save.world.slots", []] }, 5] },
+            proofs: {
+              $cond: [
+                { $eq: ["$save.world.shareTrophies", true] },
+                { $slice: [{ $ifNull: ["$save.world.trophies", []] }, 5] },
+                [],
+              ],
+            },
             decor: {
               $setIntersection: [
                 { $ifNull: ["$save.world.decor", []] },
                 [0, 1, 2, 3],
               ],
             },
+            props: {
+              $cond: [
+                { $gt: [{ $size: { $ifNull: ["$save.world.props", []] } }, 0] },
+                { $slice: [{ $ifNull: ["$save.world.props", []] }, 16] },
+                "$$REMOVE",
+              ],
+            },
+            companion: {
+              $cond: [
+                {
+                  $and: [
+                    { $ne: ["$save.pip", false] },
+                    { $ne: [{ $ifNull: ["$save.companion", ""] }, ""] },
+                    { $ne: ["$save.companion", "pip"] },
+                  ],
+                },
+                "$save.companion",
+                "$$REMOVE",
+              ],
+            },
+            accessory: {
+              $cond: [
+                { $gt: [{ $ifNull: ["$save.world.accessory", 0] }, 0] },
+                "$save.world.accessory",
+                "$$REMOVE",
+              ],
+            },
+            marketAccessory: {
+              $cond: [
+                { $ne: [{ $ifNull: ["$save.world.marketAccessory", ""] }, ""] },
+                "$save.world.marketAccessory",
+                "$$REMOVE",
+              ],
+            },
+            stages: {
+              $cond: [
+                { $gt: [{ $size: { $ifNull: ["$save.world.stages", []] } }, 0] },
+                { $slice: [{ $ifNull: ["$save.world.stages", []] }, 40] },
+                "$$REMOVE",
+              ],
+            },
+            rewards: {
+              $cond: [
+                { $gt: [{ $size: { $ifNull: ["$save.world.rewards", []] } }, 0] },
+                { $slice: [{ $ifNull: ["$save.world.rewards", []] }, 16] },
+                "$$REMOVE",
+              ],
+            },
+            dusk: {
+              $cond: [{ $eq: ["$save.world.dusk", true] }, true, "$$REMOVE"],
+            },
+            peak: {
+              $cond: [{ $eq: ["$save.world.peak", 10] }, 10, "$$REMOVE"],
+            },
           },
         },
       ])
       .toArray();
-    return { gardens: rows.slice(0, 6), more: rows.length > 6 };
+    const gardens = rows.slice(0, 6).map(({ proofs, ...garden }) => {
+      const bySeed = new Map<number, Trophy>();
+      for (const { level, path } of proofs) {
+        const trophy = trophyFor(level, path);
+        if (!trophy) continue;
+        const { seed, finish, mask, counts, perfect } = trophy;
+        bySeed.set(seed, { level, seed, finish, mask, counts, perfect });
+      }
+      // Return only displayed, opted-in summaries, in the same order as
+      // their plots. Never serialize the source paths or private album.
+      const trophies: Trophy[] = [];
+      for (const seed of garden.slots) {
+        const trophy = bySeed.get(seed);
+        if (!trophy) continue;
+        trophies.push(trophy);
+        bySeed.delete(seed);
+      }
+      return trophies.length ? { ...garden, trophies } : garden;
+    });
+    return { gardens, more: rows.length > 6 };
   });
 }

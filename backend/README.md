@@ -130,3 +130,9 @@ The optional `POST /v1/playtests` endpoint aggregates submissions by UTC week an
 The separate installation study uses POST requests to `/v1/retention/join`, `/v1/retention/visit` and `/v1/retention/erase`. The server stores a digest of a random credential, the UTC enrollment day and distinct return days 1, 7 and 30. Revocation deletes the sample. Records expire after 91 days. With read-only database access and production settings, run `node --import tsx scripts/playtest-report.ts --production`. Wait for each UTC observation day to close. Results describe consenting online installations and may undercount offline returns.
 
 Startup checks the layout revision and document count before reseeding. Use `npm run seed:production` for an explicit catalog refresh after a manual change.
+
+### Classic trophy compatibility
+
+Deploy this API before clients that sync trophy fields. Older saves may omit all four optional world fields. The private trophyAlbum holds compact winning paths, trophies holds up to five display proofs, trophyGoals stores up to 25 targets and shareTrophies controls public pattern visibility.
+
+The gardens endpoint includes derived patterns only for opted-in public displays. It matches proofs to visible seeds in plot order and omits private paths, goals and album data. Replay validation establishes that the submitted route wins the level. It cannot establish whether someone used help. Public patterns can provide clues to a solution.

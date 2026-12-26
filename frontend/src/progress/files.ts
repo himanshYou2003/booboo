@@ -1,3 +1,4 @@
+import { decodeProof, specimen } from "../engine/trophies";
 import { companions } from "../content/companions";
 import {
   campaign,
@@ -128,6 +129,56 @@ export function parseSave(text: string): Save {
     check(p, s, run);
     valid(!won(reconstruct(p, run).board, p.target));
   }
+  const {
+    trophies = [],
+    trophyAlbum = [],
+    trophyGoals = [],
+    shareTrophies,
+  } = s.world ?? {};
+  valid(
+    Array.isArray(trophies) &&
+      trophies.length <= 5 &&
+      Array.isArray(trophyAlbum) &&
+      trophyAlbum.length <= 12000,
+  );
+  valid(new Set(trophyAlbum).size === trophyAlbum.length);
+  valid(shareTrophies === undefined || typeof shareTrophies === "boolean");
+  const seen = new Set<number>();
+  for (const proof of trophies) {
+    valid(
+      proof && Object.keys(proof).every((k) => ["level", "path"].includes(k)),
+    );
+    const t = specimen(proof);
+    valid(t && s.records["classic/" + (t.level - 1)] && !seen.has(t.seed));
+    seen.add(t.seed);
+  }
+  for (const code of trophyAlbum) {
+    const p = decodeProof(code);
+    valid(p && s.records["classic/" + (p.level - 1)] && specimen(p));
+  }
+  valid(
+    Array.isArray(trophyGoals) &&
+      trophyGoals.length <= 25 &&
+      trophyGoals.every(
+        (g) =>
+          g &&
+          Object.keys(g).every((k) =>
+            ["level", "finish", "counts", "mask"].includes(k),
+          ) &&
+          Number.isInteger(g.level) &&
+          campaign[g.level - 1] &&
+          cells.includes(g.finish) &&
+          Array.isArray(g.counts) &&
+          g.counts.length <= 10 &&
+          g.counts.every(
+            (n: number) =>
+              Number.isInteger(n) && n >= 2 && n <= 24 && n % 2 === 0,
+          ) &&
+          (g.mask === undefined
+            ? g.counts.length > 0
+            : Number.isInteger(g.mask) && g.mask > 0 && g.mask < 1 << 25),
+      ),
+  );
   return s;
 }
 // The legacy table was 1-based. Some browser exports stored array offsets.

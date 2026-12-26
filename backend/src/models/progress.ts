@@ -24,11 +24,28 @@ export const settingsSchema = z.strictObject({
 });
 export const revision = z.int().nonnegative();
 const unlockId = z.string().regex(/^[A-Za-z0-9_-]{1,48}$/);
+const classicLevel = z.int().min(1).max(campaign.length);
+const trophyGoal = z
+  .strictObject({
+    level: classicLevel,
+    finish: cell,
+    counts: z.array(z.int().min(2).max(24).multipleOf(2)).max(10),
+    mask: z.int().min(1).max(0x1ffffff).optional(),
+  })
+  .refine((goal) => goal.mask !== undefined || goal.counts.length > 0);
 const worldSchema = z
   .strictObject({
     season: z.int().min(0).max(7),
     weather: z.int().min(0).max(31),
     slots: z.array(flowerSeed).max(25),
+    trophies: z
+      .array(z.strictObject({ level: classicLevel, path: route.min(1) }))
+      .max(5),
+    trophyAlbum: z
+      .array(z.string().regex(/^[1-9]\d{0,3}:[a-y]{1,10}$/))
+      .max(12000),
+    trophyGoals: z.array(trophyGoal).max(25),
+    shareTrophies: z.boolean(),
     decor: z.array(flowerSeed).max(32),
     nickname: z
       .string()
@@ -59,6 +76,11 @@ const worldSchema = z
     soundtrack: z.array(z.array(cell).min(1).max(10)).max(8),
     species: z.array(z.int().min(0).max(63)).max(64),
     alternate: z.boolean(),
+    unlocked: z.array(unlockId).max(256),
+    boardTheme: unlockId,
+    soundPack: unlockId,
+    props: z.array(unlockId).max(32),
+    marketAccessory: unlockId,
   })
   .partial();
 export const saveSchema = settingsSchema.extend({

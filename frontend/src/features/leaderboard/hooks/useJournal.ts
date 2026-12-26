@@ -8,6 +8,9 @@ import { Puzzle, released } from "../../../content/catalog";
 import type { Save } from "../../../progress/game";
 import { Finish, Result, score } from "../../../progress/score";
 import type { Account } from "../../auth/services/session";
+
+const RECENT_HISTORY_LIMIT = 50;
+
 export function useJournal(
   user: Account | null,
   synced: boolean,
@@ -25,7 +28,10 @@ export function useJournal(
     readLocal(storage)
       .then((raw) => {
         const old: Result[] = JSON.parse(raw ?? "[]");
-        update((prev) => [...prev, ...old]);
+        update((prev) => {
+          const merged = [...prev, ...old];
+          return user ? merged : merged.slice(0, RECENT_HISTORY_LIMIT);
+        });
         ready(true);
       })
       .catch(() => fail(true));
@@ -74,7 +80,10 @@ export function useJournal(
       score: score(p, run.path.length),
       at: new Date().toISOString(),
     };
-    update((old) => [item, ...old]);
+    update((old) => {
+      const next = [item, ...old];
+      return user ? next : next.slice(0, RECENT_HISTORY_LIMIT);
+    });
   }
   return { items, record, revision, error };
 }

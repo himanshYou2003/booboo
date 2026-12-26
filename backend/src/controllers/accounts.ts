@@ -56,6 +56,7 @@ export function accounts(app: FastifyInstance, db: Db) {
         ...(firstName === undefined ? {} : { firstName }),
       },
       save: save === undefined ? initial : validateSave(save),
+      leaderboard: { total: 0, best: 0, levels: 0 },
       revision: 0,
       createdAt: new Date(),
       updatedAt: new Date(),

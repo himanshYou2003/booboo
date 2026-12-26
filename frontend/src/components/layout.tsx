@@ -16,53 +16,86 @@ export type { Screen, Go };
 export const ui = StyleSheet.create({
   over: {
     fontFamily: t.body,
-    color: t.muted,
+    color: "#2b634b",
     fontSize: 11,
-    letterSpacing: 2,
+    fontWeight: "700",
+    letterSpacing: 1.8,
     textTransform: "uppercase",
     textAlign: "center",
   },
-  title: { ...s.heading, fontSize: 32, letterSpacing: -0.6 },
+  title: {
+    ...s.heading,
+    fontFamily: "BloomDisplay",
+    fontSize: 30,
+    letterSpacing: -0.4,
+  },
   small: { ...s.text, fontSize: 14, color: t.muted, lineHeight: 20 },
-  lead: { ...s.text, fontSize: 17, textAlign: "left" },
+  lead: { ...s.text, fontSize: 16.5, textAlign: "left" },
   line: { flexDirection: "row", alignItems: "center", gap: 12, width: "100%" },
   tile: {
     width: "100%",
-    borderBottomWidth: 1,
-    borderBottomColor: "#21644229",
-    paddingVertical: 12,
-    paddingHorizontal: 4,
+    backgroundColor: "#fffdf5",
+    borderRadius: 20,
+    borderWidth: 1.6,
+    borderColor: "#7c4f2a42",
+    paddingVertical: 11,
+    paddingHorizontal: 12,
     flexDirection: "row",
     alignItems: "center",
-    gap: 13,
+    gap: 12,
+    boxShadow:
+      "0 3px 0 #5c3a1d24, inset 0 2px 0 #ffffff, inset 0 -3px 0 #f4e3b866",
   },
   badge: {
     width: 44,
     height: 44,
-    borderRadius: 24,
+    borderRadius: 22,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: t.sage,
+    borderWidth: 1.2,
+    borderColor: "#25573628",
   },
   input: {
     fontFamily: t.body,
     fontSize: 16,
     color: t.ink,
     paddingHorizontal: 16,
-    minHeight: 52,
-    borderRadius: 17,
-    borderWidth: 1.2,
-    borderColor: "#cad8c8",
+    minHeight: 50,
+    borderRadius: 16,
+    borderWidth: 1.6,
+    borderColor: "#7c522d44",
     width: "100%",
-    backgroundColor: "#fffefa",
+    backgroundColor: "#fffef8",
+    boxShadow: "inset 0 2px 3px #14403012",
   },
-  full: { width: "100%", minHeight: 54, borderRadius: 19 },
+  full: { width: "100%", minHeight: 52, borderRadius: 20 },
 });
 export function Heading({ label, title }: { label: string; title: string }) {
   return (
-    <View style={{ gap: 6 }}>
-      <Text style={ui.over}>{label}</Text>
+    <View style={{ alignItems: "center", gap: 6, marginBottom: 2 }}>
+      <View
+        style={{
+          backgroundColor: "#14574214",
+          borderRadius: 99,
+          borderWidth: 1,
+          borderColor: "#14574222",
+          paddingHorizontal: 10,
+          paddingVertical: 3,
+        }}
+      >
+        <Text style={ui.over}>{label}</Text>
+      </View>
       <Text style={ui.title}>{title}</Text>
+      <View
+        style={{
+          width: 34,
+          height: 3,
+          borderRadius: 2,
+          backgroundColor: "#d9a23b",
+          opacity: 0.78,
+        }}
+      />
     </View>
   );
 }
@@ -88,16 +121,34 @@ export function Tile({
       accessibilityRole="button"
       accessibilityLabel={describe && note ? title + ", " + note : title}
       onPress={action}
-      style={({ pressed }) => [ui.tile, { opacity: pressed ? 0.69 : 1 }]}
+      style={({ pressed }) => [
+        ui.tile,
+        pressed && {
+          transform: [{ translateY: 2 }],
+          boxShadow: "0 1px 0 #5c3a1d24",
+          opacity: 0.92,
+        },
+      ]}
     >
       <View style={[ui.badge, { backgroundColor: color }]}>
         {art ?? (icon ? <Icon icon={icon} /> : <Flower seed={2} size={38} />)}
       </View>
-      <View style={{ flex: 1 }}>
+      <View style={{ flex: 1, gap: 1 }}>
         <Text style={ui.lead}>{title}</Text>
         {note && <Text style={[ui.small, { textAlign: "left" }]}>{note}</Text>}
       </View>
-      <Icon icon="next" size={16} />
+      <View
+        style={{
+          width: 26,
+          height: 26,
+          borderRadius: 13,
+          backgroundColor: "#f3ebd2",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Icon icon="next" size={13} color="#5c4020" />
+      </View>
     </Pressable>
   );
 }
@@ -119,9 +170,11 @@ const section: Record<Screen, Tab> = {
   classic: "explore",
   adventure: "explore",
   living: "living",
+  market: "living",
   botany: "living",
   symphony: "living",
   community: "community",
+  social: "community",
   together: "community",
   game: "explore",
   win: "explore",
@@ -153,7 +206,13 @@ export function Dock({
   const windowWidth = useWindowDimensions().width;
   const active = section[screen];
   return (
-    <SafeAreaView edges={["bottom"]} style={{ backgroundColor: "#fffbea" }}>
+    <SafeAreaView
+      edges={["bottom"]}
+      style={{
+        backgroundColor: "#fffbea",
+        boxShadow: "0 -3px 10px #14443214",
+      }}
+    >
       <View
         testID="bottom-navigation"
         style={{
@@ -163,49 +222,57 @@ export function Dock({
           paddingHorizontal: Math.max(4, (windowWidth - width) / 2),
           paddingVertical: 7,
           flexDirection: "row",
-          borderTopColor: "#e3d99f",
+          borderTopColor: "#9e6e3a52",
           borderTopWidth: 2,
         }}
       >
-        {tabs.map(([key, icon, title]) => (
-          <Pressable
-            key={key}
-            accessibilityRole="button"
-            accessibilityLabel={title}
-            accessibilityState={{ selected: active === key }}
-            aria-pressed={active === key}
-            onPress={() => go(key)}
-            style={{
-              flex: 1,
-              paddingVertical: 3,
-              alignItems: "center",
-              gap: 3,
-            }}
-          >
-            <View
-              style={{
-                paddingHorizontal: 9,
-                borderRadius: 20,
-                backgroundColor: active === key ? t.sage : "transparent",
-              }}
+        {tabs.map(([key, icon, title]) => {
+          const isActive = active === key;
+          return (
+            <Pressable
+              key={key}
+              accessibilityRole="button"
+              accessibilityLabel={title}
+              accessibilityState={{ selected: isActive }}
+              aria-pressed={isActive}
+              onPress={() => go(key)}
+              style={({ pressed }) => ({
+                flex: 1,
+                paddingVertical: 3,
+                alignItems: "center",
+                gap: 3,
+                opacity: pressed ? 0.78 : 1,
+              })}
             >
-              <HomeTabIcon icon={icon} />
-            </View>
-            <Text
-              numberOfLines={1}
-              adjustsFontSizeToFit
-              style={[
-                s.text,
-                {
-                  color: active === key ? t.deep : t.muted,
-                  fontSize: width < 325 ? 11 : 12,
-                },
-              ]}
-            >
-              {title}
-            </Text>
-          </Pressable>
-        ))}
+              <View
+                style={{
+                  paddingHorizontal: 11,
+                  paddingVertical: 1,
+                  borderRadius: 18,
+                  borderWidth: isActive ? 1.2 : 0,
+                  borderColor: "#2a755244",
+                  backgroundColor: isActive ? "#dff3d8" : "transparent",
+                }}
+              >
+                <HomeTabIcon icon={icon} />
+              </View>
+              <Text
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                style={[
+                  s.text,
+                  {
+                    color: isActive ? "#125542" : t.muted,
+                    fontWeight: isActive ? "700" : "600",
+                    fontSize: width < 325 ? 11 : 12,
+                  },
+                ]}
+              >
+                {title}
+              </Text>
+            </Pressable>
+          );
+        })}
       </View>
     </SafeAreaView>
   );

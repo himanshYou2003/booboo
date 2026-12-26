@@ -71,9 +71,15 @@ export async function seed(db: Db, force = true) {
   );
   return docs.length;
 }
-export async function connect(uri: string, forceSeed = false) {
+export async function connect(uri: string, forceSeed = false, maxPoolSize = 100) {
   const client = new MongoClient(uri, {
     serverSelectionTimeoutMS: 5000,
+    maxPoolSize,
+    minPoolSize: Math.min(5, maxPoolSize),
+    maxIdleTimeMS: 30000,
+    retryWrites: true,
+    retryReads: true,
+    compressors: ["zlib"],
     ignoreUndefined: true,
   });
   try {

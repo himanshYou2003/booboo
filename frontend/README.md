@@ -17,6 +17,14 @@ Choose the play card on Home. Tap the ring on Level 1, then tap the center. Open
 
 Tap the score ribbon to see exact totals for each mode. Home abbreviates scores from 10,000 upward. Only Classic points count toward the leaderboard. Large saves can briefly display an ellipsis while the game calculates scores in batches.
 
+## Companion comics
+
+Open **My garden → Companion comics** to read *The Blue Thread*. Every companion has a free opening chapter. Owning the companion opens the rest of the book. Individual market cards also open the reader. Scroll through the illustrations, use **Text** for prose, or select **Chapters** to jump or reread. Each story remembers one changeable reply. Finish all its chapters to see your garden memory in the chapter list and on the garden banner when that companion is equipped.
+
+Reading position, completed chapters and replies stay on this device, separately for each account and guest session. Guest reading data does not transfer to a signed-in profile. Stories do not affect puzzle records or coins.
+
+The [manuscripts](docs/companion-design/README.md) feed the offline shelf. After editing them, run `node --import tsx scripts/compile-stories.ts` from this directory and commit the regenerated `src/features/stories/books.json`. Keep chapter and panel ordering stable for bookmarks. Run `npm test` and `npm run check`. After a local `npm run build:preview`, use `node scripts/story-smoke.cjs` with Chromium for the reader flow.
+
 ## Design and extension points
 
 | Location | Responsibility |
@@ -131,3 +139,15 @@ Pip has five growth forms and can discover garden treasures while idle. Guardian
 ### Android frame capture
 
 With a foreground release build on a connected device, run `node scripts/native-frames.cjs 15` separately for continuous merges, map scrolling and navigation. This resets the app’s gfxinfo counters. Record the device, refresh rate and output for each run. The check requires at least 59.5 rendered frames per second and zero completed frames above 16.667 ms. An idle screen cannot pass. This measures Android rendering, not compositor presentation or iOS performance.
+
+### Classic trophy garden
+
+After a Classic win, choose **Plant this flower** or open **My garden → Trophy garden**. Gold tips record the incoming flowers on the final move. Read the leaf pairs from the bloom down to see merge sizes in order. A gold stem marks a shortest solution. The album keeps discovered formations and shortest patterns beyond the five recent replays. Older flowers without a saved route need a replay to gain these markings.
+
+**Sets** offers Five Origins (level 1), Three Ways Home (42) and Five Voices (62). The canopy appears while their placement rules hold. Rearranging keeps discoveries. Trophies leave scores, earnings and puzzle rules unchanged.
+
+In **Community → Visit Social**, inspect a shared flower and try its pattern or save up to 25 goals. Locked levels stay locked. Public gardens have a separate opt-in for sharing displayed patterns. A labeled example is available when there are no suitable shared gardens.
+
+[View the win](docs/garden-trophies/win.png) · [Inspect a flower](docs/garden-trophies/album.png) · [See Five Origins](docs/garden-trophies/canopy.png)
+
+After exporting the web app, run `node scripts/trophy-smoke.cjs`. Set `TROPHY_DIST` to override the default dist directory and `CHROMIUM_PATH` to override /usr/bin/chromium.

@@ -60,7 +60,7 @@ async function main() {
       dailyBox && dockBox && dailyBox.y + dailyBox.height <= dockBox.y,
       "Daily button overlaps dock",
     );
-    await button("Visit my garden").waitFor();
+    await button(/^Player scores\./).waitFor();
     await dock("My garden");
     await tap("Arrange");
     await seen("Solve a puzzle to grow your first flower.");

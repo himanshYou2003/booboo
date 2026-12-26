@@ -1,6 +1,7 @@
 import React from "react";
 import { View, useWindowDimensions } from "react-native";
 import { FlatSvg } from "../../../components/FlatSvg";
+import { boardThemes, type BoardThemeId } from "../../../content/market";
 import {
   Path,
   Defs,
@@ -37,8 +38,10 @@ function grassPaths(width: number, height: number) {
 // Keep the valley horizon above the first row, even on short screens.
 export const Valley = React.memo(function Valley({
   secret,
+  theme,
 }: {
   secret: boolean;
+  theme?: string;
 }) {
   const { width, height } = useWindowDimensions();
   const id = "valley" + React.useId().replace(/[^a-z0-9]/gi, "");
@@ -49,14 +52,22 @@ export const Valley = React.memo(function Valley({
     [width, height, horizon],
   );
   const border = Math.min(width / 400, height / 720, 1.4);
+  const palette =
+    theme && theme in boardThemes
+      ? boardThemes[theme as BoardThemeId]
+      : boardThemes.meadow_classic;
   return (
     <View pointerEvents="none" style={{ position: "absolute", width, height }}>
-      <FlatSvg cacheKey={`valley-sky:${secret}`} width={width} height={height}>
+      <FlatSvg
+        cacheKey={`valley-sky:${secret}:${theme ?? "meadow_classic"}`}
+        width={width}
+        height={height}
+      >
         <Defs>
           <LinearGradient id={id + "sky"} x2="0%" y2="100%">
-            <Stop offset={0} stopColor={secret ? "#c2c4fd" : "#83d9ed"} />
-            <Stop offset={0.6} stopColor={secret ? "#f9cbdd" : "#dcf9ee"} />
-            <Stop offset={1} stopColor="#ffedac" />
+            <Stop offset={0} stopColor={secret ? "#c2c4fd" : palette.sky[0]} />
+            <Stop offset={0.6} stopColor={secret ? "#f9cbdd" : palette.sky[1]} />
+            <Stop offset={1} stopColor={palette.sky[2]} />
           </LinearGradient>
           <RadialGradient
             id={id + "sun"}
@@ -69,11 +80,11 @@ export const Valley = React.memo(function Valley({
             <Stop offset={1} stopColor="#fff5c1" stopOpacity={0} />
           </RadialGradient>
           <LinearGradient id={id + "lawn"} x2="0%" y2="100%">
-            <Stop offset={0} stopColor="#94d378" />
-            <Stop offset={0.13} stopColor="#d2ed8c" />
-            <Stop offset={0.46} stopColor={secret ? "#b4ecd5" : "#e0f4a9"} />
-            <Stop offset={0.74} stopColor="#c6ea9a" />
-            <Stop offset={1} stopColor="#79c67a" />
+            <Stop offset={0} stopColor={palette.lawn[0]} />
+            <Stop offset={0.13} stopColor={palette.lawn[1]} />
+            <Stop offset={0.46} stopColor={secret ? "#b4ecd5" : palette.lawn[2]} />
+            <Stop offset={0.74} stopColor={palette.lawn[3]} />
+            <Stop offset={1} stopColor={palette.lawn[4]} />
           </LinearGradient>
           <LinearGradient id={id + "leaf"} x2="55%" y2="100%">
             <Stop offset={0} stopColor="#b8e359" />

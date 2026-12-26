@@ -1,6 +1,8 @@
+import { album, archive } from "../engine/trophies";
 import { mergeWorld } from "./world";
 import { initial, type RecordEntry, type Save } from "./game";
 import { resumeUnlocked } from "./levels";
+import { trimUnlockedToBudget } from "./coins";
 
 function mergeRecord(account: RecordEntry, incoming: RecordEntry): RecordEntry {
   const best = Math.min(account.best, incoming.best);
@@ -38,24 +40,31 @@ export function mergeProgress(account: Save, incoming: Save): Save {
   const current = incoming.runs[incoming.current.key]?.path.length
     ? incoming.current
     : account.current;
-  return resumeUnlocked({
-    ...account,
-    ...(account.world || incoming.world
-      ? { world: mergeWorld(account.world, incoming.world) }
-      : {}),
-    current,
-    order: [...new Set([...account.order, ...incoming.order])],
-    records,
-    runs,
-    crosses,
-    // Never reset a customized account setting with a fresh guest default.
-    sound: account.sound === initial.sound ? incoming.sound : account.sound,
-    vibrate:
-      account.vibrate === initial.vibrate ? incoming.vibrate : account.vibrate,
-    pip: account.pip === initial.pip ? incoming.pip : account.pip,
-    night: account.night === initial.night ? incoming.night : account.night,
-    ...(!account.companion && incoming.companion
-      ? { companion: incoming.companion }
-      : {}),
-  });
+  let world = mergeWorld(account.world, incoming.world);
+  if (account.order.length || incoming.order.length) {
+    world ??= {};
+    world.trophyAlbum = archive([...album(account), ...album(incoming)]);
+  }
+  return trimUnlockedToBudget(
+    resumeUnlocked({
+      ...account,
+      ...(world ? { world } : {}),
+      current,
+      order: [...new Set([...account.order, ...incoming.order])],
+      records,
+      runs,
+      crosses,
+      // Never reset a customized account setting with a fresh guest default.
+      sound: account.sound === initial.sound ? incoming.sound : account.sound,
+      vibrate:
+        account.vibrate === initial.vibrate
+          ? incoming.vibrate
+          : account.vibrate,
+      pip: account.pip === initial.pip ? incoming.pip : account.pip,
+      night: account.night === initial.night ? incoming.night : account.night,
+      ...(!account.companion && incoming.companion
+        ? { companion: incoming.companion }
+        : {}),
+    }),
+  );
 }

@@ -1,7 +1,10 @@
+import { reconstruct } from "../engine/replay";
+export { reconstruct, mix } from "../engine/replay";
+import { rememberWin } from "../engine/trophies";
 import type { World } from "./world";
 import { peakMerge, variety } from "../engine/fusion";
 import type { CompanionId } from "../content/companions";
-import { matches, move, points, won } from "../engine/puzzle";
+import { points, won } from "../engine/puzzle";
 import { campaign, Puzzle, weekDays } from "../content/catalog";
 export type Run = { path: number[]; guided: boolean; parents?: number[] };
 export type Bloom = Run & { seed: number };
@@ -32,7 +35,6 @@ export const initial: Save = {
   vibrate: false,
   crosses: [],
 };
-export const mix = (a: number, b: number) => Math.imul(a ^ b, 16777619) >>> 0;
 export function fresh(save: Save, p: Puzzle): Run {
   const parents =
     p.mode === "weekly"
@@ -47,28 +49,6 @@ export function fresh(save: Save, p: Puzzle): Run {
     guided: false,
     parents: parents?.map((q) => save.records[q.key].flowers[0].seed),
   };
-}
-export function reconstruct(p: Puzzle, run: Run) {
-  let board = p.board;
-  const states = [board],
-    flowers: Record<number, number> = {};
-  const salt = Array.from(p.key).reduce((a, c) => mix(a, c.charCodeAt(0)), 7);
-  points(board).forEach(
-    (pos, i) =>
-      (flowers[pos] =
-        run.parents?.[i] ??
-        (p.key === "classic/0" ? [0, 0, 1, 1, 2, 2, 3][i] : mix(salt, pos))),
-  );
-  let route = salt;
-  for (const c of run.path) {
-    const group = points(matches(board, c));
-    if (!group.length) throw Error("Invalid saved move");
-    route = mix(route, c);
-    flowers[c] = group.reduce((seed, pos) => mix(seed, flowers[pos]), route);
-    board = move(board, c);
-    states.push(board);
-  }
-  return { board, states, flowers };
 }
 export function update(save: Save, run: Run): Save {
   const p = save.current;
@@ -92,6 +72,9 @@ export function update(save: Save, run: Run): Save {
     records: { ...save.records, [p.key]: entry },
     world: {
       ...save.world,
+      ...(p.mode === "classic"
+        ? { trophyAlbum: rememberWin(save, p.i + 1, run.path) }
+        : {}),
       peak: Math.max(save.world?.peak ?? 0, peakMerge(p.board, run.path)),
       species: [
         ...new Set([...(save.world?.species ?? []), variety(bloom.seed)]),

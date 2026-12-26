@@ -1,4 +1,9 @@
+import { goalKey, type Goal, type Proof } from "../engine/trophies";
 export type World = {
+  trophies?: Proof[];
+  trophyAlbum?: string[];
+  trophyGoals?: Goal[];
+  shareTrophies?: boolean;
   season?: number;
   weather?: number;
   slots?: number[];
@@ -20,12 +25,17 @@ export type World = {
   tempo?: 200 | 300 | 450;
   species?: number[];
   alternate?: boolean;
+  unlocked?: string[];
+  boardTheme?: string;
+  soundPack?: string;
+  props?: string[];
+  marketAccessory?: string;
 };
 
 export function mergeWorld(a?: World, b?: World): World | undefined {
   if (!a && !b) return;
   const world: World = { ...b, ...a };
-  for (const field of ["stages", "rewards"] as const) {
+  for (const field of ["stages", "rewards", "unlocked", "props"] as const) {
     if (a?.[field] || b?.[field])
       world[field] = [
         ...new Set([...(a?.[field] ?? []), ...(b?.[field] ?? [])]),
@@ -74,5 +84,26 @@ export function mergeWorld(a?: World, b?: World): World | undefined {
       if (a?.[field] === undefined) delete world[field];
     }
   }
+  // Display proofs must follow the source of the selected slots. Never
+  // promote a guest's private pins into an account's public collection.
+  if (a?.slots !== undefined || world.publicGarden) {
+    if (a?.trophies) world.trophies = a.trophies;
+    else delete world.trophies;
+  }
+  if (a?.shareTrophies !== undefined || b?.shareTrophies !== undefined)
+    world.shareTrophies = !!(
+      world.publicGarden &&
+      a?.shareTrophies &&
+      b?.shareTrophies !== false
+    );
+  if (a?.trophyGoals || b?.trophyGoals)
+    world.trophyGoals = [
+      ...new Map(
+        [...(a?.trophyGoals ?? []), ...(b?.trophyGoals ?? [])].map((g) => [
+          goalKey(g),
+          g,
+        ]),
+      ).values(),
+    ].slice(0, 25);
   return world;
 }

@@ -1,0 +1,5403 @@
+[
+  {
+    "id": "pip",
+    "title": "The Flower That Ran Away",
+    "chapters": [
+      {
+        "title": "A very short family portrait",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "By the time the portrait painter gets the cap off his ink, one of Pip’s children has made a break for it."
+          },
+          {
+            "kind": "caption",
+            "text": "A daisy with enormous yellow cheeks scoots under the garden gate on six dirty roots. Pip dives."
+          },
+          {
+            "kind": "caption",
+            "text": "He catches a petal, lets go before it tears, and sails face first into a watering can."
+          },
+          {
+            "kind": "speech",
+            "text": "“Five minutes,” he tells you from inside the can. “I wanted one picture with everybody in it for five minutes.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Behind him, eleven flowers in little paper collars stand perfectly still. Then the smallest one sneezes, falls over and starts to laugh."
+          },
+          {
+            "kind": "caption",
+            "text": "You’ve seen Pip make them wake up. He holds a leaf against a folded bud and breathes into the crease."
+          },
+          {
+            "kind": "caption",
+            "text": "What you’ve never understood is why, every evening, he draws a door in the earth beside each flowerpot."
+          },
+          {
+            "kind": "caption",
+            "text": "The runaway has drawn a door of her own. It’s got wheels."
+          }
+        ]
+      },
+      {
+        "title": "Downhill all the way",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Pip finds her under an overturned market cart. There’s a noise like a spoon stuck in a drain."
+          },
+          {
+            "kind": "speech",
+            "text": "“Cress, get out of there.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Pass the short stick.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Your sisters are waiting.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“The short stick.”"
+          },
+          {
+            "kind": "caption",
+            "text": "He passes it. The cart settles back onto its axle. Cress rolls out covered in grease, beaming."
+          },
+          {
+            "kind": "caption",
+            "text": "The delivery beetle pays her with a brass washer bigger than her face."
+          },
+          {
+            "kind": "caption",
+            "text": "She has an apprenticeship down at the wheel shop. She applied three weeks ago. Today is her first day."
+          },
+          {
+            "kind": "caption",
+            "text": "Pip says eleven different things, all at once. Only the last one comes out clearly."
+          },
+          {
+            "kind": "speech",
+            "text": "“You didn’t tell me.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Every time I tried you made me another collar.”"
+          },
+          {
+            "kind": "caption",
+            "text": "A little white ring of folded paper slips out from under Pip’s leaf."
+          }
+        ]
+      },
+      {
+        "title": "The door in the dirt",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "The wheel shop is across a narrow stream. The footbridge has gaps just wide enough to catch a root. Pip kneels to carry Cress across."
+          },
+          {
+            "kind": "caption",
+            "text": "She sits down, stubborn as a fence post."
+          },
+          {
+            "kind": "caption",
+            "text": "In the long space between them, Pip traces a rectangle in the mud."
+          },
+          {
+            "kind": "speech",
+            "text": "“When I was little, I grew in a window box. I could see the whole street. I spent two summers drawing doors, thinking if I got the shape right one would open.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“What happened?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“One morning a sparrow tipped the box over. Best day of my life.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Cress looks at the bridge. “I’d like to walk to work tomorrow, too.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Pip puts the collar down. He unfolds it, lays the strip over the first gap and calls up the hill for eleven more."
+          },
+          {
+            "kind": "choice",
+            "text": "At the garden workbench Pip asks, “Gardener, what do we put on the crossing?”",
+            "options": [
+              "Paint little footprints",
+              "Hang a bell at each end"
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "Cress puts one muddy foot on the wet paint. “Like that?”",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "Cress tests the first bell with her nose. All eleven sisters answer.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "All afternoon the family fits slats over the paper pattern. Cress insists on testing every one with a loaded cart. The smallest sister insists on being the load."
+          }
+        ]
+      },
+      {
+        "title": "Everybody in it",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "The painter is packing up when Pip comes running back. He whispers a new commission into the painter’s ear."
+          },
+          {
+            "kind": "caption",
+            "text": "A week later a picture arrives, so long it has to come through the gate sideways. At one end eleven flowers are eating breakfast."
+          },
+          {
+            "kind": "caption",
+            "text": "At the other, Cress is arguing with a wheel twice her height. Between them the stream glitters under a small crooked bridge."
+          },
+          {
+            "kind": "caption",
+            "text": "Pip hangs it low enough for everybody to see."
+          },
+          {
+            "kind": "caption",
+            "text": "Next morning you find a door drawn in the earth outside your own place. Beside it, in Cress’s dreadful handwriting, is an invitation."
+          },
+          {
+            "kind": "speech",
+            "text": "“Going somewhere today? I can make you wheels.”"
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "A daisy walks backward along your painted footprints, just for fun.",
+      "A daisy rings both bells. Pip answers with a spoon against his watering can."
+    ]
+  },
+  {
+    "id": "mushroom",
+    "title": "The Great Fall of Professor Dot",
+    "chapters": [
+      {
+        "title": "Please look up",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Professor Dot will jump from the highest point in the garden at noon."
+          },
+          {
+            "kind": "caption",
+            "text": "According to the poster, there will be danger, elegance and light refreshments. According to the snail selling refreshments, there will be lettuce."
+          },
+          {
+            "kind": "caption",
+            "text": "At noon you find a mushroom standing on a strawberry. Dot’s spotted cap has a chin strap. She checks the buckle twice, bows to an empty seed tray and steps off."
+          },
+          {
+            "kind": "caption",
+            "text": "A soft little plop."
+          },
+          {
+            "kind": "speech",
+            "text": "“Were you frightened, Gardener?”"
+          },
+          {
+            "kind": "caption",
+            "text": "You hesitate just long enough."
+          },
+          {
+            "kind": "speech",
+            "text": "“Right,” she says. “Come down here and have the courtesy to be frightened properly.”"
+          },
+          {
+            "kind": "caption",
+            "text": "She turns her cap a quarter turn. The world rushes upward."
+          },
+          {
+            "kind": "caption",
+            "text": "The strawberry towers over you, a red cliff studded with golden boulders."
+          },
+          {
+            "kind": "caption",
+            "text": "On the face of one boulder, halfway to the clouds, someone has painted an arrow labeled CHICKEN EXIT."
+          }
+        ]
+      },
+      {
+        "title": "A house of eight hundred",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "From underneath, the empty seed tray turns out to be a grandstand. Eight hundred ants hold their breath as Dot climbs for a second jump."
+          },
+          {
+            "kind": "caption",
+            "text": "An old ant in a white jacket hands you a pair of opera glasses."
+          },
+          {
+            "kind": "speech",
+            "text": "“Where does she land?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Usually?”"
+          },
+          {
+            "kind": "caption",
+            "text": "Before he can elaborate, a drop of water rolls off a leaf and punches straight through the spider silk landing net."
+          },
+          {
+            "kind": "caption",
+            "text": "Dot peers over the edge. She bows. The ants cheer."
+          },
+          {
+            "kind": "caption",
+            "text": "She bows again."
+          },
+          {
+            "kind": "caption",
+            "text": "The ant lowers his glasses. “Ah.”"
+          },
+          {
+            "kind": "caption",
+            "text": "As a young acrobat Dot used to bow to give the ground crew time to clear the ring."
+          },
+          {
+            "kind": "caption",
+            "text": "The year her brother broke his ankle, she bowed for twenty minutes until they got him out. The audience went wild."
+          },
+          {
+            "kind": "caption",
+            "text": "Now whenever she’s frightened she bows, and everybody thinks she’s having the time of her life."
+          },
+          {
+            "kind": "caption",
+            "text": "High overhead, the little spotted cap dips a third time."
+          }
+        ]
+      },
+      {
+        "title": "The chicken exit",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "You climb a ladder made from the hairs on the strawberry stem. At the top Dot’s legs are trembling so violently that the buckle under her chin rattles."
+          },
+          {
+            "kind": "speech",
+            "text": "“I could make us big,” she says. “We’d be two idiots sitting on a strawberry. I’ve worked eleven years to be taken seriously down here.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Below you, the crew wrestles with a wet, impossible knot. Somebody has started selling souvenir handkerchiefs."
+          },
+          {
+            "kind": "speech",
+            "text": "“Professor,” you ask, “where does the chicken exit go?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Past the kitchens, through the grandstand, directly in front of everyone I’ve ever met.”"
+          },
+          {
+            "kind": "caption",
+            "text": "She considers this."
+          },
+          {
+            "kind": "speech",
+            "text": "“Terrible design.”"
+          },
+          {
+            "kind": "choice",
+            "text": "Dot offers you the end of her cape.",
+            "options": [
+              "Walk beside her",
+              "Go first and announce her"
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "She holds your hand inside the cape where nobody can see.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "You announce the first ever public descent of the north stair. Dot nearly falls down it laughing.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "Halfway down, an ant child climbs onto the rail for a better look."
+          },
+          {
+            "kind": "speech",
+            "text": "“Were you scared?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Absolutely sick with it,” Dot says. “How about you?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I don’t like the dark.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Awful stuff. Gets everywhere.”"
+          }
+        ]
+      },
+      {
+        "title": "Matinée",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Next noon there are two ladders. One leads up the strawberry. The other leads up a pea."
+          },
+          {
+            "kind": "caption",
+            "text": "The crowd gives equal attention to both."
+          },
+          {
+            "kind": "caption",
+            "text": "The ant child takes the smaller jump. Dot takes the big one, after personally bouncing a radish on the repaired net six times."
+          },
+          {
+            "kind": "caption",
+            "text": "When she lands she stands quite still with her hands over her mouth."
+          },
+          {
+            "kind": "caption",
+            "text": "Then she gives the audience a single magnificent bow."
+          },
+          {
+            "kind": "caption",
+            "text": "At full size again you notice a flake of gold beside your shoe. Through the opera glasses you can read the tiny plaque."
+          },
+          {
+            "kind": "caption",
+            "text": "THE CHICKEN EXIT. DESIGNED BY AN IDIOT. OPEN TO ALL."
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "Dot saves you a seat beneath her cape at the matinee.",
+      "Your thimble loudspeaker reads “Voice of the North Stair.”"
+    ]
+  },
+  {
+    "id": "acorn",
+    "title": "The Incorrect History of a Picnic",
+    "chapters": [
+      {
+        "title": "An objection from the floor",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Oak’s memory tree opens one leaf every time someone tells it a story. Hold the leaf to the light and you can watch the afternoon inside."
+          },
+          {
+            "kind": "caption",
+            "text": "Today the whole garden has come to see the famous summer picnic at which Oak, then a very small acorn, saved the village from a flood."
+          },
+          {
+            "kind": "caption",
+            "text": "Oak straightens his cap, takes a pencil from behind his ear and writes a tiny question mark on the stem."
+          },
+          {
+            "kind": "caption",
+            "text": "He does this to every leaf, even the one about yesterday’s breakfast."
+          },
+          {
+            "kind": "caption",
+            "text": "The image fills the canopy. Brown water towers over a tablecloth. There’s Oak in a teacup, steering with a spoon. There’s a rope between his teeth."
+          },
+          {
+            "kind": "caption",
+            "text": "From the back row a very old vole raises her paw."
+          },
+          {
+            "kind": "speech",
+            "text": "“Excuse me. I was the boat.”"
+          }
+        ]
+      },
+      {
+        "title": "Three excellent liars",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Her name is Win. She has come a long way, which she measures in how many times she had to empty sand out of her shoes."
+          },
+          {
+            "kind": "caption",
+            "text": "In Win’s leaf she’s swimming hard with the tablecloth tied around her middle, towing half the picnic ashore. Oak appears briefly as a brown speck in the soup."
+          },
+          {
+            "kind": "caption",
+            "text": "The baker offers a third account in which the water comes up to everybody’s ankles and the only casualty is an exceptionally fine pie."
+          },
+          {
+            "kind": "caption",
+            "text": "All three leaves glow the same steady green."
+          },
+          {
+            "kind": "caption",
+            "text": "In the morning the village will carve the story into its new stone gate. Oak has spent months learning to stand like the heroic little statue on top."
+          },
+          {
+            "kind": "caption",
+            "text": "Under his bed is a box of invitations he has already sent to every cousin on his branch."
+          },
+          {
+            "kind": "speech",
+            "text": "“Perhaps,” he says, “the tree needs pruning.”"
+          },
+          {
+            "kind": "caption",
+            "text": "His shears close around Win’s stem."
+          }
+        ]
+      },
+      {
+        "title": "The question mark",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "The blades stop. Inside the leaf Win’s back feet are kicking so hard you can see daylight through the webbing of her toes."
+          },
+          {
+            "kind": "caption",
+            "text": "Oak lowers the shears."
+          },
+          {
+            "kind": "caption",
+            "text": "He learned the little pencil mark from his father."
+          },
+          {
+            "kind": "caption",
+            "text": "When Oak came home with a scraped knee and a tale of ferocious wolves, his father would put a question mark at the bottom of the page."
+          },
+          {
+            "kind": "speech",
+            "text": "“I thought it meant he didn’t believe me.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Win turns the stem sideways. “Looks like a fishhook.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“That’s what he said. Leave one in the water. You might catch something else.”"
+          },
+          {
+            "kind": "choice",
+            "text": "At the tree, Oak offers you his pencil.",
+            "options": [
+              "Ask Win about the rope",
+              "Ask the baker about the pie"
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "Win remembers pulling against the rope when her legs gave out.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "The baker remembers the pie floating under the table, right past a little brown paw tying a line to the leg.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "Oak puts the leaves against one another. The table leg lines up. The water was ankle deep on the bank."
+          },
+          {
+            "kind": "caption",
+            "text": "Under the cloth, where the ground dropped away, Win was swimming for her life."
+          },
+          {
+            "kind": "caption",
+            "text": "At the far end of the rope Oak is hanging on with all his teeth."
+          }
+        ]
+      },
+      {
+        "title": "A place at the table",
+        "panels": [
+          {
+            "kind": "speech",
+            "text": "“We did save each other, then,” says Oak."
+          },
+          {
+            "kind": "speech",
+            "text": "“I’m fairly sure you saved my trousers. I’d have made it out of those eventually.”"
+          },
+          {
+            "kind": "caption",
+            "text": "In the morning the stonecutter finds a new drawing under his door."
+          },
+          {
+            "kind": "caption",
+            "text": "The gate gets a table carved across its lintel. A teacup sits at one end, a pair of empty trousers at the other."
+          },
+          {
+            "kind": "caption",
+            "text": "In between there’s room for every cousin to carve what they remember."
+          },
+          {
+            "kind": "caption",
+            "text": "Oak puts a question mark beside his own name."
+          },
+          {
+            "kind": "caption",
+            "text": "Win comes to live down the lane. On fine afternoons they take tea under the tree and disagree about the weather."
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "Oak keeps a length of knotted rope beside your seat.",
+      "Oak saves you the corner slice of a very fine pie."
+    ]
+  },
+  {
+    "id": "cactus",
+    "title": "A Good Night for Absolutely Nothing",
+    "chapters": [
+      {
+        "title": "Admission free",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Every evening Spike goes round turning the garden lanterns a little to the left. Every morning somebody helpfully turns them back."
+          },
+          {
+            "kind": "caption",
+            "text": "When he invites you to the opening of his desert, the tickets are printed on the backs of old seed packets."
+          },
+          {
+            "kind": "caption",
+            "text": "The picture on the front shows a procession of silver animals under a big red moon."
+          },
+          {
+            "kind": "speech",
+            "text": "“Real ones?” you ask."
+          },
+          {
+            "kind": "speech",
+            "text": "“Bigger ears in person.”"
+          },
+          {
+            "kind": "caption",
+            "text": "At sunset Spike draws a spine through the soil. A ribbon of warm sand unrolls from the cut, rises in little waves and settles into dunes."
+          },
+          {
+            "kind": "caption",
+            "text": "By the time you get your sandals off there are red rock arches high enough to walk through."
+          },
+          {
+            "kind": "caption",
+            "text": "A hundred guests take their seats."
+          },
+          {
+            "kind": "caption",
+            "text": "An hour goes by."
+          },
+          {
+            "kind": "caption",
+            "text": "A second hour goes by."
+          },
+          {
+            "kind": "caption",
+            "text": "A tissue blows across the sand to scattered applause."
+          }
+        ]
+      },
+      {
+        "title": "The smallest desert",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "At midnight you help Spike stack the chairs. Someone has written on the back of a ticket, “I liked the tissue.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Spike folds it into his pocket."
+          },
+          {
+            "kind": "speech",
+            "text": "“Want to see where I grew up?”"
+          },
+          {
+            "kind": "caption",
+            "text": "He takes you to the last roof on the garden wall. There's a chipped saucer there, full of sand. A hole about the width of a pencil runs down under the rim."
+          },
+          {
+            "kind": "caption",
+            "text": "As a little cactus Spike spent his first year growing sideways to get clear of a chimney. His only view was half a brick."
+          },
+          {
+            "kind": "caption",
+            "text": "He knew the trains by how much soot fell and the days of the week by the smell of the bakery ovens."
+          },
+          {
+            "kind": "caption",
+            "text": "Then one morning he woke with a tiny silver whisker snagged on a spine."
+          },
+          {
+            "kind": "caption",
+            "text": "He stayed awake the next night. And the next."
+          },
+          {
+            "kind": "speech",
+            "text": "“On the fourth night I saw the ears.”"
+          },
+          {
+            "kind": "caption",
+            "text": "He tells you about the long-eared dune mice. How the young ones box with their back feet. How a mother carries her smallest child in the fold of one ear."
+          },
+          {
+            "kind": "speech",
+            "text": "“I wanted to see somebody else’s face the first time they see that.”"
+          }
+        ]
+      },
+      {
+        "title": "A walk round the block",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "You walk back through his enormous, empty desert. Spike turns each lantern to the left."
+          },
+          {
+            "kind": "caption",
+            "text": "This time you walk behind him at mouse height."
+          },
+          {
+            "kind": "caption",
+            "text": "A little road of shadow opens along the wall. It runs all the way from the drainpipe under the bakery to the garden gate. There it ends in a blaze of light."
+          },
+          {
+            "kind": "caption",
+            "text": "Someone has spelled WELCOME in a hundred burning wicks."
+          },
+          {
+            "kind": "caption",
+            "text": "Spike looks up at his handiwork."
+          },
+          {
+            "kind": "speech",
+            "text": "“Idiot,” he says affectionately, and starts taking down the W."
+          },
+          {
+            "kind": "choice",
+            "text": "By the gate he asks you to help finish the road.",
+            "options": [
+              "Raise a ridge of sand",
+              "Make a tunnel of empty cups"
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "Spike smooths the top of your ridge with the back of an invitation.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "Spike peers through the cups. His voice comes out the other end, twice as big.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "You work until the bakery smells of Tuesday. Then you sit on the last two chairs and watch absolutely nothing."
+          },
+          {
+            "kind": "caption",
+            "text": "For a long time, that’s quite nice."
+          }
+        ]
+      },
+      {
+        "title": "Larger in person",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "The first mouse comes out backward, hauling the tissue."
+          },
+          {
+            "kind": "caption",
+            "text": "The second is so close behind that its nose keeps disappearing into the first one’s fur."
+          },
+          {
+            "kind": "caption",
+            "text": "Then comes the mother. A single enormous ear tilts toward you. Inside it, a little pink foot stretches, toes splayed wide, and slowly draws back in."
+          },
+          {
+            "kind": "caption",
+            "text": "Spike has turned his chair away from the mice."
+          },
+          {
+            "kind": "caption",
+            "text": "He’s looking straight at you."
+          },
+          {
+            "kind": "caption",
+            "text": "On the back of a seed packet he sketches your face, taking particular care over the ridiculous way your mouth has fallen open."
+          },
+          {
+            "kind": "caption",
+            "text": "The next evening there are two seats in the desert. The invitation says to bring someone you like sitting quietly with."
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "Mice sled down your sand ridge on dry leaves.",
+      "The mice play a rattling game of chase through your cups."
+    ]
+  },
+  {
+    "id": "peach",
+    "title": "The Last Day of Skating",
+    "chapters": [
+      {
+        "title": "Three more minutes",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "The worst ice skater in the garden is also the person in charge of ending winter."
+          },
+          {
+            "kind": "caption",
+            "text": "This is beginning to cause trouble."
+          },
+          {
+            "kind": "caption",
+            "text": "Peach sits in the middle of the frozen pond, her little green leaf sticking straight up through a woolly hat."
+          },
+          {
+            "kind": "caption",
+            "text": "She examines the ice where she’s landed, taps it twice with one mitten and announces that the pond is good for another three minutes."
+          },
+          {
+            "kind": "caption",
+            "text": "At the bank, a queue of ducks waits with luggage."
+          },
+          {
+            "kind": "speech",
+            "text": "“You said that before lunch,” says the first duck."
+          },
+          {
+            "kind": "speech",
+            "text": "“I’ve made a fresh assessment.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Beside the pond stands a wheel with four handles. One turn from Peach and the whole garden will go green with spring."
+          },
+          {
+            "kind": "caption",
+            "text": "You’ve seen her turn it a hundred times for birthdays, snowball fights and one unfortunate outdoor wedding. You’ve never seen her so much as hesitate."
+          }
+        ]
+      },
+      {
+        "title": "The other skate",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "When you offer her a hand she takes it, pulls you down and apologizes into your scarf."
+          },
+          {
+            "kind": "caption",
+            "text": "Inside her hat is an old photograph. Two round little peaches in one pair of skates, each wearing a boot and holding the other’s free foot up off the ice."
+          },
+          {
+            "kind": "speech",
+            "text": "“That’s my brother Peach.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Both of you?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Our parents had an awful lot of children.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Every winter the two of them crossed the pond together to buy a paper bag of hot chestnuts. On the way back they raced their reflections."
+          },
+          {
+            "kind": "caption",
+            "text": "He’d tap the ice twice to start them off. She’d always call foul because he knew when the second tap was coming."
+          },
+          {
+            "kind": "caption",
+            "text": "This year her brother has gone south to study plumbing. His first postcard was a detailed drawing of the inside of a toilet."
+          },
+          {
+            "kind": "caption",
+            "text": "In the corner, almost squeezed out by a very fine valve, he wrote, “Save me a winter.”"
+          },
+          {
+            "kind": "caption",
+            "text": "His train was due at breakfast. There’s been a landslide up the line. The stationmaster has stopped putting times on the board."
+          }
+        ]
+      },
+      {
+        "title": "Four handles",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "By evening the first duck has unpacked a folding bed. The chestnut seller is banking his fire."
+          },
+          {
+            "kind": "caption",
+            "text": "Peach lets you fasten her other skate."
+          },
+          {
+            "kind": "speech",
+            "text": "“I’ve been trying to see what you do with the second foot,” she says. “It keeps going off on business of its own.”"
+          },
+          {
+            "kind": "choice",
+            "text": "She holds out her mitten.",
+            "options": [
+              "Take the first lap together",
+              "Stand at the far bank and catch her"
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "Together, you discover that two people can turn a corner if one agrees to be the hinge.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "Peach discovers that a good way to stop is to bury her whole face in your coat.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "She buys two bags of chestnuts. Then she goes to the wheel and brings spring down over the pond in one great wash of green."
+          },
+          {
+            "kind": "caption",
+            "text": "The first duck dives so hard his suitcase opens underwater."
+          }
+        ]
+      },
+      {
+        "title": "Somewhere in July",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "It’s high summer when a familiar round shape gets off the train, carrying a length of copper pipe and an apology rehearsed over seven stations."
+          },
+          {
+            "kind": "caption",
+            "text": "Peach drags him straight to the wheel."
+          },
+          {
+            "kind": "caption",
+            "text": "Around them, picnickers scramble for their sandals. The ducks know the drill by now. They’ve left their cases packed."
+          },
+          {
+            "kind": "caption",
+            "text": "Ten minutes of snow fall on the watermelons. At the pond two peaches tie their laces."
+          },
+          {
+            "kind": "caption",
+            "text": "Her brother sees her second skate."
+          },
+          {
+            "kind": "speech",
+            "text": "“Oh,” he says, and his face falls just enough for her to notice."
+          },
+          {
+            "kind": "caption",
+            "text": "Peach sits beside him. She takes one boot off and holds up her foot."
+          },
+          {
+            "kind": "speech",
+            "text": "“First race the old way?”"
+          },
+          {
+            "kind": "caption",
+            "text": "Under the ice their reflections lean forward. This time she gives the two taps."
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "Peach calls you her favorite hinge and offers a turning lesson.",
+      "Peach leaves a soft cushion embroidered with the outline of your coat."
+    ]
+  },
+  {
+    "id": "bunny",
+    "title": "The House Between Stops",
+    "chapters": [
+      {
+        "title": "Eleven umbrellas",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "The umbrella stand beside your garden gate contains eleven identical yellow umbrellas. You own one."
+          },
+          {
+            "kind": "caption",
+            "text": "When you mention this to Mochi, the rabbit tips the stand over, counts them, and says, “Good. Nobody’s stranded.”"
+          },
+          {
+            "kind": "caption",
+            "text": "She selects the driest umbrella, knocks three times on the ground with its handle and turns it like a key."
+          },
+          {
+            "kind": "caption",
+            "text": "A square of lawn swings up. Warm light spills out across your shoes."
+          },
+          {
+            "kind": "caption",
+            "text": "Below, dozens of underground doors open onto kitchens, schoolyards, workshops and railway platforms. Small travelers hurry between them carrying parcels."
+          },
+          {
+            "kind": "caption",
+            "text": "Beside every door, Mochi sets an umbrella with its handle pointing out."
+          },
+          {
+            "kind": "caption",
+            "text": "A mole in a school cap grabs one on his way past."
+          },
+          {
+            "kind": "speech",
+            "text": "“See you at supper, Auntie!”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Wash behind your spectacles!”"
+          },
+          {
+            "kind": "caption",
+            "text": "She checks a pocket watch. “Gardener, I need a witness. At six I’m going to close a door.”"
+          }
+        ]
+      },
+      {
+        "title": "Number twelve",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "At the end of the passage there’s a door so small that Mochi has to fold both ears flat to get through. Beyond it lies a round, empty room."
+          },
+          {
+            "kind": "caption",
+            "text": "A blue thread still stretches between two nails where the washing used to hang."
+          },
+          {
+            "kind": "caption",
+            "text": "There are pencil marks up the doorframe measuring the heights of eleven children. One child’s marks go sideways for a year."
+          },
+          {
+            "kind": "speech",
+            "text": "“An experiment,” Mochi says."
+          },
+          {
+            "kind": "caption",
+            "text": "She grew up here with ten younger cousins, while their parents worked the late trains. When the rain came the roads turned to soup."
+          },
+          {
+            "kind": "caption",
+            "text": "Little ones got stuck at school, in shops, in other people’s kitchens."
+          },
+          {
+            "kind": "caption",
+            "text": "One awful night Mochi waited until ten for the last cousin."
+          },
+          {
+            "kind": "caption",
+            "text": "She kept opening the cupboard, imagining so fiercely that he’d be on the other side that on the thirty-seventh try she found herself nose to nose with him in the bakery."
+          },
+          {
+            "kind": "caption",
+            "text": "He’d eaten six buns and was in no hurry to leave."
+          },
+          {
+            "kind": "caption",
+            "text": "By morning the cupboard led to eleven different places."
+          }
+        ]
+      },
+      {
+        "title": "A professional opinion",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "All ten cousins have grown up. The room has stood vacant for years. Under the floor, the roots of a great pear tree have begun to buckle the boards."
+          },
+          {
+            "kind": "caption",
+            "text": "Soon they’ll need the space."
+          },
+          {
+            "kind": "caption",
+            "text": "Mochi has brought a little brass plate to seal the doorway. Her paw keeps sliding off the screw."
+          },
+          {
+            "kind": "speech",
+            "text": "“If I close it, how will they find me?”"
+          },
+          {
+            "kind": "caption",
+            "text": "Somewhere down the corridor a school bell rings. A kettle whistles. Somebody burns toast extravagantly enough to set off three different households."
+          },
+          {
+            "kind": "caption",
+            "text": "You ask where everybody eats supper these days."
+          },
+          {
+            "kind": "speech",
+            "text": "“My place, usually.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“And where’s that?”"
+          },
+          {
+            "kind": "caption",
+            "text": "Mochi points at a stool by the umbrella stand. There’s a soup pot underneath it, a clean shirt on the back, a pillow tucked between the legs."
+          },
+          {
+            "kind": "caption",
+            "text": "For the first time in years she looks at her arrangement with a builder’s eye."
+          },
+          {
+            "kind": "speech",
+            "text": "“That,” she says, “is a miserable excuse for a kitchen.”"
+          },
+          {
+            "kind": "choice",
+            "text": "At the garden gate Mochi offers you the umbrella key.",
+            "options": [
+              "Open a door under the pear tree",
+              "Open a door beside the pond"
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "The key turns. A pear drops straight into Mochi’s paws.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "The key turns. Fish shadows flicker over Mochi’s ears.",
+            "branch": 1
+          }
+        ]
+      },
+      {
+        "title": "Twelve places",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "You spend the afternoon carrying a table through a succession of increasingly unlikely shortcuts."
+          },
+          {
+            "kind": "caption",
+            "text": "For a moment its front legs are in a barbershop while the back legs are getting off a train."
+          },
+          {
+            "kind": "caption",
+            "text": "At six Mochi turns the last screw in the little brass plate."
+          },
+          {
+            "kind": "caption",
+            "text": "At six oh one there’s a knock at the new door."
+          },
+          {
+            "kind": "caption",
+            "text": "Ten grown rabbits stand in the rain holding dishes covered in tea towels. The littlest has brought six buns. They’ve all come by the long road."
+          },
+          {
+            "kind": "speech",
+            "text": "“We wanted to see the front of your house,” he says."
+          },
+          {
+            "kind": "caption",
+            "text": "Nobody has remembered chairs. You eat on the floor."
+          },
+          {
+            "kind": "caption",
+            "text": "Before bed Mochi hangs a twelfth umbrella by the door, handle pointing out. Your muddy shoes fit very neatly underneath."
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "A pear drops down the kitchen chute into your bowl. Mochi saves you a bun.",
+      "Passing fish cast golden shadows across your plate. Mochi saves you a bun."
+    ]
+  },
+  {
+    "id": "frog",
+    "title": "The rain on the underside",
+    "chapters": [
+      {
+        "title": "The worst seat in the house",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Hop has tickets to the biggest event in the marsh. He gives you the good seat on a lily pad, takes a running jump and lands on his face underneath it."
+          },
+          {
+            "kind": "caption",
+            "text": "You lean over. Two yellow eyes blink up through the green."
+          },
+          {
+            "kind": "speech",
+            "text": "“Gardener. Please keep your feet off the ceiling.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Hop always ducks under a leaf just before it rains. You've seen him try it with a blade of grass. He had to leave most of his bottom out."
+          },
+          {
+            "kind": "caption",
+            "text": "Tonight the whole pond has dressed up for his return. A hundred throats swell silver. Hop takes a breath. A little cloud gathers above his head."
+          },
+          {
+            "kind": "caption",
+            "text": "Someone in the front row holds up a sign."
+          },
+          {
+            "kind": "caption",
+            "text": "DO THE BIG ONE."
+          },
+          {
+            "kind": "caption",
+            "text": "Hop's cloud goes quite flat."
+          }
+        ]
+      },
+      {
+        "title": "The big one",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Last summer Hop made a storm so enormous the lightning left a white picture of his skeleton in every spectator's eyes."
+          },
+          {
+            "kind": "caption",
+            "text": "For a full minute, even with their eyes closed, everybody could see Hop picking his nose."
+          },
+          {
+            "kind": "caption",
+            "text": "They loved him."
+          },
+          {
+            "kind": "caption",
+            "text": "His little sister Din had spent the whole summer rehearsing the opening act. She danced on the roots beneath the stage."
+          },
+          {
+            "kind": "caption",
+            "text": "From above, you could see the circles her feet drew on the surface."
+          },
+          {
+            "kind": "caption",
+            "text": "In the storm, nobody saw a single circle."
+          },
+          {
+            "kind": "speech",
+            "text": "“I said I'd give her another night. They keep booking me for the whole evening.”"
+          },
+          {
+            "kind": "caption",
+            "text": "He finds Din at the edge of the pond strapping seed shells to her ankles."
+          },
+          {
+            "kind": "speech",
+            "text": "“I'm ready to apologize,” he announces."
+          },
+          {
+            "kind": "speech",
+            "text": "“Good. Do it while you carry that.”"
+          },
+          {
+            "kind": "caption",
+            "text": "She points at a rolled lily leaf six times his size."
+          },
+          {
+            "kind": "caption",
+            "text": "Together you unroll it over the little inlet. There's a hole at the center big enough for one frog."
+          },
+          {
+            "kind": "speech",
+            "text": "“That's your spot,” Din says. “Try to stay in it.”"
+          }
+        ]
+      },
+      {
+        "title": "A hole in the roof",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Hop fits his head through the hole like a green button. His hands meet yours beneath the leaf."
+          },
+          {
+            "kind": "speech",
+            "text": "“What if I get carried away again?”"
+          },
+          {
+            "kind": "choice",
+            "text": "What do you say?",
+            "options": [
+              "I'll count with you.",
+              "Keep an eye on her feet."
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "You lay a finger against his palm. One. Two. Three. Rest.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "You bend a window in the leaf until he can see the two bright shells.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "The crowd starts stamping. The cloud gets fat and purple. Hop's cheeks balloon until his eyes are nearly facing backwards."
+          },
+          {
+            "kind": "caption",
+            "text": "Din stamps once."
+          },
+          {
+            "kind": "caption",
+            "text": "One drop falls on the roof."
+          },
+          {
+            "kind": "caption",
+            "text": "She stamps twice. Two drops answer. She flicks a heel and a handful of rain races across the leaf, following her foot. The roof shivers."
+          },
+          {
+            "kind": "caption",
+            "text": "From underneath, each drop leaves a dimple of light."
+          },
+          {
+            "kind": "caption",
+            "text": "Now you understand why he likes this seat."
+          }
+        ]
+      },
+      {
+        "title": "Din takes the weather",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "A little boy in the audience slips over the edge to get a better look. His aunt dives after him. Soon a hundred round faces float beneath the leaf."
+          },
+          {
+            "kind": "caption",
+            "text": "Din runs straight up a stem, launches herself backwards and hangs, for one lovely instant, against the moon."
+          },
+          {
+            "kind": "caption",
+            "text": "Hop opens the sky."
+          },
+          {
+            "kind": "caption",
+            "text": "A perfect ring of rain falls around his sister. Inside it, every inch of water is still. Din lands on one toe. A single circle travels all the way to shore."
+          },
+          {
+            "kind": "caption",
+            "text": "For a second nobody moves."
+          },
+          {
+            "kind": "caption",
+            "text": "Then somebody holds up the sign, upside down this time, with a new message scribbled on the back."
+          },
+          {
+            "kind": "caption",
+            "text": "DO THE LITTLE ONE."
+          },
+          {
+            "kind": "caption",
+            "text": "Later, in your garden, Hop ducks beneath a leaf. He holds the edge up for you."
+          },
+          {
+            "kind": "caption",
+            "text": "Three cold drops land in your palm. In the pause he whispers, “That's your bit.”",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "Two little shells peek through a window he's cut for you. “She's trying a cartwheel. Mind your teeth.”",
+            "branch": 1
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "Three drops land in your palm. In the pause Hop whispers, “That’s your bit.”",
+      "Two shells peek through Hop’s leaf window. “She’s trying a cartwheel!”"
+    ]
+  },
+  {
+    "id": "duck",
+    "title": "An island addressed to nobody",
+    "chapters": [
+      {
+        "title": "Return postage",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "A turnip drops out of a cloud and punches a neat hole in your watering can."
+          },
+          {
+            "kind": "caption",
+            "text": "Sunny catches the next one. She polishes it on her breast, studies the scratches and declares it a letter."
+          },
+          {
+            "kind": "speech",
+            "text": "“From my grandmother. You can tell by the spelling.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Across the turnip someone has carved COME GET YOUR KITCHEN."
+          },
+          {
+            "kind": "caption",
+            "text": "Sunny takes three steps along the garden wall, opens wings that spread wider than your house and scoops you into the pocket of her red flying coat."
+          },
+          {
+            "kind": "caption",
+            "text": "She taps the empty pocket twice before takeoff. She checks that pocket on every flight, even short ones across the pond."
+          },
+          {
+            "kind": "caption",
+            "text": "High above the garden, a chain of islands sails by on the wind. On the smallest, an old duck in a crash helmet is frying onions."
+          },
+          {
+            "kind": "caption",
+            "text": "Your landing knocks the pan into orbit."
+          },
+          {
+            "kind": "speech",
+            "text": "“Lovely,” says Gran. “You've brought someone tall.”"
+          }
+        ]
+      },
+      {
+        "title": "The family business",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "For forty years Gran flew a breakfast kitchen from island to island. Sunny used to ride in her pocket and shout the orders down chimneys."
+          },
+          {
+            "kind": "caption",
+            "text": "At sixteen she inherited the coat, the kitchen and a list of six hundred people who took their eggs soft."
+          },
+          {
+            "kind": "caption",
+            "text": "She lasted one morning."
+          },
+          {
+            "kind": "speech",
+            "text": "“I got as far as the first chimney,” Sunny tells you. “Then I kept going. I wanted to see where the islands went when the wind changed.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Gran still has the egg Sunny dropped on her way out. It's holding a window open."
+          },
+          {
+            "kind": "caption",
+            "text": "Today the kitchen island is drifting toward the high white mountains. Gran has a nice new room down on the ground. She needs someone to take the wheel."
+          },
+          {
+            "kind": "caption",
+            "text": "Sunny goes very still."
+          },
+          {
+            "kind": "speech",
+            "text": "“I found you a tenant,” she blurts."
+          },
+          {
+            "kind": "caption",
+            "text": "Gran looks you up and down. “Can you poach?”"
+          }
+        ]
+      },
+      {
+        "title": "A very late breakfast",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Outside, Sunny sits on the rudder, turning the brass buttons on her coat."
+          },
+          {
+            "kind": "speech",
+            "text": "“I do miss shouting down chimneys,” she says. “I just want to see the other side of those mountains.”"
+          },
+          {
+            "kind": "choice",
+            "text": "What do you say?",
+            "options": [
+              "Show me where you'd fly.",
+              "What would you cook?"
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "She draws a long curling line in flour, way past the edge of the table.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "She makes you a pancake thin enough to read a map through. She eats the bit that looks like home.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "A great scraping sound interrupts you. Gran is prying the kitchen loose from its foundations."
+          },
+          {
+            "kind": "speech",
+            "text": "“You want me to take over,” Sunny says."
+          },
+          {
+            "kind": "speech",
+            "text": "“I want you to take your kitchen. I've been paying rent on the ground under it for eleven years.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Sunny stares. The frying pan comes back down and fits perfectly over her head."
+          },
+          {
+            "kind": "speech",
+            "text": "“Is that why you sent the turnips?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Well, I tried writing on eggs.”"
+          }
+        ]
+      },
+      {
+        "title": "Beyond the last chimney",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "They lash the kitchen to Sunny's coat with lengths of clothesline. You ride on the roof to keep the tiles from lifting. Gran gets the empty pocket."
+          },
+          {
+            "kind": "caption",
+            "text": "Sunny taps it twice."
+          },
+          {
+            "kind": "caption",
+            "text": "A small, wrinkled bill emerges. “Still doing our signal?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I kept thinking you'd answer.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Gran touches the outside of the pocket twice. The two little bumps stand out against the red."
+          },
+          {
+            "kind": "caption",
+            "text": "Over the mountains, in a valley where no island has ever stopped, a child hears a voice coming down the chimney."
+          },
+          {
+            "kind": "speech",
+            "text": "“HOW DO YOU LIKE YOUR EGGS?”"
+          },
+          {
+            "kind": "caption",
+            "text": "The first thing Sunny brings home is a dented tin sign. On garden mornings she hangs it on your gate."
+          },
+          {
+            "kind": "caption",
+            "text": "Your route runs off the tin and continues in chalk along the garden wall. Sunny hands you the chalk at the corner.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "A lacy pancake hangs in the sign's little window. Through it you can just make out a duck in a crash helmet, waving from the stove.",
+            "branch": 1
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "Sunny’s route winds along the garden wall in chalk. You get the next turn.",
+      "Through a lacy pancake you spy a duck in a crash helmet waving from the stove."
+    ]
+  },
+  {
+    "id": "chick",
+    "title": "The egg that filed a complaint",
+    "chapters": [
+      {
+        "title": "Exhibit A",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "You have been appointed judge because you own a chair."
+          },
+          {
+            "kind": "caption",
+            "text": "Peep, chief hatcher of the garden nursery, stands on an upturned cup. Across from her sits a large spotted egg. It wears a paper hat reading COUNSEL FOR MYSELF."
+          },
+          {
+            "kind": "speech",
+            "text": "“The charge,” says Peep, “is excessive encouragement.”"
+          },
+          {
+            "kind": "caption",
+            "text": "A crack opens in the shell."
+          },
+          {
+            "kind": "speech",
+            "text": "“And singing,” says a deep voice."
+          },
+          {
+            "kind": "caption",
+            "text": "Peep winces. She has already sewn three little jackets for the creature inside. She has set out a bowl, a spoon and a ladder in case it's tall."
+          },
+          {
+            "kind": "caption",
+            "text": "As always, she turns the bowl upside down and sits on it while she waits."
+          },
+          {
+            "kind": "caption",
+            "text": "You ask the egg what it would like."
+          },
+          {
+            "kind": "speech",
+            "text": "“A postponement. Until further notice.”"
+          }
+        ]
+      },
+      {
+        "title": "The expert witness",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Peep produces her hatching book. On every page a bright drawing shows a peculiar baby taking its first step. A six-legged plum."
+          },
+          {
+            "kind": "caption",
+            "text": "A moth with an umbrella for a head. A very small staircase."
+          },
+          {
+            "kind": "speech",
+            "text": "“See? Perfectly safe.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The egg asks to see the first page."
+          },
+          {
+            "kind": "caption",
+            "text": "Peep sits harder on her bowl."
+          },
+          {
+            "kind": "caption",
+            "text": "The first page has a photograph of a tiny wet chick bursting from a shell."
+          },
+          {
+            "kind": "caption",
+            "text": "There are ribbons on the shell, a crowd around the table and a medal dangling from the chick's neck."
+          },
+          {
+            "kind": "speech",
+            "text": "“Earliest hatch in county history,” Peep says."
+          },
+          {
+            "kind": "speech",
+            "text": "“Did you like it?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I won a medal.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Did you like it?”"
+          },
+          {
+            "kind": "caption",
+            "text": "Peep lifts the bowl. Scratched inside, in frantic little letters, are the words FIVE MORE MINUTES."
+          },
+          {
+            "kind": "speech",
+            "text": "“My first bedroom,” she says. “I ran straight under it. They thought I'd vanished.”"
+          },
+          {
+            "kind": "caption",
+            "text": "A small sound comes from the egg. It might be a laugh. It might be a chair being dragged across a floor."
+          }
+        ]
+      },
+      {
+        "title": "Court adjourns",
+        "panels": [
+          {
+            "kind": "speech",
+            "text": "“I've made a dreadful fuss,” Peep says to you. “How do I undo a fuss?”"
+          },
+          {
+            "kind": "choice",
+            "text": "What do you say?",
+            "options": [
+              "Let's give our witness some privacy.",
+              "We could stay and do something ordinary."
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "You draw the curtains. Peep folds her bright rosettes into a small, respectable blindfold.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "You start shelling peas. Peep spends a full minute apologizing to the first pea.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "The nursery goes quiet. Outside, a cricket commences a long argument with its own echo."
+          },
+          {
+            "kind": "speech",
+            "text": "“Judge?” says the egg. “What if I come out and I'm too big for everything she made?”"
+          },
+          {
+            "kind": "caption",
+            "text": "Peep examines the jackets. She unpicks a seam. Another. She joins all three together into a long strip and holds up the ends."
+          },
+          {
+            "kind": "speech",
+            "text": "“Scarf,” she says."
+          },
+          {
+            "kind": "speech",
+            "text": "“How long can you make it?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“How long have you got?”"
+          }
+        ]
+      },
+      {
+        "title": "Further notice",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "By morning the scarf stretches across the floor and halfway up a tree. The egg rolls to the nursery door."
+          },
+          {
+            "kind": "speech",
+            "text": "“I'm ready to open the front.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The spotted shell swings outward on tiny brass hinges. A head emerges, followed by another, then a third. Each head wears spectacles."
+          },
+          {
+            "kind": "caption",
+            "text": "A fourth appears to have misplaced its pair."
+          },
+          {
+            "kind": "caption",
+            "text": "The creature is a traveling library. Inside its shell, rows of little books rise into the dark."
+          },
+          {
+            "kind": "speech",
+            "text": "“Do you have anything on knitting?” Peep asks."
+          },
+          {
+            "kind": "caption",
+            "text": "The fourth head finds its glasses in the wool."
+          },
+          {
+            "kind": "caption",
+            "text": "At your next garden visit the library is open. Peep has turned her bowl on its side. Two little feet stick out, crossed at the ankles."
+          },
+          {
+            "kind": "caption",
+            "text": "A new sign hangs over a private reading nook. FIVE MORE MINUTES. Renewable forever.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "A fifth head pokes out beside Peep. “We've started a cooking club. She's negotiating with the carrots.”",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "A tiny wing reaches from the bowl and stamps your card."
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "A reading nook has a new sign. FIVE MORE MINUTES. Renewable forever.",
+      "Peep starts a cooking club. The fifth head is negotiating with the carrots."
+    ]
+  },
+  {
+    "id": "cat",
+    "title": "The case of the missing audience",
+    "chapters": [
+      {
+        "title": "A client at midnight",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "At midnight a shadow detaches itself from the garden fence, slips under your door and drops a soggy envelope in your lap."
+          },
+          {
+            "kind": "caption",
+            "text": "Miso arrives a moment later with all four paws in socks."
+          },
+          {
+            "kind": "speech",
+            "text": "“Professional courtesy. Keeps my footprints out of people's dreams.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The letter is from an actress whose audience has vanished. Every night she steps onto a stage to perform her greatest trick. Every night the seats are empty."
+          },
+          {
+            "kind": "caption",
+            "text": "There's a rough drawing of the suspect. It looks remarkably like a potato in a hat."
+          },
+          {
+            "kind": "caption",
+            "text": "Miso circles the picture with a claw."
+          },
+          {
+            "kind": "speech",
+            "text": "“Dangerous individual. Shall we?”"
+          },
+          {
+            "kind": "caption",
+            "text": "He straightens his whiskers in your teaspoon. First the left side. Then the right. Then the left again."
+          },
+          {
+            "kind": "caption",
+            "text": "He does this before every job, even the time you asked him to find a missing sock and he knew perfectly well where it was."
+          },
+          {
+            "kind": "caption",
+            "text": "You follow him through the shadow's mouth."
+          },
+          {
+            "kind": "caption",
+            "text": "On the other side, an usher takes your tickets and hands you a pair of opera glasses."
+          },
+          {
+            "kind": "caption",
+            "text": "Through them you see a magnificent red stage, a spotlight and a little cat standing on a stool."
+          },
+          {
+            "kind": "caption",
+            "text": "The cat straightens her whiskers in a spoon."
+          }
+        ]
+      },
+      {
+        "title": "A terrible magician",
+        "panels": [
+          {
+            "kind": "speech",
+            "text": "“Any relation?” you ask."
+          },
+          {
+            "kind": "speech",
+            "text": "“All cats do that.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The little cat announces she'll make the sun disappear. She pulls a handkerchief over her eyes."
+          },
+          {
+            "kind": "speech",
+            "text": "“Gone!”"
+          },
+          {
+            "kind": "caption",
+            "text": "You laugh. Miso doesn't."
+          },
+          {
+            "kind": "caption",
+            "text": "In the third row you discover a row of warm seats. The armrests have fresh claw marks, as though somebody dragged the audience away by the ankles."
+          },
+          {
+            "kind": "caption",
+            "text": "You follow a trail of dropped sweets down an aisle and through a fire exit into a garden shed."
+          },
+          {
+            "kind": "caption",
+            "text": "Inside, forty-seven cats are playing cards."
+          },
+          {
+            "kind": "speech",
+            "text": "“Oh, thank goodness,” says one. “Do you know when we can go back? I've been holding this sneeze since Tuesday.”"
+          },
+          {
+            "kind": "caption",
+            "text": "A huge shadow blocks the door. A potato-shaped head in a broad felt hat. Four feet in socks."
+          },
+          {
+            "kind": "caption",
+            "text": "You look down. Miso has gone."
+          },
+          {
+            "kind": "caption",
+            "text": "When you turn back the shadow has shrunk to the size of your friend. He takes off the hat."
+          },
+          {
+            "kind": "speech",
+            "text": "“I can explain thirty or forty of these cats.”"
+          },
+          {
+            "kind": "caption",
+            "text": "From the stage comes the sound of a little stool tipping over."
+          },
+          {
+            "kind": "caption",
+            "text": "All forty-seven cats flinch."
+          }
+        ]
+      },
+      {
+        "title": "The night of the disappearing sun",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Miso finds the actress under the curtain. He kneels and tucks the loose edge under her chin. She has fallen asleep halfway through a sob."
+          },
+          {
+            "kind": "speech",
+            "text": "“My sister Soba,” he says. “She's opening at the pavilion tomorrow. First time back in years.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The first time she performed, Miso was her entire stage crew. Just before her last trick he thought he pulled the wrong rope."
+          },
+          {
+            "kind": "caption",
+            "text": "The sun fell, the stool toppled and Soba landed backside first in a custard pie."
+          },
+          {
+            "kind": "caption",
+            "text": "People laughed so hard a man coughed out a tooth."
+          },
+          {
+            "kind": "speech",
+            "text": "“I've been coming into her dream every night to get them out before it happens. I thought if she could get through it once without hearing them…”"
+          },
+          {
+            "kind": "caption",
+            "text": "Soba opens one eye."
+          },
+          {
+            "kind": "speech",
+            "text": "“I wrote the pie bit.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Miso's tail doubles in width."
+          },
+          {
+            "kind": "speech",
+            "text": "“You were supposed to drop the sun. I put the pie there myself. You were laughing so hard in the wings you could barely stand up. Then afterwards you wouldn't look at me.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I thought I'd ruined it.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“You stopped coming to rehearsals.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The footlights start going out one by one. Soba pulls the curtain up over her nose."
+          },
+          {
+            "kind": "speech",
+            "text": "“Gardener,” Miso whispers, “how do you get back into a show after you've missed seven years?”"
+          },
+          {
+            "kind": "choice",
+            "text": "What do you say?",
+            "options": [
+              "Ask if she needs a stagehand.",
+              "Ask if that seat's taken."
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "Miso crawls under the curtain. You hear a long negotiation over pie fillings.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "He puts his hat on the nearest chair. A paw reaches out and moves it one seat closer.",
+            "branch": 1
+          }
+        ]
+      },
+      {
+        "title": "A properly timed catastrophe",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "The next evening you save forty-seven places at the pavilion. Forty-six cats arrive together. The last is delayed by a sneeze of historic proportions."
+          },
+          {
+            "kind": "caption",
+            "text": "Soba raises her handkerchief. The inflatable sun trembles overhead."
+          },
+          {
+            "kind": "caption",
+            "text": "In the instant before it falls, she glances sideways."
+          },
+          {
+            "kind": "caption",
+            "text": "Miso is there in his socks, both paws wrapped around a rope. “Lemon,” he mouths to you. “She wanted lemon.”",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "Miso is inches from the stage with his hat on his knees. The brim already has a little fork tucked into it.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "Down comes the sun."
+          },
+          {
+            "kind": "caption",
+            "text": "It's a gorgeous fall. One leg straight up, both eyes crossed, tail pointing due west. A perfect yellow crown of custard."
+          },
+          {
+            "kind": "caption",
+            "text": "Miso laughs first."
+          },
+          {
+            "kind": "caption",
+            "text": "Soba holds the pose until he topples over with his paws wrapped around his middle. Then she laughs too."
+          },
+          {
+            "kind": "caption",
+            "text": "Later you find two cats at your garden table, practicing faces in opposite sides of the same spoon."
+          },
+          {
+            "kind": "caption",
+            "text": "A lemon with two painted whiskers sits on your chair.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "Miso has tucked a second fork into the brim of his hat. “The end with more crust is yours.”",
+            "branch": 1
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "Miso leaves a lemon with two painted whiskers on your chair.",
+      "Miso keeps a spare fork in his hat. “The end with more crust is yours.”"
+    ]
+  },
+  {
+    "id": "fox",
+    "title": "Fire at the back of the stands",
+    "chapters": [
+      {
+        "title": "A public burning",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Every autumn the foxes of the kiln district hold a contest."
+          },
+          {
+            "kind": "caption",
+            "text": "Each artist gets one flower, one breath of fire and the length of an afternoon to turn a cutting into something the world has never seen."
+          },
+          {
+            "kind": "caption",
+            "text": "Ember has won six times."
+          },
+          {
+            "kind": "caption",
+            "text": "This year he's asked you to smuggle a weed into the exhibition hall."
+          },
+          {
+            "kind": "speech",
+            "text": "“Walk naturally,” he says from inside your coat."
+          },
+          {
+            "kind": "speech",
+            "text": "“You're on the poster.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“And yet here we are.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The poster shows a fox with a mane of fire standing over a white rose as big as a carriage. Even in ink, his right ear has a little black streak across it."
+          },
+          {
+            "kind": "caption",
+            "text": "Every time he lights a flame he rubs a bit of ash on that ear."
+          },
+          {
+            "kind": "caption",
+            "text": "You'd assumed it was an artist's signature."
+          },
+          {
+            "kind": "caption",
+            "text": "Outside the hall a girl sells paper replicas of the rose. Ember buys a crushed one with his last bit of lunch tucked inside it."
+          },
+          {
+            "kind": "caption",
+            "text": "The girl takes a bite, recognizes him and nearly swallows the stick."
+          },
+          {
+            "kind": "speech",
+            "text": "“You came back! Are you doing the big white one again?”"
+          },
+          {
+            "kind": "caption",
+            "text": "Ember looks at the enormous poster."
+          },
+          {
+            "kind": "speech",
+            "text": "“Apparently.”"
+          }
+        ]
+      },
+      {
+        "title": "The order book",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "His mother runs the kiln. She wears smoked glasses, keeps three pencils behind each ear and has the unsettling ability to add figures while scolding someone."
+          },
+          {
+            "kind": "speech",
+            "text": "“Six weddings. Two coronations. One extremely extravagant funeral. All white roses. Which of these would you like me to cancel?”"
+          },
+          {
+            "kind": "caption",
+            "text": "Ember sets your weed on her desk. A low, woolly plant with flowers the color of dishwater."
+          },
+          {
+            "kind": "speech",
+            "text": "“Do you remember this?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Grew by the old bus stop. Your father was allergic.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“You taught me my first burn on one of these.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I also taught you to use a spoon. Have you been keeping up with that?”"
+          },
+          {
+            "kind": "caption",
+            "text": "A bell calls the artists to the floor. His mother takes the little plant and rubs a leaf between two fingers."
+          },
+          {
+            "kind": "caption",
+            "text": "For the first time since you arrived, her pencils stop moving."
+          },
+          {
+            "kind": "caption",
+            "text": "In the arena the artists breathe storms of blue and orange. A spray of glass tulips rises from a puddle of molten sand."
+          },
+          {
+            "kind": "caption",
+            "text": "A lily opens, revealing an entire opera company of singing sparks."
+          },
+          {
+            "kind": "caption",
+            "text": "Ember steps up to his pedestal."
+          },
+          {
+            "kind": "caption",
+            "text": "A thousand paper roses wave from the stands."
+          },
+          {
+            "kind": "caption",
+            "text": "He has the first petal of a perfect white rose halfway out of the fire when you see him start to cry."
+          }
+        ]
+      },
+      {
+        "title": "The old bus stop",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "You get him outside through a door marked SMOKE ONLY. He folds himself into the narrow space behind a rain barrel."
+          },
+          {
+            "kind": "speech",
+            "text": "“I can do it with my eyes shut. I know because I just did.”"
+          },
+          {
+            "kind": "caption",
+            "text": "He wants to make one little thing for the people standing at the back. Something they can take home alive. Every year he promises himself he'll try."
+          },
+          {
+            "kind": "caption",
+            "text": "Every year he sees those paper roses and thinks of the people who came all this way."
+          },
+          {
+            "kind": "caption",
+            "text": "His mother appears at the door with your plant in a teacup."
+          },
+          {
+            "kind": "speech",
+            "text": "“Tell the Gardener about the ear.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Ember looks away. She shows you how she used to mark him with a streak of cold ash when they practiced at the bus stop."
+          },
+          {
+            "kind": "caption",
+            "text": "It meant the kiln had cooled enough for him to take his work home. Sometimes he'd wait up all night for her thumb against his ear."
+          },
+          {
+            "kind": "speech",
+            "text": "“I kept doing it myself,” he says. “You were always at the desk.”"
+          },
+          {
+            "kind": "caption",
+            "text": "His mother puts the pencils down on the barrel, one at a time."
+          },
+          {
+            "kind": "speech",
+            "text": "“Would you like me to watch?”"
+          },
+          {
+            "kind": "choice",
+            "text": "What do you say?",
+            "options": [
+              "There's room at the pedestal.",
+              "Come see it from the back."
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "You find her an apron. Ember has to tie it twice because his paws shake.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "You take her up the steep wooden steps. Ember watches until you wave from the highest bench.",
+            "branch": 1
+          }
+        ]
+      },
+      {
+        "title": "The traveling garden",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Ember lifts the cutting from the cup. He blows on it so gently the front row leans forward to see whether anything's happening."
+          },
+          {
+            "kind": "caption",
+            "text": "The little woolly head turns red. A bead of flame works its way down the stem. The leaves curl inward and the flower crumbles."
+          },
+          {
+            "kind": "caption",
+            "text": "One bright seed floats up from the ash."
+          },
+          {
+            "kind": "caption",
+            "text": "It splits. Twice. A hundred times. A thousand."
+          },
+          {
+            "kind": "caption",
+            "text": "They sail straight over the judges, who have the finest seats in the house, and settle in the hair and hats and open mouths of the people at the very back."
+          },
+          {
+            "kind": "caption",
+            "text": "The girl with the paper roses catches one in a fold of damp paper. A tiny orange bloom opens against her thumb. She turns around to show a stranger."
+          },
+          {
+            "kind": "caption",
+            "text": "By the time she turns back, the whole upper gallery is a field of firelight."
+          },
+          {
+            "kind": "caption",
+            "text": "The glass tulips win first prize. Ember stays until the sweepers come."
+          },
+          {
+            "kind": "caption",
+            "text": "His mother takes off the apron. In its pocket a glowing flower has rooted in pencil shavings.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "His mother returns with a flower tucked behind each ear. The pencils are sticking out of her bun.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "In the garden, days later, Ember brings you the first blossom he's grown from the new seeds."
+          },
+          {
+            "kind": "caption",
+            "text": "He has made a hammock for it out of the apron pocket.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "He has grown it a twin, one for each of your ears.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "You reach for the ash."
+          },
+          {
+            "kind": "caption",
+            "text": "He tips his head so you can get the right ear."
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "Ember makes a hammock for your glowing flower out of the apron pocket.",
+      "Ember grows twin flowers, one for each of your ears."
+    ]
+  },
+  {
+    "id": "bear",
+    "title": "Number Zero, Garden Wall",
+    "chapters": [
+      {
+        "title": "The front door",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "At six in the morning an angry field mouse climbs into your bedroom through the keyhole."
+          },
+          {
+            "kind": "speech",
+            "text": "“I would like to complain about my house.”"
+          },
+          {
+            "kind": "caption",
+            "text": "You pull on your boots. At the garden wall, Maple is putting the finishing touches on a village small enough to shelter under your hat."
+          },
+          {
+            "kind": "caption",
+            "text": "Lamps made of red currants glow in the fog. A wooden train winds around a flowerpot and comes to a dignified stop beside a station the size of a biscuit."
+          },
+          {
+            "kind": "caption",
+            "text": "The mouse's house has a round yellow door, a balcony, a pantry and a tiny painted portrait of the mouse herself."
+          },
+          {
+            "kind": "speech",
+            "text": "“Lovely,” you say."
+          },
+          {
+            "kind": "speech",
+            "text": "“Try coming in.”"
+          },
+          {
+            "kind": "caption",
+            "text": "You put one finger on the knob. The door opens onto a brick wall."
+          },
+          {
+            "kind": "caption",
+            "text": "Maple sets a little wooden chair outside, sits his enormous bear bottom on the grass beside it and takes out a notebook."
+          },
+          {
+            "kind": "speech",
+            "text": "“One vote against the door,” he says."
+          },
+          {
+            "kind": "caption",
+            "text": "The mouse cranes her neck up at him."
+          },
+          {
+            "kind": "speech",
+            "text": "“Maple. I live here.”"
+          }
+        ]
+      },
+      {
+        "title": "The perfect village",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "By lunchtime there are thirty complaints. The baker can't fit his bread through the hatch. The fire brigade has to take the scenic railway to reach the pump."
+          },
+          {
+            "kind": "caption",
+            "text": "Two elderly beetles who have been extremely happily divorced for twenty years discover they share a bathroom."
+          },
+          {
+            "kind": "caption",
+            "text": "Maple hears everyone out. At every stop he sets down his little chair, takes a seat beside it and writes."
+          },
+          {
+            "kind": "caption",
+            "text": "At dusk he unfolds the original plan. The drawing is beautiful, down to the last curlicue of chimney smoke."
+          },
+          {
+            "kind": "caption",
+            "text": "In the corner a young bear holds a ruler in both paws. Above him, in a child's careful printing, are the words WHEN WE GET A PLACE."
+          },
+          {
+            "kind": "speech",
+            "text": "“We traveled with a fair,” Maple says. “Six of us in a wagon. Every town we passed, I'd draw the nicest house I could see. By the time I got here I'd made a whole village.”"
+          },
+          {
+            "kind": "caption",
+            "text": "You turn the page. Every drawing shows a building from the street. There isn't a single room in the book."
+          },
+          {
+            "kind": "speech",
+            "text": "“Did you ever go inside?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Once. A lady thought I was delivering a piano.”"
+          },
+          {
+            "kind": "caption",
+            "text": "He studies the mouse's portrait."
+          },
+          {
+            "kind": "speech",
+            "text": "“I was good at making the bit I knew.”"
+          }
+        ]
+      },
+      {
+        "title": "Demolition night",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "The mouse arrives carrying a hammer in a wheelbarrow. Behind her comes half the village. The other half is still waiting for the train."
+          },
+          {
+            "kind": "caption",
+            "text": "Maple gets up very slowly. His big paws close around the plan."
+          },
+          {
+            "kind": "speech",
+            "text": "“Shall I clear the site?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Good grief, bear. Hold the roof.”"
+          },
+          {
+            "kind": "caption",
+            "text": "You spend the night taking apart the most beautiful houses in the garden. The baker knocks through a wall and discovers the fire brigade next door."
+          },
+          {
+            "kind": "caption",
+            "text": "Within an hour they've agreed on a shared oven and a great big water tank."
+          },
+          {
+            "kind": "caption",
+            "text": "The beetles move to opposite ends of the street. They meet for tea halfway along it, as usual."
+          },
+          {
+            "kind": "caption",
+            "text": "Maple has just lowered the roof onto the mouse's new kitchen when she asks about the little chair."
+          },
+          {
+            "kind": "speech",
+            "text": "“My brother made that. For my first house. He got the scale a bit wrong.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“And where are you living?”"
+          },
+          {
+            "kind": "caption",
+            "text": "Maple gestures vaguely at the horizon."
+          },
+          {
+            "kind": "caption",
+            "text": "The mouse turns to you. “Gardener, could you keep him busy until breakfast?”"
+          },
+          {
+            "kind": "choice",
+            "text": "What do you say?",
+            "options": [
+              "I need a conductor on the night service.",
+              "Would you paint the neighbors for me?"
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "Maple punches tiny holes in tickets until the stars go out. The train runs late because he insists on announcing every flower.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "He works by lamplight. The mouse props her finished portrait in the window and sneaks away. Maple spends half an hour wondering how she keeps so still.",
+            "branch": 1
+          }
+        ]
+      },
+      {
+        "title": "A room with a bear",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "In the morning the garden wall has acquired a door. It's the size of a cupboard and painted the same rich yellow as the mouse's old one."
+          },
+          {
+            "kind": "caption",
+            "text": "Above it, a sign reads NUMBER ZERO."
+          },
+          {
+            "kind": "caption",
+            "text": "Maple opens it with one claw. Beyond it is the space beneath the garden bench. The villagers have built a little room around the spot where he always sits."
+          },
+          {
+            "kind": "caption",
+            "text": "There's a quilt made out of a picnic blanket. A skylight between two planks. A shelf for six family portraits."
+          },
+          {
+            "kind": "caption",
+            "text": "The tiny chair sits on the windowsill. On it, the mouse is knitting a very large sock."
+          },
+          {
+            "kind": "speech",
+            "text": "“I thought we'd measured wrong again,” Maple says."
+          },
+          {
+            "kind": "speech",
+            "text": "“Oh, that's my chair. I come over on Thursdays.”"
+          },
+          {
+            "kind": "caption",
+            "text": "He sits down inside. For a long while his face is out of sight. You can see his two round ears just above the garden bench. One twitches."
+          },
+          {
+            "kind": "caption",
+            "text": "A handkerchief the size of a postage stamp rises into view."
+          },
+          {
+            "kind": "caption",
+            "text": "The train’s new final stop is Number Zero. Every night Maple leans out and announces, “Everybody home, please.” The passengers chorus, “You too, conductor.”",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "The mouse hangs a painting of Maple in his room. On Thursdays he adds a small, increasingly elaborate mustache to her portrait in return.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "Next time you look in his notebook you find a drawing of your garden. It takes you a moment to recognize it."
+          },
+          {
+            "kind": "caption",
+            "text": "He's drawn it from inside."
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "The train stops at Number Zero. “Everybody home, please.” “You too, conductor.”",
+      "Every Thursday Maple adds a new mustache to the mouse’s portrait."
+    ]
+  },
+  {
+    "id": "turtle",
+    "title": "The fastest turtle in the valley",
+    "chapters": [
+      {
+        "title": "A very small objection",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "There is a statue in your garden. You discover this by sitting on it."
+          },
+          {
+            "kind": "caption",
+            "text": "Under the ivy, a marble turtle breaks a ribbon with his nose. His expression is terrible. His legs have been carved considerably longer than seems honest."
+          },
+          {
+            "kind": "caption",
+            "text": "Moss taps the stone twice with the underside of his chin. He does that to every bench before he sits down."
+          },
+          {
+            "kind": "speech",
+            "text": "“Comfortable?” you ask."
+          },
+          {
+            "kind": "speech",
+            "text": "“Gardener, I need you to help me commit a little vandalism.”"
+          },
+          {
+            "kind": "caption",
+            "text": "He lifts a chisel. The plaque reads Moss, winner of the first Valley Dash."
+          },
+          {
+            "kind": "caption",
+            "text": "A snail with magnificent eyebrows comes rattling down the slope on a tea trolley."
+          },
+          {
+            "kind": "caption",
+            "text": "He skids so hard his cups all end up hanging by their handles from the same spoon."
+          },
+          {
+            "kind": "speech",
+            "text": "“Put it down,” he says."
+          },
+          {
+            "kind": "speech",
+            "text": "“Hello, Kit.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“You promised if I lived to be a hundred, you'd let me keep the statue.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“You said ninety.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I've had an excellent year.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Moss tucks away the chisel. He draws a circle in the dew around the three of you. Your garden rolls backward like a carpet."
+          }
+        ]
+      },
+      {
+        "title": "The day the hill was steeper",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "The fence post is a sapling. Somebody has hung a pair of trousers from it to make a flag."
+          },
+          {
+            "kind": "caption",
+            "text": "Through the crowd you see a younger Kit perched on the front rim of a younger Moss's shell. Their racing jerseys have matching holes at the elbow."
+          },
+          {
+            "kind": "caption",
+            "text": "Kit is working a steering lever connected by string to two enormous cabbage leaves."
+          },
+          {
+            "kind": "speech",
+            "text": "“The judges called him equipment,” Moss says."
+          },
+          {
+            "kind": "caption",
+            "text": "On the starting whistle, young Moss pulls in all four legs."
+          },
+          {
+            "kind": "caption",
+            "text": "The hill does the rest."
+          },
+          {
+            "kind": "caption",
+            "text": "You run after them through the memory, past the lemonade stand, straight through the mayor, who tastes briefly of peppermint."
+          },
+          {
+            "kind": "caption",
+            "text": "The first turn takes one cabbage leaf clean off. The second takes the other."
+          },
+          {
+            "kind": "caption",
+            "text": "A stone trough looms dead ahead. Kit shouts into the shell. Nothing happens. He knocks his chin against the rim twice."
+          },
+          {
+            "kind": "caption",
+            "text": "Inside, Moss throws his weight to the left."
+          },
+          {
+            "kind": "caption",
+            "text": "They miss the trough by the thickness of an eyebrow. Kit only has one for the rest of the race."
+          }
+        ]
+      },
+      {
+        "title": "The photograph",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "At the finish, Kit crawls down to straighten his jersey. A photographer steps in front of him."
+          },
+          {
+            "kind": "caption",
+            "text": "In the white flash the garden jumps forward a week. A sculptor holds up the resulting picture. Young Moss is signing the order."
+          },
+          {
+            "kind": "speech",
+            "text": "“You signed it?” Kit asks."
+          },
+          {
+            "kind": "caption",
+            "text": "Moss looks down at his feet."
+          },
+          {
+            "kind": "speech",
+            "text": "“I liked how long he'd drawn my legs.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Beside you, old Kit laughs so hard the spoon gives way. A cup falls through the memory and lands whole in the grass of the present."
+          },
+          {
+            "kind": "speech",
+            "text": "“All these years,” Kit says, “I thought you'd blame the photographer.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I did. Every time you brought me tea.”"
+          },
+          {
+            "kind": "caption",
+            "text": "For a while, Kit stacks the cups. Moss offers him the chisel."
+          },
+          {
+            "kind": "speech",
+            "text": "“It's a very good likeness of how stupid you looked,” Kit says. “I'm keeping it. But I want a second sitting.”"
+          },
+          {
+            "kind": "caption",
+            "text": "He turns to you with a serious professional question."
+          },
+          {
+            "kind": "choice",
+            "text": "What do you say?",
+            "options": [
+              "Shall I bring the cabbage leaves?",
+              "Shall I bring the trousers?"
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "Kit requests the two biggest leaves in the county.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "Kit measures the flagpole and recommends a generous waist.",
+            "branch": 1
+          }
+        ]
+      },
+      {
+        "title": "A place at the front",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "You work through the afternoon. Kit poses in his original jersey. The elbows fit perfectly. The rest is a subject nobody raises."
+          },
+          {
+            "kind": "caption",
+            "text": "When you lift the little clay snail onto the marble rim, Moss stands behind the statue and looks along its nose."
+          },
+          {
+            "kind": "speech",
+            "text": "“Too far right,” he says."
+          },
+          {
+            "kind": "speech",
+            "text": "“A little farther,” says Kit. “I need to see around his head.”"
+          },
+          {
+            "kind": "caption",
+            "text": "They disagree until sunset. Then Kit settles into his old place on Moss's actual shell. Neither of them has to adjust an inch."
+          },
+          {
+            "kind": "caption",
+            "text": "Moss taps his chin against the bench twice."
+          },
+          {
+            "kind": "caption",
+            "text": "This close, you hear the answer. Two faint knocks from up above."
+          },
+          {
+            "kind": "speech",
+            "text": "“I thought you were testing the wood,” you tell him."
+          },
+          {
+            "kind": "speech",
+            "text": "“Sometimes I get lucky,” he says."
+          },
+          {
+            "kind": "caption",
+            "text": "On your next visit, there's a new plaque. Kit and Moss. Steering and downhill work respectively."
+          },
+          {
+            "kind": "caption",
+            "text": "Kit has rigged the garden bench with two leafy steering paddles. He lets you try the sharp turn.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "A tiny pair of trousers flies above the bench. Kit lowers it solemnly each evening, checks both pockets for biscuits, and raises it again.",
+            "branch": 1
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "Kit fixes two cabbage paddles to the garden bench. Try the sharp turn!",
+      "A pair of trousers flies above the bench. Kit checks the pockets for biscuits."
+    ]
+  },
+  {
+    "id": "bee",
+    "title": "The flower that smelled like Tuesday",
+    "chapters": [
+      {
+        "title": "Seven jars of absolutely nothing",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "On Tuesday morning you find a bee upside down in your boot."
+          },
+          {
+            "kind": "speech",
+            "text": "“Strong start,” Buzz says. “Some wet leather. Half an apple. Very promising finish.”"
+          },
+          {
+            "kind": "caption",
+            "text": "She sticks a cork into a little glass jar and writes a number on the lid."
+          },
+          {
+            "kind": "caption",
+            "text": "Six other apparently empty jars sit in the sun. As usual, Buzz has covered every label with a strip of paper."
+          },
+          {
+            "kind": "caption",
+            "text": "She'll let you smell anything in her nursery once you've promised not to peek."
+          },
+          {
+            "kind": "speech",
+            "text": "“What's the commission this time?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I'm growing a flower for my sister's wedding. She wants the kitchen we grew up in.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“A whole kitchen?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“The smell of it. Tuesday afternoons specifically.”"
+          },
+          {
+            "kind": "caption",
+            "text": "From inside the boot you retrieve half an apple."
+          },
+          {
+            "kind": "caption",
+            "text": "Buzz has already crossed a buttercup with a toasted oat lily. The resulting flower smells exactly like a very expensive breakfast."
+          },
+          {
+            "kind": "caption",
+            "text": "Her sister has returned it with a polite note."
+          },
+          {
+            "kind": "caption",
+            "text": "We were never this rich."
+          }
+        ]
+      },
+      {
+        "title": "A family of experts",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "At the nursery, five relatives are arguing over a mixing bowl."
+          },
+          {
+            "kind": "caption",
+            "text": "Grandfather remembers cinnamon. A cousin insists it was boiled pears."
+          },
+          {
+            "kind": "caption",
+            "text": "Their mother, who actually used the kitchen, says the stove never worked on Tuesdays and would everybody please stop sending her pears."
+          },
+          {
+            "kind": "caption",
+            "text": "Buzz dusts pollen from one blossom onto the forked tip of another."
+          },
+          {
+            "kind": "caption",
+            "text": "Under the warm glass of her breeding bell, a seed swells, splits, and puts out two indignant little leaves."
+          },
+          {
+            "kind": "caption",
+            "text": "The flower opens."
+          },
+          {
+            "kind": "caption",
+            "text": "Everyone ducks."
+          },
+          {
+            "kind": "speech",
+            "text": "“Burnt apron,” says Grandfather, delighted."
+          },
+          {
+            "kind": "caption",
+            "text": "Buzz records the result without smiling. Behind her, the bride slips in through the side door. Her name is Fen."
+          },
+          {
+            "kind": "caption",
+            "text": "She wears a veil made of mosquito netting with a single very determined mosquito still inside."
+          },
+          {
+            "kind": "speech",
+            "text": "“Can we have five minutes?” she asks."
+          },
+          {
+            "kind": "caption",
+            "text": "The relatives file out carrying their various pears."
+          },
+          {
+            "kind": "speech",
+            "text": "“Why are you doing all this alone?” Fen asks."
+          },
+          {
+            "kind": "speech",
+            "text": "“It's your wedding present.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“You used to let me make terrible things with you.”"
+          }
+        ]
+      },
+      {
+        "title": "Take off the label",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Fen uncovers the oldest jar. On the label, in a child's handwriting, are the words Buzz's first prize rose."
+          },
+          {
+            "kind": "caption",
+            "text": "You sniff. Pickled onion."
+          },
+          {
+            "kind": "speech",
+            "text": "“I won before the judge even lifted the lid,” Buzz tells you. “My grandmother had won the year before. Mum the year before that. Everyone knew our family name.”"
+          },
+          {
+            "kind": "caption",
+            "text": "She peels the paper off another jar. Buzz's magnificent second prize rose."
+          },
+          {
+            "kind": "caption",
+            "text": "Also pickled onion."
+          },
+          {
+            "kind": "speech",
+            "text": "“I wanted you to like something I grew before you knew it was mine.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Fen presses her forehead against her sister's."
+          },
+          {
+            "kind": "speech",
+            "text": "“The kitchen was where we could make things nobody judged. I thought asking for Tuesday was a clever way of getting you back in there.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Buzz looks at the mess. She begins to giggle."
+          },
+          {
+            "kind": "speech",
+            "text": "“Well. It's Tuesday.”"
+          },
+          {
+            "kind": "caption",
+            "text": "She nudges two plants toward you."
+          },
+          {
+            "kind": "choice",
+            "text": "What do you say?",
+            "options": [
+              "Let's try the pepper mint.",
+              "Let's try the washing-line violet."
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "You shake out one sharp green grain. Fen sneezes directly into the mixing bowl.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "You tease out a white thread of pollen. Buzz catches a whiff of sun-warmed sheets.",
+            "branch": 1
+          }
+        ]
+      },
+      {
+        "title": "Something borrowed",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Fen adds the buttercup. Buzz adds the onion rose, wincing. You put the mixing bowl upside down over the pot because nobody trusts the glass bell after the apron."
+          },
+          {
+            "kind": "caption",
+            "text": "Under the bowl, something knocks."
+          },
+          {
+            "kind": "caption",
+            "text": "A curling stalk pushes the bowl up like a hat."
+          },
+          {
+            "kind": "caption",
+            "text": "It has two bells, one a lovely clean white, the other the brown of a stain someone has worked on for a very long time."
+          },
+          {
+            "kind": "caption",
+            "text": "Fen takes a breath. A little patch of kitchen appears in the air. Two sisters sit under a table with a cracked bowl between them."
+          },
+          {
+            "kind": "caption",
+            "text": "Both have their paws in the cake."
+          },
+          {
+            "kind": "speech",
+            "text": "“Is that it?” Buzz whispers."
+          },
+          {
+            "kind": "speech",
+            "text": "“It's close enough to go back.”"
+          },
+          {
+            "kind": "caption",
+            "text": "At the wedding, a hundred guests bend over the strange flower. A hundred different kitchens appear in the air around them."
+          },
+          {
+            "kind": "caption",
+            "text": "Back in your garden, Buzz leaves the label uncovered. Three names fit if she writes small enough. Yours is in the middle."
+          },
+          {
+            "kind": "caption",
+            "text": "The bells sneeze every Tuesday and Buzz says “Bless us” before they even start.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "The bells unfold a tiny white cloth. Buzz spreads it on the soil and puts out three plates for cake.",
+            "branch": 1
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "The bells sneeze on Tuesdays. Buzz says “Bless us” before they start.",
+      "The bells unfold a tiny white cloth. Buzz sets out three plates for cake."
+    ]
+  },
+  {
+    "id": "ladybug",
+    "title": "A monster in the cheap seats",
+    "chapters": [
+      {
+        "title": "The lady with the long list",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Ruby checks beneath each chair before she lets anyone sit down."
+          },
+          {
+            "kind": "caption",
+            "text": "She has inspected thirty-seven chairs, three overturned buckets and a particularly sturdy cabbage."
+          },
+          {
+            "kind": "speech",
+            "text": "“For beetles?” you ask."
+          },
+          {
+            "kind": "speech",
+            "text": "“For critics.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The small ladybug clips a red velvet curtain to your clothesline. Tonight she will summon the great antlered spirit of spring."
+          },
+          {
+            "kind": "caption",
+            "text": "Half the meadow has turned up in paper crowns."
+          },
+          {
+            "kind": "caption",
+            "text": "Behind the curtain, Ruby opens a ledger. A whole page is devoted to the spirit's correct forms of address. Another lists the things he likes to eat."
+          },
+          {
+            "kind": "caption",
+            "text": "The last page is stuck to the back cover with jam."
+          },
+          {
+            "kind": "speech",
+            "text": "“Do you need that one?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“It's the reviews.”"
+          },
+          {
+            "kind": "caption",
+            "text": "She shuts the book sharply."
+          },
+          {
+            "kind": "caption",
+            "text": "The curtain parts. Ruby walks to the center of a ring of white flowers, raises all six limbs and pronounces a name so beautiful that your eyes sting."
+          },
+          {
+            "kind": "caption",
+            "text": "A tremendous shadow rises behind her."
+          },
+          {
+            "kind": "caption",
+            "text": "A very small voice says, “Could you do the duck again?”"
+          }
+        ]
+      },
+      {
+        "title": "The incident with the duck",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Ruby's spots go pale."
+          },
+          {
+            "kind": "caption",
+            "text": "An enormous stag climbs out from beneath the first row. Each antler carries an entire orchard in blossom. The audience points."
+          },
+          {
+            "kind": "caption",
+            "text": "The stag folds his legs and tries to squeeze himself onto the cabbage."
+          },
+          {
+            "kind": "speech",
+            "text": "“Professional engagement,” Ruby hisses at him. “We rehearsed.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Please?”"
+          },
+          {
+            "kind": "caption",
+            "text": "He holds up a ticket. You recognize Ruby's handwriting on the back."
+          },
+          {
+            "kind": "caption",
+            "text": "One admission. Front row. Any show. Forever."
+          },
+          {
+            "kind": "caption",
+            "text": "Years ago, Ruby tells you in a furious whisper, she toured with a paper duck on a stick. Her first night, nobody came."
+          },
+          {
+            "kind": "caption",
+            "text": "She had performed anyway because the theatre owner was paying her in soup."
+          },
+          {
+            "kind": "caption",
+            "text": "Halfway through a scene about a duck applying for a fishing license, something underneath a chair began to laugh."
+          },
+          {
+            "kind": "caption",
+            "text": "For sixty evenings it followed her from hall to hall."
+          },
+          {
+            "kind": "speech",
+            "text": "“Then a royal talent scout heard me summon a spirit with my voice. Do you know what a proper summoner earns in soup?”"
+          },
+          {
+            "kind": "caption",
+            "text": "Behind her, the front row begins chanting for a duck."
+          }
+        ]
+      },
+      {
+        "title": "The review on the last page",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "A little mouse in the third row is crying. Her paper crown has slipped down around her neck."
+          },
+          {
+            "kind": "speech",
+            "text": "“My gran brought me to see spring,” she says. “She can't climb the hill to the orchards anymore.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Ruby looks at the old mouse beside her, then at the stag. His antlers are tangled in the clothesline. Petals are falling into the washing."
+          },
+          {
+            "kind": "caption",
+            "text": "You work the jammed pages apart. There is a single review, written in hoofprints and carefully translated below."
+          },
+          {
+            "kind": "caption",
+            "text": "Tonight I laughed so hard I grew my first branch."
+          },
+          {
+            "kind": "caption",
+            "text": "Ruby reads it twice."
+          },
+          {
+            "kind": "speech",
+            "text": "“Oh,” she says. “I thought that cracking sound was the chair.”"
+          },
+          {
+            "kind": "caption",
+            "text": "She fishes a crumpled paper duck from inside her ledger. One eye is missing."
+          },
+          {
+            "kind": "speech",
+            "text": "“Gardener, I need somebody at the licensing office.”"
+          },
+          {
+            "kind": "choice",
+            "text": "What do you say?",
+            "options": [
+              "I'll be the clerk.",
+              "I'll be the fish."
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "Ruby hands you a stamp carved from a potato and advises you to be unreasonable.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "Ruby puts you behind a blue handkerchief and gives you permission to interrupt.",
+            "branch": 1
+          }
+        ]
+      },
+      {
+        "title": "Spring takes a seat",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "The duck arrives at the counter with twelve forms, a passport photograph and a note from its mother."
+          },
+          {
+            "kind": "speech",
+            "text": "“Species?” Ruby asks in a magnificent official voice."
+          },
+          {
+            "kind": "speech",
+            "text": "“Employed,” says the duck."
+          },
+          {
+            "kind": "caption",
+            "text": "The stag snorts. Three unopened buds jump along a branch."
+          },
+          {
+            "kind": "caption",
+            "text": "The duck cannot prove it lives in the pond. Its mail gets wet. The fish has registered a formal objection to being caught."
+          },
+          {
+            "kind": "caption",
+            "text": "The clerk has stamped the objection on the duck's forehead."
+          },
+          {
+            "kind": "caption",
+            "text": "The stag rolls onto his back and kicks all four hooves in the air."
+          },
+          {
+            "kind": "caption",
+            "text": "Spring comes down the hill."
+          },
+          {
+            "kind": "caption",
+            "text": "Branches sweep the rows. White flowers open so thickly that for a moment the entire audience disappears."
+          },
+          {
+            "kind": "caption",
+            "text": "In a little clearing between them, the old mouse lifts her granddaughter onto her knee. They can reach the cherries without standing up."
+          },
+          {
+            "kind": "caption",
+            "text": "The following afternoon, Ruby checks under your garden bench. She finds a green shoot and tucks a ticket beside it."
+          },
+          {
+            "kind": "caption",
+            "text": "A potato stamp waits on your seat. Ruby brings the duck by to renew its license every spring.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "A blue handkerchief hangs across the bench. Whenever you lift it, Ruby's duck asks very politely if you're available for dinner.",
+            "branch": 1
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "Your potato stamp waits on the seat. Ruby’s duck needs its license renewed.",
+      "Lift the blue handkerchief and Ruby’s duck politely invites you to dinner."
+    ]
+  },
+  {
+    "id": "panda",
+    "title": "A house with no neighbors",
+    "chapters": [
+      {
+        "title": "Forty steps in any direction",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "At your garden gate a panda is negotiating with a radish."
+          },
+          {
+            "kind": "speech",
+            "text": "“You're over the boundary by half an inch.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The radish declines to move. Bao picks up the little white stakes marking the corners of his proposed island and moves them all half an inch to the left."
+          },
+          {
+            "kind": "caption",
+            "text": "He invites you inside the rectangle. There's barely room for the two of you."
+          },
+          {
+            "kind": "speech",
+            "text": "“This is the front hall,” he says. “Shoes off, please.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Bao is the architect who lifted the seven hill towns above the floodplain. His portrait hangs in every school."
+          },
+          {
+            "kind": "caption",
+            "text": "In the portrait he looks down on miles of suspended aqueducts. Here, in his socks, he is showing you where he intends to put a single blue cup."
+          },
+          {
+            "kind": "caption",
+            "text": "From the garden wall comes a furious clatter of lunch tins."
+          },
+          {
+            "kind": "caption",
+            "text": "Thirty children in matching yellow caps have arrived for a demonstration."
+          },
+          {
+            "kind": "caption",
+            "text": "Bao counts them, then counts the gaps between them. Whenever he draws a door, you have noticed, he taps the empty space beside it with his pencil."
+          },
+          {
+            "kind": "speech",
+            "text": "“Forty steps in any direction,” he tells the children. “That's how far away my nearest neighbor will be.”"
+          }
+        ]
+      },
+      {
+        "title": "The demonstration",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Each child plants a flower along the chalk line. Bao presses his palms flat against the earth."
+          },
+          {
+            "kind": "caption",
+            "text": "Deep down, something unbuttons."
+          },
+          {
+            "kind": "caption",
+            "text": "A neat rectangle of earth lifts out of your garden."
+          },
+          {
+            "kind": "caption",
+            "text": "You see worms in the cut face of the soil, noodles of root, a coin-sized snail wearing an expression of cosmic surprise."
+          },
+          {
+            "kind": "caption",
+            "text": "Then the hill beyond the garden rises too."
+          },
+          {
+            "kind": "caption",
+            "text": "An entire street climbs into the sky. Laundry swings sideways. A sleeping donkey slides out of a stable."
+          },
+          {
+            "kind": "caption",
+            "text": "You catch its halter while the schoolteacher catches you by the waist."
+          },
+          {
+            "kind": "caption",
+            "text": "One of the children points down."
+          },
+          {
+            "kind": "caption",
+            "text": "Under the street, a root as thick as a railway tunnel connects Bao's little plot to the foundations of a vast buried tree."
+          },
+          {
+            "kind": "caption",
+            "text": "Seven great limbs stretch toward the seven hill towns."
+          },
+          {
+            "kind": "caption",
+            "text": "Above you, a thousand windows tip to catch the sun."
+          },
+          {
+            "kind": "speech",
+            "text": "“Cut the root,” the schoolteacher says."
+          },
+          {
+            "kind": "caption",
+            "text": "Bao unsheathes a folding saw. He puts his ear to the wood."
+          },
+          {
+            "kind": "caption",
+            "text": "From the other side comes the muffled scrape of a chair."
+          },
+          {
+            "kind": "speech",
+            "text": "“Someone's in there.”"
+          }
+        ]
+      },
+      {
+        "title": "The eighth town",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "The entrance is exactly one pencil tap to the left of a painted door."
+          },
+          {
+            "kind": "caption",
+            "text": "Inside, the trunk is hollow. People carry lamps up staircases cut into the grain. A barber is finishing a shave."
+          },
+          {
+            "kind": "caption",
+            "text": "Two old women are trying to coax a wardrobe down a spiral ramp."
+          },
+          {
+            "kind": "caption",
+            "text": "At the bottom, you find a kitchen with thirty-one hooks for coats."
+          },
+          {
+            "kind": "caption",
+            "text": "Bao takes his coat off and hangs it on the lowest one."
+          },
+          {
+            "kind": "caption",
+            "text": "A very small panda in an apron looks up from a pan of onions."
+          },
+          {
+            "kind": "speech",
+            "text": "“You said you'd write,” she says."
+          },
+          {
+            "kind": "speech",
+            "text": "“I sent plans.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I can't tell if you're eating from a drawing of a sewer.”"
+          },
+          {
+            "kind": "caption",
+            "text": "His mother gives him a spoon. He eats standing up, now taller than the ceiling, his neck bent at an impossible angle."
+          },
+          {
+            "kind": "caption",
+            "text": "When Bao was little, every family displaced by the floods stayed here until a house was ready in the sky. He drew them bedrooms on the backs of flour sacks."
+          },
+          {
+            "kind": "caption",
+            "text": "He gave every child a door they could close."
+          },
+          {
+            "kind": "speech",
+            "text": "“I left a gap beside each door for the moving men,” he tells you. “The walls come out. Sometimes another family arrives.”"
+          },
+          {
+            "kind": "caption",
+            "text": "He looks at the hooks. Every one has a coat."
+          },
+          {
+            "kind": "speech",
+            "text": "“I thought we'd finished.”"
+          }
+        ]
+      },
+      {
+        "title": "A terrible floor plan",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "The root groans. Onion slices run to one side of the pan."
+          },
+          {
+            "kind": "caption",
+            "text": "A messenger from the aqueducts bursts in. If the street keeps climbing, the water mains will tear loose across all seven towns."
+          },
+          {
+            "kind": "caption",
+            "text": "If Bao lets it fall, the kitchen will close like a book."
+          },
+          {
+            "kind": "caption",
+            "text": "On the table he draws the only thing he can think of. Seven bridges to share the weight. Seven new neighborhoods."
+          },
+          {
+            "kind": "caption",
+            "text": "At the center, a great public hall where his little rectangle used to be."
+          },
+          {
+            "kind": "caption",
+            "text": "His mother studies the plan."
+          },
+          {
+            "kind": "speech",
+            "text": "“Where will you go when your head hurts?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“There's a public hall.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Bao.”"
+          },
+          {
+            "kind": "caption",
+            "text": "His pencil breaks."
+          },
+          {
+            "kind": "speech",
+            "text": "“I love all of you very much,” he says into the onions. “I want to hear myself chew.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The schoolteacher turns the sheet over. Thirty children have drawn their architect a house. Some versions include a moat. One has enormous teeth."
+          },
+          {
+            "kind": "caption",
+            "text": "You slide the drawing across to him."
+          },
+          {
+            "kind": "choice",
+            "text": "What do you say?",
+            "options": [
+              "I like the moat.",
+              "I like the teeth."
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "Bao draws a narrow channel around the rectangle and diverts a trickle from the aqueduct.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "Bao makes a hinged fence from the stakes. The children insist on at least one gold tooth.",
+            "branch": 1
+          }
+        ]
+      },
+      {
+        "title": "The first visitor",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "All afternoon the children run messages through the trunk. Barbers cut rope. Donkeys brace pulleys. The old women finally find a use for the wardrobe."
+          },
+          {
+            "kind": "caption",
+            "text": "Bao stands barefoot on the little rectangle, holding the entire street steady with his open palms."
+          },
+          {
+            "kind": "caption",
+            "text": "At sunset the seven towns lower their bridges together."
+          },
+          {
+            "kind": "caption",
+            "text": "The eighth town rises into the light. Its people blink at their new neighbors. Someone opens a window and asks if anybody has an onion."
+          },
+          {
+            "kind": "caption",
+            "text": "Beside it floats the smallest island in the valley. Forty steps of empty air in every direction."
+          },
+          {
+            "kind": "caption",
+            "text": "You visit on Thursday. Bao opens the door a crack."
+          },
+          {
+            "kind": "speech",
+            "text": "“Is anything sinking?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“No.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Excellent.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The door shuts."
+          },
+          {
+            "kind": "caption",
+            "text": "You are halfway back across the footbridge when he calls after you."
+          },
+          {
+            "kind": "speech",
+            "text": "“Gardener. Next Thursday would be good.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Next Thursday he has two blue cups. You sit for an hour without speaking. The radish has moved another half inch."
+          },
+          {
+            "kind": "caption",
+            "text": "When you return to your own garden, there's a small model on the gatepost."
+          },
+          {
+            "kind": "caption",
+            "text": "A folded paper boat crosses the water whenever Bao is ready for company.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "The gold tooth swings open on a hinge.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "Inside, in scrupulously small pencil, is the date of your next visit."
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "A paper boat crosses the model moat when Bao is ready for company.",
+      "A tiny gold tooth swings open on the gatepost when Bao wants a visitor."
+    ]
+  },
+  {
+    "id": "otter",
+    "title": "The sea beneath the breakfast table",
+    "chapters": [
+      {
+        "title": "A professional liar",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Every morning River pours a saucer of tea and balances it on his head."
+          },
+          {
+            "kind": "caption",
+            "text": "Every morning the tea ends up in his ears."
+          },
+          {
+            "kind": "caption",
+            "text": "Today, halfway through breakfast, it rises in a perfect brown disc toward the sky."
+          },
+          {
+            "kind": "caption",
+            "text": "River grabs your wrist."
+          },
+          {
+            "kind": "speech",
+            "text": "“Gardener. Have you got anything on the stove?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“No.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Good. We may be gone a while.”"
+          },
+          {
+            "kind": "caption",
+            "text": "He flips the breakfast table. Underneath, in the accumulated scratches of a hundred breakfasts, is a chart of an ocean."
+          },
+          {
+            "kind": "caption",
+            "text": "An otter in a little red diving hood grins up at you from its corner. You recognize the face from a book you had as a child."
+          },
+          {
+            "kind": "caption",
+            "text": "Captain River, who sailed the Lost Ocean and returned with a pearl the size of a town."
+          },
+          {
+            "kind": "speech",
+            "text": "“You told everybody you made that voyage up.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I did make it up. They wanted a pearl at the end.”"
+          },
+          {
+            "kind": "caption",
+            "text": "A blue thread trembles between two nail heads. It traces a route from the feet of your chairs to an empty patch marked in a child's uneven hand."
+          },
+          {
+            "kind": "caption",
+            "text": "Here there are spoons."
+          },
+          {
+            "kind": "caption",
+            "text": "The ground gives way with the soft plop of a cork."
+          }
+        ]
+      },
+      {
+        "title": "Table for two",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "The garden fills with water from the top down."
+          },
+          {
+            "kind": "caption",
+            "text": "For one strange second you can see the undersides of the waves above the chimney. Then they pass through you. River puts a hollow reed between your teeth."
+          },
+          {
+            "kind": "caption",
+            "text": "The other end opens into a bubble caught under the table."
+          },
+          {
+            "kind": "caption",
+            "text": "You descend beneath your own boots, which have remained on the lawn."
+          },
+          {
+            "kind": "caption",
+            "text": "The ocean is full of things that have slipped through cracks. Hairpins. Kite tails. The missing halves of hundreds of sandwiches."
+          },
+          {
+            "kind": "caption",
+            "text": "A flock of teaspoons swims past, all facing the wrong way."
+          },
+          {
+            "kind": "caption",
+            "text": "River opens his logbook. Every page is a letter."
+          },
+          {
+            "kind": "caption",
+            "text": "Dear Min, I found the small spoon with the pear on the handle. I was wrong about you taking it."
+          },
+          {
+            "kind": "speech",
+            "text": "“Little brother,” River explains. “He was six when we started the chart.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Far below, lights flare in the shape of an enormous mouth."
+          },
+          {
+            "kind": "caption",
+            "text": "Then a second. Then fifty."
+          },
+          {
+            "kind": "caption",
+            "text": "A pod of glass whales is swimming straight up. Through their transparent ribs you see houses, orchards, a lighthouse with a bicycle leaning against it."
+          },
+          {
+            "kind": "caption",
+            "text": "A small figure on a balcony waves a pair of yellow flags."
+          },
+          {
+            "kind": "caption",
+            "text": "River drops his book."
+          }
+        ]
+      },
+      {
+        "title": "Fifteen years of soup",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "The figure on the balcony has his brother's face and a very respectable mustache."
+          },
+          {
+            "kind": "caption",
+            "text": "Min pulls you through the whale's breathing hatch and into a town where the streets rise and fall with every breath. He and River stare at each other."
+          },
+          {
+            "kind": "speech",
+            "text": "“You've grown,” River finally says."
+          },
+          {
+            "kind": "speech",
+            "text": "“You've shrunk.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I've been wet.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Min laughs first."
+          },
+          {
+            "kind": "caption",
+            "text": "In the lighthouse kitchen, he lays three spoons beside a tureen. A framed copy of the famous book hangs above the sink."
+          },
+          {
+            "kind": "caption",
+            "text": "Someone has drawn a mustache on the captain."
+          },
+          {
+            "kind": "speech",
+            "text": "“I was furious when you called it fiction,” Min says. “I'd spent years getting here. I thought you'd be proud when you saw the photographs.”"
+          },
+          {
+            "kind": "caption",
+            "text": "He opens a drawer of letters addressed to River. The stamps are made of fish scales. None has ever reached the surface."
+          },
+          {
+            "kind": "caption",
+            "text": "River rubs his ears."
+          },
+          {
+            "kind": "speech",
+            "text": "“The morning after the book came out, a fleet showed up at our house with harpoons. They wanted to know which whale had swallowed the pearl.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Min takes the soup off the heat."
+          },
+          {
+            "kind": "speech",
+            "text": "“Did you think I would've told them?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I was afraid you'd ask me to come with you.”"
+          },
+          {
+            "kind": "caption",
+            "text": "They sit through three long breaths of the whale."
+          }
+        ]
+      },
+      {
+        "title": "A hole in the ceiling",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Outside, the flags snap taut."
+          },
+          {
+            "kind": "caption",
+            "text": "Once in a generation the ceiling of the Lost Ocean opens. The whales must surface to refill the great pockets of air that keep their towns alive."
+          },
+          {
+            "kind": "caption",
+            "text": "The oldest calves are already turning gray around their gills."
+          },
+          {
+            "kind": "caption",
+            "text": "Min spreads out the chart. The route ends under your breakfast table. The opening there is barely wide enough for two people."
+          },
+          {
+            "kind": "speech",
+            "text": "“You've been measuring the pull every morning?” he asks."
+          },
+          {
+            "kind": "caption",
+            "text": "River nods. “You said a saucer would do.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I was six.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“It worked.”"
+          },
+          {
+            "kind": "caption",
+            "text": "On the chart, River places the spoon with the pear on the handle across the little opening."
+          },
+          {
+            "kind": "caption",
+            "text": "Its polished bowl reflects the garden above, curved wide enough to hold an ocean."
+          },
+          {
+            "kind": "caption",
+            "text": "Min's mustache lifts."
+          },
+          {
+            "kind": "speech",
+            "text": "“Have we still got the big ones?”"
+          },
+          {
+            "kind": "choice",
+            "text": "What do you say?",
+            "options": [
+              "I'll round up the spoons.",
+              "I'll steer the light."
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "You swim out with a string of sugar cubes. An enormous school of silver follows you home.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "You climb the lighthouse stairs. In the great turning mirror, you catch a rectangle of sun from the garden.",
+            "branch": 1
+          }
+        ]
+      },
+      {
+        "title": "What the whales took",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "A thousand spoons turn together in the beam."
+          },
+          {
+            "kind": "caption",
+            "text": "Where each reflection falls, a little patch of sky opens. The patches run together. Suddenly there is no ceiling at all."
+          },
+          {
+            "kind": "caption",
+            "text": "Whales breach above your garden."
+          },
+          {
+            "kind": "caption",
+            "text": "A girl on a bicycle rides the length of a shining rib. An orchard shakes apples into the clouds."
+          },
+          {
+            "kind": "caption",
+            "text": "A calf lifts its nose to a dandelion and sends the seeds a mile high."
+          },
+          {
+            "kind": "caption",
+            "text": "By supper, the last great tail slides beneath the grass."
+          },
+          {
+            "kind": "caption",
+            "text": "Min stands by the upside-down table with a case of photographs. River has laid out two blankets and begun a very long explanation of how the boiler works."
+          },
+          {
+            "kind": "speech",
+            "text": "“I'm going back in the morning,” Min says."
+          },
+          {
+            "kind": "caption",
+            "text": "River stops."
+          },
+          {
+            "kind": "speech",
+            "text": "“You can come for a week. Bring your own spoon.”"
+          },
+          {
+            "kind": "caption",
+            "text": "At dawn you find two otters asleep under the table. Their heads touch at the spot marked Here there are spoons."
+          },
+          {
+            "kind": "caption",
+            "text": "A week later River returns with a photograph for you. On its back is the date of the next sailing."
+          },
+          {
+            "kind": "caption",
+            "text": "A little silver school still visits your watering can. River knows which one likes its tea sweet.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "River arranges a mirror on the garden wall. At breakfast a square of sunlight blinks twice across the table. He blinks back.",
+            "branch": 1
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "Silver spoons swim in your watering can. River knows which one likes sweet tea.",
+      "Sunlight blinks twice across the breakfast table. River blinks back."
+    ]
+  },
+  {
+    "id": "owl",
+    "title": "The trial of the morning star",
+    "chapters": [
+      {
+        "title": "An arrest at dawn",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "At four in the morning, someone knocks on the inside of your eyelids."
+          },
+          {
+            "kind": "caption",
+            "text": "You open them. An owl is perched on your pillow, wearing a judge's wig made of dandelion fluff."
+          },
+          {
+            "kind": "speech",
+            "text": "“Gardener, how well do you know the morning star?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“By sight.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Good. Nobody else seems to.”"
+          },
+          {
+            "kind": "caption",
+            "text": "He gives you a black feather. Through its fine barbs you see a second garden laid over your own. The stepping stones are rooftops."
+          },
+          {
+            "kind": "caption",
+            "text": "A procession of foxfire lanterns moves beneath the pond. Where you keep the compost, a grand stone courthouse rises into the sky."
+          },
+          {
+            "kind": "caption",
+            "text": "A procession of small, furious spirits marches up the path carrying a jam jar between them. Something bright bounces against the glass."
+          },
+          {
+            "kind": "speech",
+            "text": "“Charge?” Hoot asks."
+          },
+          {
+            "kind": "speech",
+            "text": "“Attempted destruction of the night,” says a moth in a powdered collar."
+          },
+          {
+            "kind": "caption",
+            "text": "Hoot turns every lamp in the house toward the wall. He does this whenever he visits. You usually spend the following morning straightening them."
+          },
+          {
+            "kind": "caption",
+            "text": "The light inside the jar goes out."
+          },
+          {
+            "kind": "speech",
+            "text": "“Court is in session,” he says."
+          }
+        ]
+      },
+      {
+        "title": "The witnesses",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "On the witness stand a badger unrolls a scroll down six flights of stairs."
+          },
+          {
+            "kind": "speech",
+            "text": "“Every dream due for delivery before sunrise. If we lose another hour, a great many will arrive while their owners are brushing their teeth.”"
+          },
+          {
+            "kind": "caption",
+            "text": "A night nurse brings in a basket of exhausted young moons. A baker shows the jury a tray of bread that hasn't had time to rise."
+          },
+          {
+            "kind": "caption",
+            "text": "For seven nights the morning star has appeared earlier and earlier. At this rate, in three days the sun will catch up with yesterday."
+          },
+          {
+            "kind": "caption",
+            "text": "The moth points a thin finger at the jar."
+          },
+          {
+            "kind": "speech",
+            "text": "“Do you deny leading the dawn?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Yes,” says the jar."
+          },
+          {
+            "kind": "caption",
+            "text": "An audible gasp travels through the gallery. Someone at the back sells a second round of peanuts."
+          },
+          {
+            "kind": "caption",
+            "text": "Hoot motions you forward. The jam jar is open now. At the bottom sits a girl in a bright white coat with a long burn down one sleeve."
+          },
+          {
+            "kind": "caption",
+            "text": "You know that coat. You've seen it every morning through the gap in your curtains."
+          },
+          {
+            "kind": "speech",
+            "text": "“What happened to your arm?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I tried to hold the sun back,” she says."
+          }
+        ]
+      },
+      {
+        "title": "A difficult question for a judge",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Hoot calls a recess. You find him on the courthouse roof, polishing an old brass telescope."
+          },
+          {
+            "kind": "caption",
+            "text": "Through it, the night sky looks oddly familiar. There is the nick in your garden gate. There is the curl of steam from your kettle."
+          },
+          {
+            "kind": "caption",
+            "text": "Hundreds of these tiny bright rooms hang above the spirit city."
+          },
+          {
+            "kind": "speech",
+            "text": "“Every light left burning in our world becomes a star in theirs,” Hoot says."
+          },
+          {
+            "kind": "caption",
+            "text": "There is one patch of light so wide you cannot see its edges."
+          },
+          {
+            "kind": "caption",
+            "text": "Inside it sits a younger Hoot at a desk. He's writing a judgment. Beside him is an oil lamp with a brass handle twisted into a loop."
+          },
+          {
+            "kind": "caption",
+            "text": "You look down. The same lamp hangs from his belt."
+          },
+          {
+            "kind": "speech",
+            "text": "“My first case,” he says. “A field mouse wanted an extra minute of night. Her husband worked dawns and she worked evenings. They passed each other on the stairs.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“What did you decide?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I'm still working on it.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The roof tiles tremble. On every street below, spirits are lighting lamps of their own to see through the glare."
+          },
+          {
+            "kind": "caption",
+            "text": "In your garden above, the windows grow brighter in reply."
+          },
+          {
+            "kind": "speech",
+            "text": "“You turn our lights to the wall,” you say."
+          },
+          {
+            "kind": "caption",
+            "text": "Hoot shuts the telescope."
+          },
+          {
+            "kind": "speech",
+            "text": "“Mine has been burning for forty-three years.”"
+          }
+        ]
+      },
+      {
+        "title": "The people against a minute",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "The field mouse has kept her summons folded in her purse. It takes the clerk a considerable time to unfold it."
+          },
+          {
+            "kind": "caption",
+            "text": "Her husband brings a second chair up beside hers. The two of them are quite old now."
+          },
+          {
+            "kind": "speech",
+            "text": "“We got good at stairs,” he says."
+          },
+          {
+            "kind": "caption",
+            "text": "They learned to peel an orange in passing. To mend a cuff in three mornings."
+          },
+          {
+            "kind": "caption",
+            "text": "Once, over the course of a winter, they played an entire game of chess on the landing."
+          },
+          {
+            "kind": "speech",
+            "text": "“We'd still like the minute,” she tells the court."
+          },
+          {
+            "kind": "caption",
+            "text": "Hoot takes off his wig."
+          },
+          {
+            "kind": "speech",
+            "text": "“If I give it to you, I have to find one for everyone.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The morning star climbs out of the jar."
+          },
+          {
+            "kind": "speech",
+            "text": "“Have you tried asking?”"
+          },
+          {
+            "kind": "caption",
+            "text": "Below the benches the floorboards begin to steam. A white line appears along the horizon. Hoot puts two things on the rail in front of you."
+          },
+          {
+            "kind": "choice",
+            "text": "What do you say?",
+            "options": [
+              "Give me the bell.",
+              "Give me the chalk."
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "You climb to the open window and ring once. All across the garden people lean out to listen.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "You write the question on the dark side of the sky. A child in a distant attic reads it aloud.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "Would anyone lend the night a minute of darkness?"
+          }
+        ]
+      },
+      {
+        "title": "The long landing",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "One upstairs light goes out. Then a bakery window. A hundred little rectangles wink shut along the river."
+          },
+          {
+            "kind": "caption",
+            "text": "Hoot unhooks his lamp. Inside the glass, forty-three years of tiny handwritten arguments circle the flame like gnats."
+          },
+          {
+            "kind": "caption",
+            "text": "He blows it out."
+          },
+          {
+            "kind": "caption",
+            "text": "In the darkness, a thin orange spiral catches the last light. Somewhere in it a chair scrapes. A knife goes neatly through an orange peel."
+          },
+          {
+            "kind": "caption",
+            "text": "When the picture returns, Hoot is sitting on the stairs beside the mice. The two of them have run out of things to say with twenty seconds left."
+          },
+          {
+            "kind": "caption",
+            "text": "They divide the orange three ways."
+          },
+          {
+            "kind": "caption",
+            "text": "At the window, the girl in the white coat takes her place above the horizon. Hoot has stitched a patch of black velvet over the burn on her sleeve."
+          },
+          {
+            "kind": "speech",
+            "text": "“By unanimous verdict,” he says, “you may go to work.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The first proper morning in a week comes pouring down the steps."
+          },
+          {
+            "kind": "caption",
+            "text": "These days, when Hoot turns your lamps to the wall, he pulls up a second chair. Through the black feather you can watch the city settling in for the night."
+          },
+          {
+            "kind": "caption",
+            "text": "Your bell hangs by the garden gate. One gentle ring and the spirit baker holds a hot loaf up to the glass.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "A different question appears on the garden wall each dusk. The first is in two tiny hands.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "Gardener, do you play chess?",
+            "branch": 1
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "Ring the gate bell and the spirit baker holds a hot loaf up to the glass.",
+      "Each dusk a new question appears in chalk. “Gardener, do you play chess?”"
+    ]
+  },
+  {
+    "id": "butterfly",
+    "title": "The girl in the cheap moon",
+    "chapters": [
+      {
+        "title": "A whale in the wash",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "A whale the size of a hill is tangled in your laundry."
+          },
+          {
+            "kind": "caption",
+            "text": "One washcloth rests on its magnificent forehead. Two pairs of socks hang from a fin. A little procession of schoolchildren has come to examine its teeth."
+          },
+          {
+            "kind": "speech",
+            "text": "“Gardener,” it whispers. “Have they gone?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Which ones?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“The people with the flowers.”"
+          },
+          {
+            "kind": "caption",
+            "text": "You look through the gate. A dozen beetles in evening gloves hold a bouquet so enormous that the little ones at the back are still coming around the corner."
+          },
+          {
+            "kind": "speech",
+            "text": "“They’ve got a banner.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The whale shuts both eyes."
+          },
+          {
+            "kind": "speech",
+            "text": "“Does it say my name?”"
+          },
+          {
+            "kind": "caption",
+            "text": "It says WELCOME HOME, MISS VELVET."
+          },
+          {
+            "kind": "speech",
+            "text": "“Good,” says the whale, with such evident relief you feel it in the washing line. “Then I’m safe.”"
+          },
+          {
+            "kind": "caption",
+            "text": "A moment later a butterfly the color of a soap bubble settles in your palm. The washcloth lands on top of her."
+          },
+          {
+            "kind": "speech",
+            "text": "“I'm Iris. I owe you four pegs.”"
+          },
+          {
+            "kind": "caption",
+            "text": "She gets out a little pair of scissors and cuts two holes in the cloth for her antennae."
+          },
+          {
+            "kind": "caption",
+            "text": "Then she backs up against the fence and feels for her shadow with one foot."
+          },
+          {
+            "kind": "caption",
+            "text": "It’s a funny thing. You've seen her do it even indoors."
+          },
+          {
+            "kind": "caption",
+            "text": "From the road comes a tiny, terribly polite voice."
+          },
+          {
+            "kind": "speech",
+            "text": "“Miss Velvet? The moon’s come down again.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Iris bolts toward the theater so fast the washcloth keeps her shape for a second."
+          }
+        ]
+      },
+      {
+        "title": "The best bad seat in the house",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "The moon is made of cheap rice paper. A long way up, six little feet kick through it."
+          },
+          {
+            "kind": "caption",
+            "text": "Below, the beetles have improvised a rescue net out of their banner. They keep stopping to debate which way up the lettering should face."
+          },
+          {
+            "kind": "caption",
+            "text": "Iris becomes a heron in midair. Her long beak clips the suspension line."
+          },
+          {
+            "kind": "caption",
+            "text": "Down come three young moths, the moon and a sack of turnips somebody has been storing in the stars."
+          },
+          {
+            "kind": "speech",
+            "text": "“Ladies and gentlemen,” says a voice inside a turnip sack, “there will be a short interval.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The children scream with laughter. Iris knows that voice."
+          },
+          {
+            "kind": "caption",
+            "text": "Out crawls a gray moth with a crooked foreleg and a pencil tucked behind each ear. She pulls a piece of turnip out of her collar."
+          },
+          {
+            "kind": "speech",
+            "text": "“Hello, little sister.”"
+          },
+          {
+            "kind": "caption",
+            "text": "At the stage door, the smallest beetle holds out his program. He wants Miss Velvet’s autograph."
+          },
+          {
+            "kind": "caption",
+            "text": "Iris takes the pencil. For one awful moment the two sisters are both holding it. The moth lets go first."
+          },
+          {
+            "kind": "caption",
+            "text": "Iris writes a large V with a flourish like a swan’s neck."
+          },
+          {
+            "kind": "caption",
+            "text": "The moth carries the broken moon inside."
+          },
+          {
+            "kind": "caption",
+            "text": "You find a little brass plate under the last seat in the balcony."
+          },
+          {
+            "kind": "caption",
+            "text": "Reserved for Iris. Obstructed view."
+          },
+          {
+            "kind": "speech",
+            "text": "“Best place in the building,” Iris tells you. “You can see who’s doing the tricks.”"
+          }
+        ]
+      },
+      {
+        "title": "Two sisters for the price of one",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "When they were small, the sisters sold tickets to a play in a boot. Velvet wrote it. Iris was the boot."
+          },
+          {
+            "kind": "caption",
+            "text": "Velvet could get a laugh by putting a teacup down half a second late. Iris could become a castle complete with a drawbridge, six flags and working plumbing."
+          },
+          {
+            "kind": "caption",
+            "text": "As a castle she got envious of that teacup."
+          },
+          {
+            "kind": "caption",
+            "text": "Then came the night a traveling company offered Velvet a place on the coast. Two days before opening, she broke her leg falling off the practice moon."
+          },
+          {
+            "kind": "speech",
+            "text": "“Just be me till Saturday,” she begged."
+          },
+          {
+            "kind": "caption",
+            "text": "Iris took her shape. Velvet waited behind the curtain with the script. Whenever Iris's foot searched backward, Velvet slid her good foot underneath it."
+          },
+          {
+            "kind": "caption",
+            "text": "One squeeze for slower. Two for faster. Three meant I’m laughing too hard to help you."
+          },
+          {
+            "kind": "caption",
+            "text": "On Saturday they got nine curtain calls."
+          },
+          {
+            "kind": "caption",
+            "text": "On Sunday Velvet sat up in bed with an idea for a better second act. On Monday they agreed to go on like that for a week."
+          },
+          {
+            "kind": "caption",
+            "text": "Six years later Miss Velvet had played every capital on the coast. The real Velvet could walk into a full house without turning a single head."
+          },
+          {
+            "kind": "speech",
+            "text": "“And you?” you ask."
+          },
+          {
+            "kind": "speech",
+            "text": "“I could walk into a full house,” says Iris, “as long as I was somebody else.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Under the balcony there’s a stack of letters in her own handwriting. Every one begins Dear Velvet, when we get home. None goes further."
+          }
+        ]
+      },
+      {
+        "title": "The fight about the cup",
+        "panels": [
+          {
+            "kind": "speech",
+            "text": "“I came to give you your name back,” says Iris."
+          },
+          {
+            "kind": "caption",
+            "text": "Her sister is boiling glue. “Lovely. Put it by the sink.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I mean it.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“So do I. Stir.”"
+          },
+          {
+            "kind": "caption",
+            "text": "For a while there’s just the plop of bubbles."
+          },
+          {
+            "kind": "speech",
+            "text": "“You told the papers you did your own writing,” Velvet says."
+          },
+          {
+            "kind": "speech",
+            "text": "“The man asked who wrote it. I said Velvet.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“You knew exactly what he meant.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Iris stirs so hard her spoon comes through the bottom of the pot."
+          },
+          {
+            "kind": "speech",
+            "text": "“And you sold my face to a soap company.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“It was my face!”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Then why did I spend the whole winter standing in shop windows washing it?”"
+          },
+          {
+            "kind": "caption",
+            "text": "This is the first time you’ve seen Iris angry. Every sentence comes out of a different animal."
+          },
+          {
+            "kind": "caption",
+            "text": "By the time she reaches the soap, a very small, very furious hippopotamus is standing on the stove."
+          },
+          {
+            "kind": "caption",
+            "text": "Velvet steps off the stool and fetches a dustpan for the glue."
+          },
+          {
+            "kind": "speech",
+            "text": "“I liked getting to write all day,” she says eventually. “I told myself you liked what you got too.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I did. I loved it. I used to go out after the show and walk around the square just to hear people call me.”"
+          },
+          {
+            "kind": "caption",
+            "text": "She turns back into a butterfly."
+          },
+          {
+            "kind": "speech",
+            "text": "“Once I went round forty times.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The moth sits with that awhile."
+          },
+          {
+            "kind": "speech",
+            "text": "“At least tell me you bought a bun.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I bought forty buns.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Velvet laughs first. Iris tries to stay angry and manages almost a minute."
+          }
+        ]
+      },
+      {
+        "title": "Your part",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Tomorrow's house is sold out. The sisters have two names, one costume and a moon with a great ragged hole in its belly."
+          },
+          {
+            "kind": "caption",
+            "text": "Iris holds out a wing to you. “Would you be willing to look extremely silly?”"
+          },
+          {
+            "kind": "caption",
+            "text": "She touches the back of your hand. Suddenly you've got feathers all the way to your elbows. Then scales. Then six quite serviceable legs."
+          },
+          {
+            "kind": "caption",
+            "text": "For the first time she’s letting somebody else use her gift."
+          },
+          {
+            "kind": "choice",
+            "text": "Choose your part.",
+            "options": [
+              "Make me the sea.",
+              "I’ll be the wind."
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "As the sea, you discover a wave can get stage fright. Velvet teaches you to roll in from the ankles.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "The first time you break properly against the scenery, she gets soaked down to her slippers and takes a bow.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "As the wind, you practice lifting one corner of a handkerchief.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "By the sixth attempt the handkerchief stays put and a gentleman in the front row has lost his mustache. He asks you to do it again for his wife.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "At midnight you hold up the torn halves of the moon. Iris threads a needle with a strand of brilliant blue she found caught on the line in your garden."
+          },
+          {
+            "kind": "speech",
+            "text": "“Smaller stitches?” you ask."
+          },
+          {
+            "kind": "speech",
+            "text": "“Great big ones. All the way across. I want them to see where we fixed it.”"
+          }
+        ]
+      },
+      {
+        "title": "A name in the dark",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "On opening night the audience gets its whale."
+          },
+          {
+            "kind": "caption",
+            "text": "It rises through the floorboards, scattering silver fish into the rafters. A hundred little faces tip upward."
+          },
+          {
+            "kind": "caption",
+            "text": "For a few seconds the volume of their delight makes the walls breathe."
+          },
+          {
+            "kind": "caption",
+            "text": "Then the whale disappears."
+          },
+          {
+            "kind": "caption",
+            "text": "A small butterfly stands in a pool of white light."
+          },
+          {
+            "kind": "speech",
+            "text": "“My name is Iris,” she says. “I played the whale. My sister wrote what happens next.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Nothing."
+          },
+          {
+            "kind": "caption",
+            "text": "Someone in the back asks, “Where's Miss Velvet?”"
+          },
+          {
+            "kind": "caption",
+            "text": "A hind foot goes searching behind her. There's only a bare plank and a nail."
+          },
+          {
+            "kind": "caption",
+            "text": "On the other side of the stage a gray moth in an enormous crown walks out carrying a teacup. Her foreleg shakes so badly the china rattles."
+          },
+          {
+            "kind": "caption",
+            "text": "She reaches the table. Everyone waits for her to put the cup down."
+          },
+          {
+            "kind": "caption",
+            "text": "She waits a little longer."
+          },
+          {
+            "kind": "caption",
+            "text": "A little longer."
+          },
+          {
+            "kind": "caption",
+            "text": "Somewhere in the terrible silence a child begins to giggle."
+          },
+          {
+            "kind": "caption",
+            "text": "Without looking, Iris turns into a saucer and catches the cup in midair."
+          },
+          {
+            "kind": "caption",
+            "text": "The theater comes apart."
+          },
+          {
+            "kind": "caption",
+            "text": "Behind the table, out of sight of the house, Velvet puts her good foot under the edge of the saucer."
+          },
+          {
+            "kind": "caption",
+            "text": "Three squeezes."
+          }
+        ]
+      },
+      {
+        "title": "The review",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "The paper carries a drawing of the sisters under the headline TWO LOCAL WOMEN DESTROY EXPENSIVE THEATER."
+          },
+          {
+            "kind": "caption",
+            "text": "Velvet frames it. The theater, which is fine, orders twelve copies."
+          },
+          {
+            "kind": "caption",
+            "text": "By the time Iris comes back to your garden, the last sock has dried stiff as a board."
+          },
+          {
+            "kind": "caption",
+            "text": "She has brought four pegs, a bun and a very small ticket printed with your name."
+          },
+          {
+            "kind": "speech",
+            "text": "“I wrote us something,” she says. “I’m trying to learn.”"
+          },
+          {
+            "kind": "caption",
+            "text": "On the ticket, in letters so tiny you have to hold it to the light, you read A play in a boot. Written by Iris. Directed by Velvet. Weather by the Gardener."
+          },
+          {
+            "kind": "caption",
+            "text": "She leans back and feels for your foot. You put it there."
+          },
+          {
+            "kind": "caption",
+            "text": "She squeezes three times."
+          },
+          {
+            "kind": "speech",
+            "text": "“But I haven’t done anything funny yet.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I know,” she says. “I’ve read your part.”"
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "A wave practices ankle rolls in the watering dish. Iris offers to trade shapes.",
+      "A false mustache flutters on the weather vane. Iris offers to trade shapes."
+    ]
+  },
+  {
+    "id": "axolotl",
+    "title": "A light on the bottom step",
+    "chapters": [
+      {
+        "title": "The thing in the soup",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "On your first night with Lumi, you learn to count the spoons."
+          },
+          {
+            "kind": "caption",
+            "text": "There are two when you set the table. Three when you sit down. You put away the extra."
+          },
+          {
+            "kind": "caption",
+            "text": "By the time you get back with the soup, it’s there again, neatly lined up beside a chipped yellow bowl."
+          },
+          {
+            "kind": "speech",
+            "text": "“Company?” you ask."
+          },
+          {
+            "kind": "speech",
+            "text": "“Possibly.”"
+          },
+          {
+            "kind": "caption",
+            "text": "It’s a nice evening."
+          },
+          {
+            "kind": "caption",
+            "text": "You learn that Lumi can whistle through the frills beside her head, believes all pears are the same pear traveling very quickly, and cheats at dominoes by growing a new spot on her tail."
+          },
+          {
+            "kind": "caption",
+            "text": "The soup goes cold."
+          },
+          {
+            "kind": "caption",
+            "text": "When you start to clear the table, Lumi takes the third spoon and scratches a tiny line on its handle. There are so many lines the handle feels like a file."
+          },
+          {
+            "kind": "caption",
+            "text": "Something in the soup scratches back."
+          },
+          {
+            "kind": "caption",
+            "text": "Lumi overturns the table."
+          },
+          {
+            "kind": "caption",
+            "text": "Underneath the bowl a white speck the size of a grain of rice cuts a fast circle in the spilled broth."
+          },
+          {
+            "kind": "caption",
+            "text": "It has two black eyes, a curly tail and an envelope strapped to its back."
+          },
+          {
+            "kind": "caption",
+            "text": "Lumi gets down on her belly. So do you."
+          },
+          {
+            "kind": "caption",
+            "text": "The envelope contains a strip of waterproof paper."
+          },
+          {
+            "kind": "letter",
+            "text": "Dear Mum,\n\nPlease send my bowl.\n\nFin."
+          },
+          {
+            "kind": "caption",
+            "text": "The little courier eats a carrot and waits for its tip."
+          }
+        ]
+      },
+      {
+        "title": "A daughter made of weather",
+        "panels": [
+          {
+            "kind": "speech",
+            "text": "“Fin was the first person I ever made,” Lumi tells you as you climb down the well after the courier."
+          },
+          {
+            "kind": "speech",
+            "text": "“You made a person?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I was trying to make a lamp.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Below the stone throat of the well, you come out upside down under a vast ocean. Lumi touches your nose."
+          },
+          {
+            "kind": "caption",
+            "text": "A bubble rolls over your head, smelling faintly of pears. Down you go, past the dangling roots of your garden."
+          },
+          {
+            "kind": "caption",
+            "text": "Long ago, before there was a well, Lumi kept the light at the bottom of a staircase that led from the sea to the land."
+          },
+          {
+            "kind": "caption",
+            "text": "Every autumn thousands of young sea creatures climbed it to see the leaves turn red."
+          },
+          {
+            "kind": "caption",
+            "text": "Lumi wanted a light that could swim down to meet the ones who were scared."
+          },
+          {
+            "kind": "caption",
+            "text": "She took pollen from a lantern lily, a thorn from a climbing rose and a drop of rain from the inside of a bluebell."
+          },
+          {
+            "kind": "caption",
+            "text": "She tucked all three inside a warm bubble and slept with it under her chin."
+          },
+          {
+            "kind": "caption",
+            "text": "Out came a small luminous creature with six feet."
+          },
+          {
+            "kind": "caption",
+            "text": "On the first night Lumi set her on the step and said, “Shine.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The creature said, “Why?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“That was Fin’s first word. Her second was also why. For a long time we managed with the one.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Passing through a school of little silver fish, Lumi closes her eyes. Their sides flash, one after the other."
+          },
+          {
+            "kind": "caption",
+            "text": "For a moment you see a small bright child running down a flight of stairs on six bare feet."
+          }
+        ]
+      },
+      {
+        "title": "The map under the table",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Fin grew long enough to wrap herself around Lumi twice. On cold mornings she did just that."
+          },
+          {
+            "kind": "caption",
+            "text": "She was good at fixing things."
+          },
+          {
+            "kind": "caption",
+            "text": "She built a lift for elderly eels, put handles on all the slippery rocks and designed a hat with a little door in the top so a whale could sneeze."
+          },
+          {
+            "kind": "caption",
+            "text": "After supper she liked to climb under the kitchen table and draw on the underside."
+          },
+          {
+            "kind": "caption",
+            "text": "One evening Lumi dropped a spoon and looked up."
+          },
+          {
+            "kind": "caption",
+            "text": "A city hung over her head."
+          },
+          {
+            "kind": "caption",
+            "text": "There were shops with round windows, gardens grown in the mouths of broken bottles, a school on the back of a ray."
+          },
+          {
+            "kind": "caption",
+            "text": "On every street corner there was a place to sit down."
+          },
+          {
+            "kind": "speech",
+            "text": "“What’s it called?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Low.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“How low?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Lower than anyone's been.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The next morning Fin asked to take the traveling light down into the trench for a season. She wanted to find out who lived there."
+          },
+          {
+            "kind": "caption",
+            "text": "Lumi had spent years telling her how far her light would reach. Now, for the first time, she did the arithmetic."
+          },
+          {
+            "kind": "speech",
+            "text": "“If you get hurt down there, I can’t come and get you.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Then we’d better make a plan.”"
+          },
+          {
+            "kind": "caption",
+            "text": "They did. They packed a kit, marked a route and tied a fine blue thread between Fin’s belt and the bottom stair."
+          },
+          {
+            "kind": "caption",
+            "text": "If Fin gave three sharp tugs, Lumi would know to follow with the rescue crew."
+          },
+          {
+            "kind": "caption",
+            "text": "They made it all the way to the door."
+          },
+          {
+            "kind": "caption",
+            "text": "Then Lumi saw how little of the spool was left."
+          },
+          {
+            "kind": "speech",
+            "text": "“I told her I’d changed my mind,” she says."
+          },
+          {
+            "kind": "speech",
+            "text": "“And Fin?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“She pointed out that she hadn’t.”"
+          }
+        ]
+      },
+      {
+        "title": "What the rescue crew found",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "On the seventh morning, the thread moved three times."
+          },
+          {
+            "kind": "caption",
+            "text": "Lumi went down with twenty sailors, a surgeon and a pot of Fin’s favorite soup. At the end of the line they found a jagged rock."
+          },
+          {
+            "kind": "caption",
+            "text": "The current was pulling the snagged thread taut and letting it go. A frayed end drifted just beyond it."
+          },
+          {
+            "kind": "caption",
+            "text": "They searched until the lanterns failed."
+          },
+          {
+            "kind": "caption",
+            "text": "Lumi went back every week for the first year. After that she kept the bottom step lit and made the long climb up to your garden whenever the well was full."
+          },
+          {
+            "kind": "speech",
+            "text": "“Every scratch on the spoon?” you ask."
+          },
+          {
+            "kind": "speech",
+            "text": "“An idea. Something else I could try.”"
+          },
+          {
+            "kind": "caption",
+            "text": "The courier darts between two slabs of black stone. Beyond them lies a drop so deep your eyes can’t settle on anything."
+          },
+          {
+            "kind": "caption",
+            "text": "In the dark a blue filament brushes your cheek."
+          },
+          {
+            "kind": "caption",
+            "text": "Another catches around your wrist."
+          },
+          {
+            "kind": "caption",
+            "text": "Then ten. Then thousands."
+          },
+          {
+            "kind": "caption",
+            "text": "Between the cliffs, an enormous net billows like a lung. Every loop has been tied by hand. There are little round windows in the distance."
+          },
+          {
+            "kind": "caption",
+            "text": "Gardens growing from bottles. A ray glides past with the windows of a school shining on its back."
+          },
+          {
+            "kind": "caption",
+            "text": "The courier noses a flap between the knots. The current pulls you and Lumi through it, bowl and all."
+          },
+          {
+            "kind": "caption",
+            "text": "When you reach back to test the flap, the water pins it shut."
+          },
+          {
+            "kind": "caption",
+            "text": "The little courier leads you down a crowded street."
+          },
+          {
+            "kind": "caption",
+            "text": "At every corner there's a place to sit down."
+          }
+        ]
+      },
+      {
+        "title": "Low",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Fin is arguing with a plumber."
+          },
+          {
+            "kind": "caption",
+            "text": "She is bigger than the entire street. Her six feet occupy four balconies and a public fountain. A pencil is stuck behind each of her two front knees."
+          },
+          {
+            "kind": "speech",
+            "text": "“The hot tap,” she tells the plumber, “currently produces a small crab.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Every time?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Would you like to meet the other eleven?”"
+          },
+          {
+            "kind": "caption",
+            "text": "The plumber looks past her."
+          },
+          {
+            "kind": "speech",
+            "text": "“Is that your mum?”"
+          },
+          {
+            "kind": "caption",
+            "text": "Fin turns. The lights in four blocks go out."
+          },
+          {
+            "kind": "caption",
+            "text": "A tiny voice breaks the darkness near the pavement."
+          },
+          {
+            "kind": "speech",
+            "text": "“Did you bring the bowl?”"
+          },
+          {
+            "kind": "caption",
+            "text": "You hold it up."
+          },
+          {
+            "kind": "caption",
+            "text": "A single enormous foot takes it very delicately between two toes."
+          },
+          {
+            "kind": "caption",
+            "text": "Lumi swims forward to wrap herself around her daughter. She gets about a sixth of the way around one ankle. Fin bends down. The whole city leans with her."
+          },
+          {
+            "kind": "caption",
+            "text": "For a minute everybody lets them be."
+          },
+          {
+            "kind": "caption",
+            "text": "Then Lumi says, very quietly, “You could have written.”"
+          },
+          {
+            "kind": "caption",
+            "text": "Fin draws back."
+          },
+          {
+            "kind": "speech",
+            "text": "“I did.”"
+          }
+        ]
+      },
+      {
+        "title": "The letters",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "In a municipal building the size of a biscuit tin, a clerk pulls open a long drawer of outgoing mail."
+          },
+          {
+            "kind": "caption",
+            "text": "The first letter is addressed to Mum, Bottom Step. A little map on it shows how to get there."
+          },
+          {
+            "kind": "caption",
+            "text": "Across the front in faded red ink someone has stamped RETURNED AT THE NET."
+          },
+          {
+            "kind": "caption",
+            "text": "There are birthday letters. A complaint about a tooth. One envelope contains a pressed red leaf carefully cut out of a piece of old sail."
+          },
+          {
+            "kind": "speech",
+            "text": "“Everything that went up got caught,” Fin says. “The little soup fellows are the first ones small enough to get through. You got the test message?”"
+          },
+          {
+            "kind": "caption",
+            "text": "Lumi puts a paw over her mouth."
+          },
+          {
+            "kind": "caption",
+            "text": "You turn over the map of Low. On the back is a drawing of the net’s first knot. It's the double loop Lumi used to tie Fin's belt."
+          },
+          {
+            "kind": "speech",
+            "text": "“I made that net,” Lumi says."
+          },
+          {
+            "kind": "caption",
+            "text": "After the search, she had asked the sailors to stretch a safety line across the trench so nobody else would fall in. Every year they added a finer layer."
+          },
+          {
+            "kind": "caption",
+            "text": "Storms tore loose wisps of blue that traveled up through the wells into gardens all over the valley."
+          },
+          {
+            "kind": "caption",
+            "text": "Down below, the growing city had fastened its foundations to the net. The school, the gardens, a whole district of sleepers in little hanging beds."
+          },
+          {
+            "kind": "speech",
+            "text": "“Cut it,” Lumi says."
+          },
+          {
+            "kind": "speech",
+            "text": "“And put six hundred families where?”"
+          },
+          {
+            "kind": "caption",
+            "text": "The clerk shuts the drawer. Fin sets the yellow bowl on the counter."
+          },
+          {
+            "kind": "speech",
+            "text": "“I asked for this because I wanted something from home in my kitchen. I like my kitchen here, Mum.”"
+          },
+          {
+            "kind": "caption",
+            "text": "It takes a while for Lumi to say, “I’d like to see it.”"
+          }
+        ]
+      },
+      {
+        "title": "A hole with a handle",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "The kitchen has one tiny chair. Fin made it when the first letter came back."
+          },
+          {
+            "kind": "caption",
+            "text": "Lumi sits in it and begins to cry. Fin peels potatoes. After a minute she nudges a second potato toward her mother and they peel together."
+          },
+          {
+            "kind": "caption",
+            "text": "You spread the net map on the table. Fin puts a finger on the old freight lift drawn up the outside of the cliff."
+          },
+          {
+            "kind": "speech",
+            "text": "“Halfway up, the cable ends,” she says."
+          },
+          {
+            "kind": "speech",
+            "text": "“There's twenty sailors upstairs who owe me a favor,” says Lumi."
+          },
+          {
+            "kind": "caption",
+            "text": "She sends the tiny courier up with a request for cable and a sketch of the passenger. He comes back with a note asking if she's absolutely sure about the scale."
+          },
+          {
+            "kind": "caption",
+            "text": "While the crew extends the lift, Fin puts a smaller problem to you. How should everyone else send their letters?"
+          },
+          {
+            "kind": "choice",
+            "text": "Choose what you bring to the workbench.",
+            "options": [
+              "Let’s build a door.",
+              "Let’s teach the mail to swim."
+            ]
+          },
+          {
+            "kind": "caption",
+            "text": "For the door, Fin braces a circle of net with the rim of a wrecked ship’s wheel. You help Lumi thread the loose ends through the spokes.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "Turn the wheel and an opening appears like the pupil of an eye. A small crab volunteers to be the first through. Eleven more follow.",
+            "branch": 0
+          },
+          {
+            "kind": "caption",
+            "text": "For the mail, you turn a doll’s sugar jar the size of a rice grain into a diving bell. Lumi grows a little crew from the seeds of three hardy flowers.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "They choose their own captain, reject the uniforms and insist on a window at the back so they can wave goodbye.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "text": "By morning a whole fleet of little jars is carrying tiny copies of the letters upward through the mesh.",
+            "branch": 1
+          },
+          {
+            "kind": "caption",
+            "deferred": true,
+            "text": "The little courier borrows the municipal stamp and declares himself Acting Postmaster. Fin gives him a very small desk."
+          },
+          {
+            "kind": "caption",
+            "text": "On the first test run, the freight lift comes down carrying one real red leaf."
+          },
+          {
+            "kind": "caption",
+            "text": "Fin holds it flat against the paper one."
+          },
+          {
+            "kind": "speech",
+            "text": "“I got the edges wrong,” she says, astonished."
+          },
+          {
+            "kind": "speech",
+            "text": "“Wait until you see a whole tree,” Lumi tells her."
+          },
+          {
+            "kind": "speech",
+            "text": "“When the school breaks up?”"
+          },
+          {
+            "kind": "caption",
+            "text": "Lumi starts to plan the route. You see her mouth form three different objections to traveling in winter."
+          },
+          {
+            "kind": "speech",
+            "text": "“When the school breaks up,” she says."
+          }
+        ]
+      },
+      {
+        "title": "Three spoons",
+        "panels": [
+          {
+            "kind": "caption",
+            "text": "Back in the garden, Lumi puts three flower petals on the table and asks if you’d like to try making someone together."
+          },
+          {
+            "kind": "speech",
+            "text": "“What will they be?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“I can tell you what we put in.”"
+          },
+          {
+            "kind": "speech",
+            "text": "“And what comes out?”"
+          },
+          {
+            "kind": "speech",
+            "text": "“Last time I got a civil engineer.”"
+          },
+          {
+            "kind": "caption",
+            "text": "You choose. The petals curl into a soft egg. Something inside turns over twice and settles down against your thumb."
+          },
+          {
+            "kind": "caption",
+            "text": "Lumi finds the scratched spoon in the drawer. She runs a paw over the marks, then uses the handle to make a tiny ladder from the nest to the windowsill."
+          },
+          {
+            "kind": "caption",
+            "text": "On the next visit there are three spoons at dinner again."
+          },
+          {
+            "kind": "caption",
+            "text": "This time one is the size of a shovel."
+          },
+          {
+            "kind": "caption",
+            "text": "Across the garden, six enormous feet tiptoe between the flowerpots. A luminous head dips under the clouds."
+          },
+          {
+            "kind": "caption",
+            "text": "The yellow bowl is balanced on top like a very small hat."
+          },
+          {
+            "kind": "caption",
+            "text": "Fin has brought her own chair."
+          },
+          {
+            "kind": "caption",
+            "text": "Inside the translucent shell, the shadow of a tiny hand has begun to draw."
+          }
+        ]
+      }
+    ],
+    "memories": [
+      "Turn the brass wheel by the well. Fin sends a tap marked COLD.",
+      "Fin’s letter jar holds a drawing of you with far too many fingers."
+    ]
+  }
+]

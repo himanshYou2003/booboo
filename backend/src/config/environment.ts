@@ -43,11 +43,17 @@ export function settings(env: NodeJS.ProcessEnv) {
             );
           }
         });
+  const maxPoolSize = Number(env.MONGO_MAX_POOL_SIZE ?? 100);
+  if (!Number.isInteger(maxPoolSize) || maxPoolSize < 1 || maxPoolSize > 1000)
+    throw new ConfigError("MONGO_MAX_POOL_SIZE must be between 1 and 1000");
+  const trustProxy = env.TRUST_PROXY === "true" || env.TRUST_PROXY === "1";
   return {
     uri,
     port,
     origins,
     host: env.HOST?.trim() || (production ? "0.0.0.0" : "127.0.0.1"),
+    maxPoolSize,
+    trustProxy,
   };
 }
 

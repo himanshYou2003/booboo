@@ -123,7 +123,7 @@ export function Adventure({
             ? "Finish a pair to unlock its garden motif."
             : "Plant Classic flowers to meet guardians. Win three trials for a flower, visitor and relic."}
       </Text>
-      <View style={{ width: "100%" }}>
+      <View style={{ width: "100%", gap: 9 }}>
         {pages > 1 && <Pager page={page} pages={pages} turn={turn} />}
         {list.slice(page * 10, page * 10 + 10).map((chapter) => {
           const locked = save.order.length < chapter.unlock;

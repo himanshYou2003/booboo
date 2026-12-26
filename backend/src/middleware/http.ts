@@ -13,7 +13,23 @@ export function registerHttp(app: FastifyInstance, origins: string[]) {
     allowedHeaders: ["Content-Type", "Authorization"],
   });
   app.register(rate, { max: 180, timeWindow: "1 minute" });
-  app.addHook("onSend", async (_req, reply, payload) => {
+  app.addHook("onSend", async (req, reply, payload) => {
+    if (req.method === "GET" && !req.headers.authorization && reply.statusCode === 200) {
+      const path = req.url.split("?")[0];
+      if (path === "/v1/catalog" || path === "/v1/levels" || path === "/v1/level") {
+        reply.header("Cache-Control", "public, max-age=300, stale-while-revalidate=600");
+        return payload;
+      }
+      if (
+        path === "/v1/leaderboard" ||
+        path === "/v1/community" ||
+        path === "/v1/community/daily" ||
+        path === "/v1/community/gardens"
+      ) {
+        reply.header("Cache-Control", "public, max-age=10, stale-while-revalidate=30");
+        return payload;
+      }
+    }
     reply.header("Cache-Control", "no-store");
     return payload;
   });
